@@ -1,0 +1,189 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/seasons",
+  "limit": 30,
+  "offset": 0,
+  "total": 30,
+  "championships": [
+    {
+      "championshipId": "f1_2026",
+      "championshipName": "2026 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship",
+      "year": 2026
+    },
+    {
+      "championshipId": "f1_2025",
+      "championshipName": "2025 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship",
+      "year": 2025
+    },
+    {
+      "championshipId": "f1_2024",
+      "championshipName": "2024 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2024_Formula_One_World_Championship",
+      "year": 2024
+    },
+    {
+      "championshipId": "f1_2023",
+      "championshipName": "2023 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2023_Formula_One_World_Championship",
+      "year": 2023
+    },
+    {
+      "championshipId": "f1_2022",
+      "championshipName": "2022 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship",
+      "year": 2022
+    },
+    {
+      "championshipId": "f1_2021",
+      "championshipName": "2021 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2021_Formula_One_World_Championship",
+      "year": 2021
+    },
+    {
+      "championshipId": "f1_2020",
+      "championshipName": "2020 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2020_Formula_One_World_Championship",
+      "year": 2020
+    },
+    {
+      "championshipId": "f1_2019",
+      "championshipName": "2019 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2019_Formula_One_World_Championship",
+      "year": 2019
+    },
+    {
+      "championshipId": "f1_2018",
+      "championshipName": "2018 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship",
+      "year": 2018
+    },
+    {
+      "championshipId": "f1_2017",
+      "championshipName": "2017 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2017_Formula_One_World_Championship",
+      "year": 2017
+    },
+    {
+      "championshipId": "f1_2016",
+      "championshipName": "2016 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2016_Formula_One_World_Championship",
+      "year": 2016
+    },
+    {
+      "championshipId": "f1_2015",
+      "championshipName": "2015 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2015_Formula_One_World_Championship",
+      "year": 2015
+    },
+    {
+      "championshipId": "f1_2014",
+      "championshipName": "2014 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2014_Formula_One_season",
+      "year": 2014
+    },
+    {
+      "championshipId": "f1_2013",
+      "championshipName": "2013 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2013_Formula_One_season",
+      "year": 2013
+    },
+    {
+      "championshipId": "f1_2012",
+      "championshipName": "2012 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2012_Formula_One_season",
+      "year": 2012
+    },
+    {
+      "championshipId": "f1_2011",
+      "championshipName": "2011 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2011_Formula_One_season",
+      "year": 2011
+    },
+    {
+      "championshipId": "f1_2010",
+      "championshipName": "2010 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2010_Formula_One_season",
+      "year": 2010
+    },
+    {
+      "championshipId": "f1_2009",
+      "championshipName": "2009 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2009_Formula_One_season",
+      "year": 2009
+    },
+    {
+      "championshipId": "f1_2008",
+      "championshipName": "2008 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2008_Formula_One_season",
+      "year": 2008
+    },
+    {
+      "championshipId": "f1_2007",
+      "championshipName": "2007 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2007_Formula_One_season",
+      "year": 2007
+    },
+    {
+      "championshipId": "f1_2006",
+      "championshipName": "2006 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2006_Formula_One_season",
+      "year": 2006
+    },
+    {
+      "championshipId": "f1_2005",
+      "championshipName": "2005 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2005_Formula_One_season",
+      "year": 2005
+    },
+    {
+      "championshipId": "f1_2004",
+      "championshipName": "2004 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2004_Formula_One_season",
+      "year": 2004
+    },
+    {
+      "championshipId": "f1_2003",
+      "championshipName": "2003 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2003_Formula_One_season",
+      "year": 2003
+    },
+    {
+      "championshipId": "f1_2002",
+      "championshipName": "2002 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2002_Formula_One_season",
+      "year": 2002
+    },
+    {
+      "championshipId": "f1_2001",
+      "championshipName": "2001 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2001_Formula_One_season",
+      "year": 2001
+    },
+    {
+      "championshipId": "f1_2000",
+      "championshipName": "2000 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2000_Formula_One_season",
+      "year": 2000
+    },
+    {
+      "championshipId": "f1_1999",
+      "championshipName": "1999 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/1999_Formula_One_season",
+      "year": 1999
+    },
+    {
+      "championshipId": "f1_1998",
+      "championshipName": "1998 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/1998_Formula_One_season",
+      "year": 1998
+    },
+    {
+      "championshipId": "f1_1997",
+      "championshipName": "1997 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/1997_Formula_One_season",
+      "year": 1997
+    }
+  ]
+}

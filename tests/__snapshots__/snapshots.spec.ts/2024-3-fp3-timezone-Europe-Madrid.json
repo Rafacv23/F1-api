@@ -1,0 +1,508 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/2024/3/fp3?timezone=Europe/Madrid",
+  "limit": 30,
+  "offset": 0,
+  "timezone": "Europe/Madrid",
+  "total": 19,
+  "season": 2024,
+  "races": {
+    "round": "3",
+    "fp3Date": "2024-03-22",
+    "fp3Time": "02:30:00",
+    "url": "https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix",
+    "raceId": "australia_2024",
+    "raceName": "Rolex Australian Grand Prix 2024",
+    "circuit": {
+      "circuitId": "albert_park",
+      "circuitName": "Albert Park Circuit",
+      "country": "Australia",
+      "city": "Melbourne",
+      "circuitLength": "5278km",
+      "lapRecord": "1:19:813",
+      "firstParticipationYear": 1996,
+      "corners": 14,
+      "fastestLapDriverId": "leclerc",
+      "fastestLapTeamId": "ferrari",
+      "fastestLapYear": 2024,
+      "url": "https://en.wikipedia.org/wiki/Albert_Park_Circuit"
+    },
+    "fp3Results": [
+      {
+        "fp3Id": 42,
+        "driverId": "leclerc",
+        "teamId": "ferrari",
+        "time": "1:16.714",
+        "driver": {
+          "driverId": "leclerc",
+          "name": "Charles",
+          "surname": "Leclerc",
+          "nationality": "Monaco",
+          "number": 16,
+          "shortName": "LEC",
+          "birthday": "16/10/1997",
+          "url": "https://en.wikipedia.org/wiki/Charles_Leclerc"
+        },
+        "team": {
+          "teamId": "ferrari",
+          "teamName": "Scuderia Ferrari",
+          "nationality": "Italy",
+          "firstAppareance": 1950,
+          "constructorsChampionships": 16,
+          "driversChampionships": 15,
+          "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+        }
+      },
+      {
+        "fp3Id": 44,
+        "driverId": "max_verstappen",
+        "teamId": "red_bull",
+        "time": "1:16.734",
+        "driver": {
+          "driverId": "max_verstappen",
+          "name": "Max",
+          "surname": "Verstappen",
+          "nationality": "Netherlands",
+          "number": 3,
+          "shortName": "VER",
+          "birthday": "1997-09-30",
+          "url": "https://en.wikipedia.org/wiki/Max_Verstappen"
+        },
+        "team": {
+          "teamId": "red_bull",
+          "teamName": "Red Bull Racing",
+          "nationality": "Austria",
+          "firstAppareance": 2005,
+          "constructorsChampionships": 6,
+          "driversChampionships": 8,
+          "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
+        }
+      },
+      {
+        "fp3Id": 41,
+        "driverId": "sainz",
+        "teamId": "ferrari",
+        "time": "1:16.791",
+        "driver": {
+          "driverId": "sainz",
+          "name": "Carlos",
+          "surname": "Sainz",
+          "nationality": "Spain",
+          "number": 55,
+          "shortName": "SAI",
+          "birthday": "01/09/1994",
+          "url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr."
+        },
+        "team": {
+          "teamId": "ferrari",
+          "teamName": "Scuderia Ferrari",
+          "nationality": "Italy",
+          "firstAppareance": 1950,
+          "constructorsChampionships": 16,
+          "driversChampionships": 15,
+          "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+        }
+      },
+      {
+        "fp3Id": 52,
+        "driverId": "hamilton",
+        "teamId": "mercedes",
+        "time": "1:16.806",
+        "driver": {
+          "driverId": "hamilton",
+          "name": "Lewis",
+          "surname": "Hamilton",
+          "nationality": "Great Britain",
+          "number": 44,
+          "shortName": "HAM",
+          "birthday": "07/01/1985",
+          "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton"
+        },
+        "team": {
+          "teamId": "mercedes",
+          "teamName": "Mercedes Formula 1 Team",
+          "nationality": "Germany",
+          "firstAppareance": 1954,
+          "constructorsChampionships": 8,
+          "driversChampionships": 9,
+          "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
+        }
+      },
+      {
+        "fp3Id": 55,
+        "driverId": "russell",
+        "teamId": "mercedes",
+        "time": "1:16.886",
+        "driver": {
+          "driverId": "russell",
+          "name": "George",
+          "surname": "Russell",
+          "nationality": "Great Britain",
+          "number": 63,
+          "shortName": "RUS",
+          "birthday": "15/02/1998",
+          "url": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)"
+        },
+        "team": {
+          "teamId": "mercedes",
+          "teamName": "Mercedes Formula 1 Team",
+          "nationality": "Germany",
+          "firstAppareance": 1954,
+          "constructorsChampionships": 8,
+          "driversChampionships": 9,
+          "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
+        }
+      },
+      {
+        "fp3Id": 51,
+        "driverId": "alonso",
+        "teamId": "aston_martin",
+        "time": "1:16.997",
+        "driver": {
+          "driverId": "alonso",
+          "name": "Fernando",
+          "surname": "Alonso",
+          "nationality": "Spain",
+          "number": 14,
+          "shortName": "ALO",
+          "birthday": "1981-07-29",
+          "url": "https://en.wikipedia.org/wiki/Fernando_Alonso"
+        },
+        "team": {
+          "teamId": "aston_martin",
+          "teamName": "Aston Martin F1 Team",
+          "nationality": "Great Britain",
+          "firstAppareance": 1959,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
+        }
+      },
+      {
+        "fp3Id": 48,
+        "driverId": "perez",
+        "teamId": "red_bull",
+        "time": "1:17.014",
+        "driver": {
+          "driverId": "perez",
+          "name": "Sergio",
+          "surname": "Pérez",
+          "nationality": "Mexico",
+          "number": 11,
+          "shortName": "PER",
+          "birthday": "1990-01-26",
+          "url": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez"
+        },
+        "team": {
+          "teamId": "red_bull",
+          "teamName": "Red Bull Racing",
+          "nationality": "Austria",
+          "firstAppareance": 2005,
+          "constructorsChampionships": 6,
+          "driversChampionships": 8,
+          "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
+        }
+      },
+      {
+        "fp3Id": 43,
+        "driverId": "piastri",
+        "teamId": "mclaren",
+        "time": "1:17.087",
+        "driver": {
+          "driverId": "piastri",
+          "name": "Oscar",
+          "surname": "Piastri",
+          "nationality": "Australia",
+          "number": 81,
+          "shortName": "PIA",
+          "birthday": "06/04/2001",
+          "url": "https://en.wikipedia.org/wiki/Oscar_Piastri"
+        },
+        "team": {
+          "teamId": "mclaren",
+          "teamName": "McLaren Formula 1 Team",
+          "nationality": "Great Britain",
+          "firstAppareance": 1966,
+          "constructorsChampionships": 10,
+          "driversChampionships": 13,
+          "url": "https://en.wikipedia.org/wiki/McLaren"
+        }
+      },
+      {
+        "fp3Id": 54,
+        "driverId": "stroll",
+        "teamId": "aston_martin",
+        "time": "1:17.341",
+        "driver": {
+          "driverId": "stroll",
+          "name": "Lance",
+          "surname": "Stroll",
+          "nationality": "Canada",
+          "number": 18,
+          "shortName": "STR",
+          "birthday": "1998-10-29",
+          "url": "https://en.wikipedia.org/wiki/Lance_Stroll"
+        },
+        "team": {
+          "teamId": "aston_martin",
+          "teamName": "Aston Martin F1 Team",
+          "nationality": "Great Britain",
+          "firstAppareance": 1959,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
+        }
+      },
+      {
+        "fp3Id": 45,
+        "driverId": "norris",
+        "teamId": "mclaren",
+        "time": "1:17.490",
+        "driver": {
+          "driverId": "norris",
+          "name": "Lando",
+          "surname": "Norris",
+          "nationality": "Great Britain",
+          "number": 1,
+          "shortName": "NOR",
+          "birthday": "13/11/1999",
+          "url": "https://en.wikipedia.org/wiki/Lando_Norris"
+        },
+        "team": {
+          "teamId": "mclaren",
+          "teamName": "McLaren Formula 1 Team",
+          "nationality": "Great Britain",
+          "firstAppareance": 1966,
+          "constructorsChampionships": 10,
+          "driversChampionships": 13,
+          "url": "https://en.wikipedia.org/wiki/McLaren"
+        }
+      },
+      {
+        "fp3Id": 47,
+        "driverId": "tsunoda",
+        "teamId": "rb",
+        "time": "1:17.673",
+        "driver": {
+          "driverId": "tsunoda",
+          "name": "Yuki",
+          "surname": "Tsunoda",
+          "nationality": "Japan",
+          "number": 22,
+          "shortName": "TSU",
+          "birthday": "11/05/2000",
+          "url": "https://en.wikipedia.org/wiki/Yuki_Tsunoda"
+        },
+        "team": {
+          "teamId": "rb",
+          "teamName": "RB F1 Team",
+          "nationality": "Italy",
+          "firstAppareance": 2024,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/RB_Formula_One_Team"
+        }
+      },
+      {
+        "fp3Id": 49,
+        "driverId": "bottas",
+        "teamId": "sauber",
+        "time": "1:17.752",
+        "driver": {
+          "driverId": "bottas",
+          "name": "Valtteri",
+          "surname": "Bottas",
+          "nationality": "Finland",
+          "number": 77,
+          "shortName": "BOT",
+          "birthday": "1989-08-28",
+          "url": "https://en.wikipedia.org/wiki/Valtteri_Bottas"
+        },
+        "team": {
+          "teamId": "sauber",
+          "teamName": "Sauber F1 Team",
+          "nationality": "Switzerland",
+          "firstAppareance": 1993,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Sauber_Motorsport"
+        }
+      },
+      {
+        "fp3Id": 46,
+        "driverId": "albon",
+        "teamId": "williams",
+        "time": "1:17.759",
+        "driver": {
+          "driverId": "albon",
+          "name": "Alex",
+          "surname": "Albon",
+          "nationality": "Thailand",
+          "number": 23,
+          "shortName": "ALB",
+          "birthday": "1996-03-23",
+          "url": "https://en.wikipedia.org/wiki/Alex_Albon"
+        },
+        "team": {
+          "teamId": "williams",
+          "teamName": "Williams Racing",
+          "nationality": "Great Britain",
+          "firstAppareance": 1977,
+          "constructorsChampionships": 9,
+          "driversChampionships": 7,
+          "url": "https://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering"
+        }
+      },
+      {
+        "fp3Id": 50,
+        "driverId": "guanyu",
+        "teamId": "sauber",
+        "time": "1:17.876",
+        "driver": {
+          "driverId": "guanyu",
+          "name": "Zhou",
+          "surname": "Guanyu",
+          "nationality": "China",
+          "number": 24,
+          "shortName": "ZHO",
+          "birthday": "1999-05-30",
+          "url": "https://en.wikipedia.org/wiki/Zhou_Guanyu"
+        },
+        "team": {
+          "teamId": "sauber",
+          "teamName": "Sauber F1 Team",
+          "nationality": "Switzerland",
+          "firstAppareance": 1993,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Sauber_Motorsport"
+        }
+      },
+      {
+        "fp3Id": 56,
+        "driverId": "ocon",
+        "teamId": "alpine",
+        "time": "1:17.920",
+        "driver": {
+          "driverId": "ocon",
+          "name": "Esteban",
+          "surname": "Ocon",
+          "nationality": "France",
+          "number": 31,
+          "shortName": "OCO",
+          "birthday": "17/09/1996",
+          "url": "https://en.wikipedia.org/wiki/Esteban_Ocon"
+        },
+        "team": {
+          "teamId": "alpine",
+          "teamName": "Alpine F1 Team",
+          "nationality": "France",
+          "firstAppareance": 2021,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Alpine_F1_Team"
+        }
+      },
+      {
+        "fp3Id": 58,
+        "driverId": "hulkenberg",
+        "teamId": "haas",
+        "time": "1:17.941",
+        "driver": {
+          "driverId": "hulkenberg",
+          "name": "Nico",
+          "surname": "Hulkenberg",
+          "nationality": "Germany",
+          "number": 27,
+          "shortName": "HUL",
+          "birthday": "19/08/1987",
+          "url": "https://en.wikipedia.org/wiki/Nico_H%C3%BClkenberg"
+        },
+        "team": {
+          "teamId": "haas",
+          "teamName": "Haas F1 Team",
+          "nationality": "United States",
+          "firstAppareance": 2016,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Haas_F1_Team"
+        }
+      },
+      {
+        "fp3Id": 53,
+        "driverId": "magnussen",
+        "teamId": "haas",
+        "time": "1:17.961",
+        "driver": {
+          "driverId": "magnussen",
+          "name": "Kevin",
+          "surname": "Magnussen",
+          "nationality": "Denmark",
+          "number": 20,
+          "shortName": "MAG",
+          "birthday": "05/10/1992",
+          "url": "https://en.wikipedia.org/wiki/Kevin_Magnussen"
+        },
+        "team": {
+          "teamId": "haas",
+          "teamName": "Haas F1 Team",
+          "nationality": "United States",
+          "firstAppareance": 2016,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Haas_F1_Team"
+        }
+      },
+      {
+        "fp3Id": 59,
+        "driverId": "ricciardo",
+        "teamId": "rb",
+        "time": "1:17.963",
+        "driver": {
+          "driverId": "ricciardo",
+          "name": "Daniel",
+          "surname": "Ricciardo",
+          "nationality": "Australia",
+          "number": 3,
+          "shortName": "RIC",
+          "birthday": "01/07/1989",
+          "url": "https://en.wikipedia.org/wiki/Daniel_Ricciardo"
+        },
+        "team": {
+          "teamId": "rb",
+          "teamName": "RB F1 Team",
+          "nationality": "Italy",
+          "firstAppareance": 2024,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/RB_Formula_One_Team"
+        }
+      },
+      {
+        "fp3Id": 57,
+        "driverId": "gasly",
+        "teamId": "alpine",
+        "time": "1:18.390",
+        "driver": {
+          "driverId": "gasly",
+          "name": "Pierre",
+          "surname": "Gasly",
+          "nationality": "France",
+          "number": 10,
+          "shortName": "GAS",
+          "birthday": "07/02/1996",
+          "url": "https://en.wikipedia.org/wiki/Pierre_Gasly"
+        },
+        "team": {
+          "teamId": "alpine",
+          "teamName": "Alpine F1 Team",
+          "nationality": "France",
+          "firstAppareance": 2021,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Alpine_F1_Team"
+        }
+      }
+    ]
+  }
+}

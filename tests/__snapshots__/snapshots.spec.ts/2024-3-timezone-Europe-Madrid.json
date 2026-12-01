@@ -1,0 +1,92 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/2024/3?timezone=Europe/Madrid",
+  "total": 1,
+  "timezone": "Europe/Madrid",
+  "season": 2024,
+  "round": "3",
+  "championship": {
+    "championshipId": "f1_2024",
+    "championshipName": "2024 Formula 1 World Championship",
+    "url": "https://en.wikipedia.org/wiki/2024_Formula_One_World_Championship",
+    "year": 2024
+  },
+  "race": [
+    {
+      "raceId": "australia_2024",
+      "championshipId": "f1_2024",
+      "raceName": "Rolex Australian Grand Prix 2024",
+      "schedule": {
+        "race": {
+          "date": "2024-03-24",
+          "time": "05:00:00"
+        },
+        "qualy": {
+          "date": "2024-03-23",
+          "time": "06:00:00"
+        },
+        "fp1": {
+          "date": "2024-03-22",
+          "time": "02:30:00"
+        },
+        "fp2": {
+          "date": "2024-03-21",
+          "time": "06:00:00"
+        },
+        "fp3": {
+          "date": "2024-03-22",
+          "time": "02:30:00"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": 58,
+      "round": 3,
+      "url": "https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": "1:19.813",
+        "fast_lap_driver_id": "leclerc",
+        "fast_lap_team_id": "ferrari"
+      },
+      "circuit": {
+        "circuitId": "albert_park",
+        "circuitName": "Albert Park Circuit",
+        "country": "Australia",
+        "city": "Melbourne",
+        "circuitLength": "5278km",
+        "lapRecord": "1:19:813",
+        "firstParticipationYear": 1996,
+        "corners": 14,
+        "fastestLapDriverId": "leclerc",
+        "fastestLapTeamId": "ferrari",
+        "fastestLapYear": 2024,
+        "url": "https://en.wikipedia.org/wiki/Albert_Park_Circuit"
+      },
+      "winner": {
+        "driverId": "sainz",
+        "name": "Carlos",
+        "surname": "Sainz",
+        "country": "Spain",
+        "birthday": "01/09/1994",
+        "number": 55,
+        "shortName": "SAI",
+        "url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr."
+      },
+      "teamWinner": {
+        "teamId": "ferrari",
+        "teamName": "Scuderia Ferrari",
+        "country": "Italy",
+        "firstAppearance": 1950,
+        "constructorsChampionships": 16,
+        "driversChampionships": 15,
+        "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+      }
+    }
+  ]
+}

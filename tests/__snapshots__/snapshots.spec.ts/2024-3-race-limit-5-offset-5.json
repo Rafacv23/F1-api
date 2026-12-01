@@ -1,0 +1,169 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/2024/3/race?limit=5&offset=5",
+  "limit": 5,
+  "offset": 5,
+  "total": 5,
+  "season": 2024,
+  "races": {
+    "round": "3",
+    "date": "2024-03-24",
+    "time": "04:00:00Z",
+    "url": "https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix",
+    "raceId": "australia_2024",
+    "raceName": "Rolex Australian Grand Prix 2024",
+    "circuit": [
+      {
+        "circuitId": "albert_park",
+        "circuitName": "Albert Park Circuit",
+        "country": "Australia",
+        "city": "Melbourne",
+        "circuitLength": "5278km",
+        "corners": 14,
+        "firstParticipationYear": 1996,
+        "lapRecord": "1:19:813",
+        "fastestLapDriverId": "leclerc",
+        "fastestLapTeamId": "ferrari",
+        "fastestLapYear": 2024,
+        "url": "https://en.wikipedia.org/wiki/Albert_Park_Circuit"
+      }
+    ],
+    "results": [
+      {
+        "position": "6",
+        "points": 8,
+        "grid": "9",
+        "time": "+1:33.222",
+        "fastLap": null,
+        "retired": null,
+        "driver": {
+          "driverId": "stroll",
+          "number": 18,
+          "shortName": "STR",
+          "url": "https://en.wikipedia.org/wiki/Lance_Stroll",
+          "name": "Lance",
+          "surname": "Stroll",
+          "nationality": "Canada",
+          "birthday": "1998-10-29"
+        },
+        "team": {
+          "teamId": "aston_martin",
+          "teamName": "Aston Martin F1 Team",
+          "nationality": "Great Britain",
+          "firstAppareance": 1959,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
+        }
+      },
+      {
+        "position": "7",
+        "points": 6,
+        "grid": "8",
+        "time": "+1:35.601",
+        "fastLap": null,
+        "retired": null,
+        "driver": {
+          "driverId": "tsunoda",
+          "number": 22,
+          "shortName": "TSU",
+          "url": "https://en.wikipedia.org/wiki/Yuki_Tsunoda",
+          "name": "Yuki",
+          "surname": "Tsunoda",
+          "nationality": "Japan",
+          "birthday": "11/05/2000"
+        },
+        "team": {
+          "teamId": "rb",
+          "teamName": "RB F1 Team",
+          "nationality": "Italy",
+          "firstAppareance": 2024,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/RB_Formula_One_Team"
+        }
+      },
+      {
+        "position": "8",
+        "points": 4,
+        "grid": "10",
+        "time": "+1:40.992",
+        "fastLap": null,
+        "retired": null,
+        "driver": {
+          "driverId": "alonso",
+          "number": 14,
+          "shortName": "ALO",
+          "url": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+          "name": "Fernando",
+          "surname": "Alonso",
+          "nationality": "Spain",
+          "birthday": "1981-07-29"
+        },
+        "team": {
+          "teamId": "aston_martin",
+          "teamName": "Aston Martin F1 Team",
+          "nationality": "Great Britain",
+          "firstAppareance": 1959,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
+        }
+      },
+      {
+        "position": "9",
+        "points": 2,
+        "grid": "16",
+        "time": "+1:44.553",
+        "fastLap": null,
+        "retired": null,
+        "driver": {
+          "driverId": "hulkenberg",
+          "number": 27,
+          "shortName": "HUL",
+          "url": "https://en.wikipedia.org/wiki/Nico_H%C3%BClkenberg",
+          "name": "Nico",
+          "surname": "Hulkenberg",
+          "nationality": "Germany",
+          "birthday": "19/08/1987"
+        },
+        "team": {
+          "teamId": "haas",
+          "teamName": "Haas F1 Team",
+          "nationality": "United States",
+          "firstAppareance": 2016,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Haas_F1_Team"
+        }
+      },
+      {
+        "position": "10",
+        "points": 1,
+        "grid": "14",
+        "time": "+1 lap",
+        "fastLap": null,
+        "retired": null,
+        "driver": {
+          "driverId": "kevin_magnussen",
+          "number": 20,
+          "shortName": "MAG",
+          "url": "http://en.wikipedia.org/wiki/Kevin_Magnussen",
+          "name": "Kevin",
+          "surname": "Magnussen",
+          "nationality": "Denmark",
+          "birthday": "1992-10-05"
+        },
+        "team": {
+          "teamId": "haas",
+          "teamName": "Haas F1 Team",
+          "nationality": "United States",
+          "firstAppareance": 2016,
+          "constructorsChampionships": null,
+          "driversChampionships": null,
+          "url": "https://en.wikipedia.org/wiki/Haas_F1_Team"
+        }
+      }
+    ]
+  }
+}
