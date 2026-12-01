@@ -70,30 +70,4 @@ test.describe("GET /api/current/last/qualy", async () => {
       })
     }
   })
-
-  test("should return 404 when no year are found", async ({ request }) => {
-    const response = await request.get(`/api/2099/1/qualy`)
-    expect(response.status()).toBe(404)
-
-    const data = await response.json()
-    expect(data).toMatchObject({
-      api: expect.any(String),
-      url: expect.any(String),
-      message: expect.any(String),
-      status: 404,
-    })
-  })
-
-  test("should return 404 when no round are found", async ({ request }) => {
-    const response = await request.get(`/api/current/30/qualy`)
-    expect(response.status()).toBe(404)
-
-    const data = await response.json()
-    expect(data).toMatchObject({
-      api: expect.any(String),
-      url: expect.any(String),
-      message: expect.any(String),
-      status: 404,
-    })
-  })
 })

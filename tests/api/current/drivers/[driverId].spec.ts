@@ -61,10 +61,4 @@ test.describe("GET /api/current/drivers/[driverId]", async () => {
       status: 404,
     })
   })
-
-  // test("should handle server errors gracefully", async ({ request }) => {
-  //   // Simula un caso donde el endpoint lanza un error, por ejemplo, manipulando datos inválidos o desconectando la DB
-  //   const response = await request.get(`/api/circuitsinvalida`)
-  //   expect(response.status()).toBe(500)
-  // })
 })

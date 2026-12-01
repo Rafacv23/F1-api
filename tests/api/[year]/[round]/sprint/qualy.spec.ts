@@ -15,7 +15,7 @@ test.describe("GET /api/[year]/[round]/sprint/qualy", async () => {
       limit: expect.any(Number),
       offset: expect.any(Number),
       total: expect.any(Number),
-      season: expect.any(String),
+      season: expect.any(Number),
       races: expect.any(Object),
     })
 
@@ -51,7 +51,7 @@ test.describe("GET /api/[year]/[round]/sprint/qualy", async () => {
       limit: expect.any(Number),
       offset: expect.any(Number),
       total: expect.any(Number),
-      season: expect.any(String),
+      season: expect.any(Number),
       races: expect.any(Object),
     })
 
