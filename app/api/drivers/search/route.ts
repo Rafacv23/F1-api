@@ -36,19 +36,6 @@ export async function GET(request: Request) {
       return apiNotFound(request, "No drivers found.")
     }
 
-    driversData.forEach((driver) => {
-      return {
-        driverId: driver.driverId,
-        name: driver.name,
-        surname: driver.surname,
-        country: driver.nationality,
-        birthday: driver.birthday,
-        number: driver.number,
-        shortName: driver.shortName,
-        url: driver.url,
-      }
-    })
-
     const response: ApiResponse = {
       api: SITE_URL,
       url: request.url,

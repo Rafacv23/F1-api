@@ -25,9 +25,6 @@ export async function GET(request: Request) {
   const { limit, offset } = getLimitAndOffset(queryParams)
 
   try {
-    const { searchParams } = new URL(request.url)
-    const timezone = searchParams.get("timezone")
-
     const year = CURRENT_YEAR
     const today = getDay()
 

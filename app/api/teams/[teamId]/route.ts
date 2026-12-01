@@ -28,18 +28,6 @@ export async function GET(request: Request, context: any) {
       return apiNotFound(request, "No team found for this id, try with other.")
     }
 
-    teamData.forEach((team) => {
-      return {
-        teamId: team.teamId,
-        teamName: team.teamName,
-        country: team.teamNationality,
-        firstAppareance: team.firstAppeareance,
-        driversChampionships: team.driversChampionships,
-        constructorsChampionships: team.constructorsChampionships,
-        url: team.url,
-      }
-    })
-
     const response: ApiResponse = {
       api: SITE_URL,
       url: request.url,

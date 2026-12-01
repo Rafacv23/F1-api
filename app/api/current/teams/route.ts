@@ -46,18 +46,6 @@ export async function GET(request: Request) {
       )
     }
 
-    teamsData.forEach((team) => {
-      return {
-        teamId: team.teamId,
-        teamName: team.teamName,
-        country: team.teamNationality,
-        firstAppeareance: team.firstAppeareance,
-        constructorsChampionships: team.constructorsChampionships,
-        driversChampionships: team.driversChampionships,
-        url: team.url,
-      }
-    })
-
     const response: ApiResponse = {
       api: SITE_NAME,
       url: request.url,

@@ -32,23 +32,6 @@ export async function GET(request: Request, context: any) {
       )
     }
 
-    circuitData.forEach((circuit) => {
-      return {
-        circuitId: circuit.circuitId,
-        circuitName: circuit.circuitName,
-        country: circuit.country,
-        city: circuit.city,
-        circuitLength: circuit.circuitLength,
-        corners: circuit.numberOfCorners,
-        firstParticipationYear: circuit.firstParticipationYear,
-        lapRecord: circuit.lapRecord,
-        fastestLapDriverId: circuit.fastestLapDriverId,
-        fastestLapTeamId: circuit.fastestLapTeamId,
-        fastestLapYear: circuit.fastestLapYear,
-        url: circuit.url,
-      }
-    })
-
     const response: ApiResponse = {
       api: SITE_URL,
       url: request.url,

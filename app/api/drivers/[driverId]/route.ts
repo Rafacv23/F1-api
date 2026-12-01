@@ -32,19 +32,6 @@ export async function GET(request: Request, context: any) {
       )
     }
 
-    driverData.forEach((driver) => {
-      return {
-        driverId: driver.driverId,
-        name: driver.name,
-        surname: driver.surname,
-        country: driver.nationality,
-        birthday: driver.birthday,
-        number: driver.number,
-        shortName: driver.shortName,
-        url: driver.url,
-      }
-    })
-
     const response: ApiResonse = {
       api: SITE_URL,
       url: request.url,

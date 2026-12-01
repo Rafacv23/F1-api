@@ -2,9 +2,8 @@ import { db } from "@/db"
 import { driverClassifications, drivers } from "@/db/migrations/schema"
 import { SITE_URL } from "@/lib/constants"
 import { BaseApiResponse } from "@/lib/definitions"
-import { executeQuery } from "@/lib/executeQuery"
 import { apiNotFound } from "@/lib/utils"
-import { and, eq, or } from "drizzle-orm"
+import { and, eq, or, sql } from "drizzle-orm"
 import { NextResponse } from "next/server"
 
 export const revalidate = 600
@@ -63,7 +62,7 @@ export async function GET(request: Request, context: any) {
   try {
     const { year, driverId1, driverId2 } = context.params
 
-    const sql = `
+    const comparisonQuery = sql`
     SELECT
       COUNT(r1.Race_ID) AS Total_Races,
       SUM(CASE WHEN r1.Grid_Position < r2.Grid_Position THEN 1 ELSE 0 END) AS Driver1_BetterQualifying,
@@ -83,10 +82,10 @@ export async function GET(request: Request, context: any) {
       SUM(CASE WHEN r1.Retired IS NOT NULL AND TRIM(r1.Retired) <> '' THEN 1 ELSE 0 END) AS Driver1_DNFs,
       SUM(CASE WHEN r2.Retired IS NOT NULL AND TRIM(r2.Retired) <> '' THEN 1 ELSE 0 END) AS Driver2_DNFs
     FROM Results r1
-    JOIN Results r2 ON r1.Race_ID = r2.Race_ID AND r2.Driver_ID = ?
+    JOIN Results r2 ON r1.Race_ID = r2.Race_ID AND r2.Driver_ID = ${driverId1}
     JOIN Races rr ON rr.Race_ID = r1.Race_ID
-    WHERE r1.Driver_ID = ?
-      AND rr.Championship_ID = ?;
+    WHERE r1.Driver_ID = ${driverId2}
+      AND rr.Championship_ID = ${`f1_${year}`};
     `
 
     const driversPointsData = await db
@@ -117,14 +116,7 @@ export async function GET(request: Request, context: any) {
       driversPointsData.reverse()
     }
 
-    const data = await executeQuery(sql, [driverId1, driverId2, `f1_${year}`])
-
-    const result = data[0]
-
-    const pointsMap = new Map<string, number>()
-    driversPointsData.forEach((entry: any) => {
-      pointsMap.set(entry.driverId, entry.points)
-    })
+    const result: any = (await db.run(comparisonQuery)).rows[0]
 
     const driver1Points = driversPointsData[0].Driver_Classifications.points
     const driver2Points = driversPointsData[1].Driver_Classifications.points
