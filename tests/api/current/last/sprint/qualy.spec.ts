@@ -6,9 +6,15 @@ test.describe("GET /api/current/last/sprint/qualy", async () => {
       request,
     }) => {
       const response = await request.get(`/api/current/last/sprint/qualy${query}`)
-      expect(response.status()).toBe(200)
-
       const data = await response.json()
+
+      // 404 until the current season has run its first sprint.
+      if (response.status() === 404) {
+        expect(data).toMatchObject({ message: expect.any(String), status: 404 })
+        return
+      }
+
+      expect(response.status()).toBe(200)
       expect(data).toMatchObject({
         api: expect.any(String),
         url: expect.any(String),

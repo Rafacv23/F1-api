@@ -104,14 +104,20 @@ export async function GET(request: Request, context: any) {
       )
       .limit(2)
 
-    const data = await executeQuery(sql, [driverId1, driverId2, `f1_${year}`])
-
-    if (data.length === 0) {
+    // Both drivers must be classified in this championship.
+    if (driversPointsData.length < 2) {
       return apiNotFound(
         request,
         "No results found for this drivers. Try with others, or other year."
       )
     }
+
+    // Rows come back in DB order; [0]/[1] below must match driverId1/driverId2.
+    if (driversPointsData[0].Driver_Classifications.driverId !== driverId1) {
+      driversPointsData.reverse()
+    }
+
+    const data = await executeQuery(sql, [driverId1, driverId2, `f1_${year}`])
 
     const result = data[0]
 
