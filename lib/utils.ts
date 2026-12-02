@@ -249,10 +249,15 @@ const SHORT_CACHE =
 const LONG_CACHE =
   "public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400, stale-if-error=604800"
 
-function cacheControlFor(pathname: string) {
+// Tag on live responses so POST /api/purge can invalidate them on Vercel's CDN.
+export const LIVE_CACHE_TAG = "live"
+
+function cacheHeadersFor(pathname: string): Record<string, string> {
   const [, , segment] = pathname.split("/") // ["", "api", segment, ...]
   const live = segment === "current" || Number(segment) >= CURRENT_YEAR
-  return live ? SHORT_CACHE : LONG_CACHE
+  return live
+    ? { "Cache-Control": SHORT_CACHE, "Vercel-Cache-Tag": LIVE_CACHE_TAG }
+    : { "Cache-Control": LONG_CACHE }
 }
 
 export function apiResponse(request: Request, body: Record<string, unknown>) {
@@ -263,9 +268,7 @@ export function apiResponse(request: Request, body: Record<string, unknown>) {
       ...body,
     },
     {
-      headers: {
-        "Cache-Control": cacheControlFor(new URL(request.url).pathname),
-      },
+      headers: cacheHeadersFor(new URL(request.url).pathname),
       status: 200,
     }
   )

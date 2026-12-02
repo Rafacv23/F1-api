@@ -21,6 +21,10 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     // Disable the Upstash rate limiter so the suite isn't throttled (and doesn't hit prod Redis).
-    env: { UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "" },
+    env: {
+      UPSTASH_REDIS_REST_URL: "",
+      UPSTASH_REDIS_REST_TOKEN: "",
+      PURGE_SECRET: "test-purge-secret",
+    },
   },
 })
