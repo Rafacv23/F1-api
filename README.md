@@ -10,6 +10,8 @@ Project made with Next.js and Turso to take all the data about the Formula 1 Cha
 
 [f1api.dev](https://f1api.dev) | [Discord server](https://discord.gg/WHG9THxjqM)
 
+> This project is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.
+
 ![f1-connect-api-preview](https://i.imgur.com/BDxpw46.png)
 ![f1-connect-api-performance](https://i.imgur.com/9FiC5VK.png)
 

@@ -58,6 +58,12 @@ export default async function Footer({ locale }: { locale: string }) {
         <p className="text-xs text-gray-500 dark:text-gray-400 flex gap-2 items-center">
           Made with <FaHeart /> by Rafa Canosa.
         </p>
+        <p className="text-xs text-gray-500 dark:text-gray-400">
+          This website is unofficial and is not associated in any way with the
+          Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE
+          WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of
+          Formula One Licensing B.V.
+        </p>
       </div>
     </footer>
   )
