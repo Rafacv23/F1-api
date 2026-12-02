@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Docs() {
   return (
-    <main className="pt-28">
+    <main>
       <div className="mx-auto max-w-7xl px-6 pb-6">
         <SponsorLogos locale="en" level={PARTNER_LEVEL} compact />
       </div>

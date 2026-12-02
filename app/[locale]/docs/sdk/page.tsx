@@ -32,7 +32,7 @@ const drivers = await f1Api.getDrivers()
 
 export default function SDKPage() {
   return (
-    <main className="max-w-3xl mt-32 mx-auto p-6 flex flex-col space-y-8">
+    <main className="max-w-3xl mx-auto p-6 flex flex-col space-y-8">
       <ArrayBread
         items={[
           { label: "Docs", link: "/docs" },
