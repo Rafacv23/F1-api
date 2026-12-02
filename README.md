@@ -30,6 +30,10 @@ No sponsors yet. [Become the first one](https://github.com/sponsors/Rafacv23).
 
 To add a sponsor, add one entry to [`app/data/sponsors.json`](app/data/sponsors.json) and run `npm run sponsors` to refresh this section. Logos live under `public/sponsors/`.
 
+## 📈 Landing usage figures
+
+The landing page shows the API usage figures stored in [`app/data/usage.json`](app/data/usage.json). Update the numbers and `updatedAt` once a month; no code changes are needed and the next deploy picks them up.
+
 ## 🛫 Endpoints
 
 You can find all the available endpoints in the [docs](https://f1api.dev/docs) section of the website.
