@@ -1,7 +1,6 @@
 import { MetadataRoute } from "next"
 import { SITE_URL } from "@/lib/constants"
 import { getAllArticles } from "@/lib/articles"
-import endpoints from "@/content/endpoints.json"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getAllArticles()
@@ -12,22 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.6,
     }
-  })
-
-  const endpointsPages = endpoints.map((endpoint) => ({
-    url: `${SITE_URL}/docs/${endpoint.section}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }))
-
-  const subendpointsPages = endpoints.flatMap((endpoint) => {
-    return endpoint.endpoints.map((subendpoint) => ({
-      url: `${SITE_URL}/docs/${endpoint.section}/${subendpoint.id}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    }))
   })
 
   return [
@@ -43,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/docs/sdk`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     {
       url: `${SITE_URL}/blog`,
@@ -75,7 +64,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     ...articleRoutes,
-    ...endpointsPages,
-    ...subendpointsPages,
   ]
 }
