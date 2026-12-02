@@ -1,0 +1,95 @@
+name: Update race data
+
+# Manual runs, required secrets and local usage: docs/update-task.md
+
+on:
+  # Hourly during the season. The task reads the calendar from the database and
+  # only scrapes the sessions that are due, so outside a race weekend it exits
+  # almost immediately.
+  schedule:
+    - cron: "0 * * * *"
+  # Manual fallback (plan B). Leave every input empty to run the automatic
+  # selection, or set a season (and round/session for a single result).
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Season, e.g. 2026. Use it with round (or with session for a championship); leave empty for automatic mode."
+        required: false
+        type: string
+      round:
+        description: "Round number. Required with year for session results."
+        required: false
+        type: string
+      session:
+        description: "fp1, fp2, fp3, qualy, sprint_qualy, sprint_race, race, drivers_championship, constructors_championship (default: race)"
+        required: false
+        type: string
+      slug:
+        description: "BBC slug when it differs from the Race_ID (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# A manual run waits for the current one instead of running two Playwright
+# browsers and two writers against the same tables at once.
+concurrency:
+  group: update-race-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Check required secrets
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN_WRITER: ${{ secrets.TURSO_AUTH_TOKEN_WRITER }}
+          PURGE_SECRET: ${{ secrets.PURGE_SECRET }}
+        run: |
+          for name in TURSO_DATABASE_URL TURSO_AUTH_TOKEN_WRITER PURGE_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing repository secret $name"
+              exit 1
+            fi
+          done
+
+      - name: Run update task
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN_WRITER: ${{ secrets.TURSO_AUTH_TOKEN_WRITER }}
+          PURGE_URL: ${{ vars.PURGE_URL || 'https://f1api.dev/api/purge' }}
+          PURGE_SECRET: ${{ secrets.PURGE_SECRET }}
+          INPUT_YEAR: ${{ inputs.year }}
+          INPUT_ROUND: ${{ inputs.round }}
+          INPUT_SESSION: ${{ inputs.session }}
+          INPUT_SLUG: ${{ inputs.slug }}
+        run: |
+          args=()
+          if [ -n "$INPUT_YEAR" ]; then
+            args+=(--year "$INPUT_YEAR")
+          fi
+          if [ -n "$INPUT_ROUND" ]; then
+            args+=(--round "$INPUT_ROUND")
+          fi
+          if [ -n "$INPUT_SESSION" ]; then
+            args+=(--session "$INPUT_SESSION")
+          fi
+          if [ -n "$INPUT_SLUG" ]; then
+            args+=(--slug "$INPUT_SLUG")
+          fi
+          node lib/scrap/index.js "${args[@]}"

@@ -47,7 +47,15 @@ const runTask = (args = ["--year", "2026", "--round", "22", "--session", "race"]
     execFile(
       "node",
       ["lib/scrap/index.js", ...args],
-      { env: { ...process.env, TURSO_DATABASE_URL: dbUrl, SCRAPE_BASE_URL: baseUrl } },
+      {
+        env: {
+          ...process.env,
+          TURSO_DATABASE_URL: dbUrl,
+          SCRAPE_BASE_URL: baseUrl,
+          PURGE_URL: "",
+          PURGE_SECRET: "",
+        },
+      },
       (err, stdout, stderr) =>
         resolve({ code: err ? (typeof err.code === "number" ? err.code : 1) : 0, output: stdout + stderr }),
     )
