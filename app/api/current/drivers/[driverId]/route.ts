@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
-import { InferModel, and, eq } from "drizzle-orm"
+import { CURRENT_YEAR } from "@/lib/constants"
+import {
+  apiNotFound,
+  apiResponse,
+  formatDriver,
+  formatTeam,
+  getLimitAndOffset,
+} from "@/lib/utils"
+import { and, eq } from "drizzle-orm"
 import { db } from "@/db"
 import {
   circuits,
@@ -14,14 +19,6 @@ import {
 } from "@/db/migrations/schema"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: string | number
-  championshipId: string
-  driver: InferModel<typeof drivers>
-  team: InferModel<typeof teams>
-  results: any
-}
 
 export async function GET(request: Request, context: any) {
   const queryParams = new URL(request.url).searchParams
@@ -55,7 +52,6 @@ export async function GET(request: Request, context: any) {
       .innerJoin(drivers, eq(results.driverId, drivers.driverId))
       .innerJoin(teams, eq(results.teamId, teams.teamId))
       .innerJoin(circuits, eq(races.circuit, circuits.circuitId))
-      //.leftJoin(sprintRace, eq(results.raceId, sprintRace.raceId))
       .where(
         and(
           eq(races.championshipId, `f1_${year}`),
@@ -72,31 +68,6 @@ export async function GET(request: Request, context: any) {
         "No results found for this driver and year, try with another one."
       )
     }
-
-    const driver = resultsData.map((row) => {
-      return {
-        driverId: row.Drivers.driverId,
-        name: row.Drivers.name,
-        surname: row.Drivers.surname,
-        nationality: row.Drivers.nationality,
-        birthday: row.Drivers.birthday,
-        number: row.Drivers.number,
-        shortName: row.Drivers.shortName,
-        url: row.Drivers.url,
-      }
-    })
-
-    const team = resultsData.map((row) => {
-      return {
-        teamId: row.Teams.teamId,
-        teamName: row.Teams.teamName,
-        teamNationality: row.Teams.teamNationality,
-        firstAppeareance: row.Teams.firstAppeareance,
-        constructorsChampionships: row.Teams.constructorsChampionships,
-        driversChampionships: row.Teams.driversChampionships,
-        url: row.Teams.url,
-      }
-    })
 
     const sprintResultsByRaceId = new Map(
       sprintResultsData.map((sprint) => [sprint.raceId, sprint])
@@ -145,24 +116,15 @@ export async function GET(request: Request, context: any) {
       }
     })
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      limit,
+      offset,
       total: processedData.length,
       season: year,
       championshipId: `f1_${year}`,
-      driver: driver[0],
-      team: team[0],
+      driver: formatDriver(resultsData[0].Drivers),
+      team: formatTeam(resultsData[0].Teams),
       results: processedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

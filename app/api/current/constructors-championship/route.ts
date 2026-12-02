@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import { CURRENT_YEAR } from "@/lib/constants"
+import {
+  apiNotFound,
+  apiResponse,
+  formatStandingTeam,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { constructorsClassifications, teams } from "@/db/migrations/schema"
 import { db } from "@/db"
 import { asc, eq } from "drizzle-orm"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: string | number
-  championshipId: string
-  constructors_championship: any
-}
 
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
@@ -36,39 +34,25 @@ export async function GET(request: Request) {
     }
 
     const processedData = teamStandingsData.map((team) => {
+      // Standings omit teamId from the nested team (it's on the row).
+      const { teamId: _, ...teamInfo } = formatStandingTeam(team.Teams)
       return {
         classificationId: team.Constructors_Classifications.classificationId,
         teamId: team.Constructors_Classifications.teamId,
         points: team.Constructors_Classifications.points,
         position: team.Constructors_Classifications.position,
         wins: team.Constructors_Classifications.wins ?? 0,
-        team: {
-          teamName: team.Teams.teamName,
-          country: team.Teams.teamNationality,
-          firstAppareance: team.Teams.firstAppeareance,
-          constructorsChampionships: team.Teams.constructorsChampionships,
-          driversChampionships: team.Teams.driversChampionships,
-          url: team.Teams.url,
-        },
+        team: teamInfo,
       }
     })
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      limit,
+      offset,
       total: processedData.length,
       season: year,
       championshipId: `f1_${year}`,
       constructors_championship: processedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

@@ -1,17 +1,11 @@
 import { NextResponse } from "next/server"
 import { CURRENT_YEAR, SITE_NAME } from "@/lib/constants"
-import { apiNotFound } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
-import { InferModel, eq } from "drizzle-orm"
+import { apiNotFound, apiResponse, formatTeam } from "@/lib/utils"
+import { eq } from "drizzle-orm"
 import { teams } from "@/db/migrations/schema"
 import { db } from "@/db"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  team: InferModel<typeof teams>[]
-}
 
 export async function GET(request: Request, context: any) {
   try {
@@ -30,32 +24,11 @@ export async function GET(request: Request, context: any) {
       )
     }
 
-    // Procesamos los datos
-    const processedData = teamData.map((row) => {
-      return {
-        teamId: row.teamId,
-        teamName: row.teamName,
-        teamNationality: row.teamNationality,
-        firstAppeareance: row.firstAppeareance,
-        constructorsChampionships: row.constructorsChampionships,
-        driversChampionships: row.driversChampionships,
-        url: row.url,
-      }
-    })
-
-    const response: ApiResponse = {
-      api: SITE_NAME,
-      url: request.url,
-      total: processedData.length,
+    return apiResponse(request, {
+      api: SITE_NAME, // legacy value kept for output compatibility
+      total: teamData.length,
       season: year,
-      team: processedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
+      team: teamData.map(formatTeam),
     })
   } catch (error) {
     console.log(error)

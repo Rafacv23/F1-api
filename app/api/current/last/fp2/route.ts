@@ -1,23 +1,20 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
+import { CURRENT_YEAR } from "@/lib/constants"
 import {
   apiNotFound,
+  apiResponse,
   convertToTimezone,
+  formatPracticeDriver,
+  formatRaceCircuit,
+  formatResultTeam,
   getDay,
   getLimitAndOffset,
 } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
 import { db } from "@/db"
 import { eq, and, desc, lte } from "drizzle-orm"
 import { circuits, drivers, fp2, races, teams } from "@/db/migrations/schema"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  timezone?: string
-  races: any
-}
 
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
@@ -70,56 +67,18 @@ export async function GET(request: Request) {
       timezone
     )
 
-    // Procesamos los datos
     const processedData = fp2Data.map((row) => ({
       fp2Id: row.FP2.fp2Id,
       driverId: row.FP2.driverId,
       teamId: row.FP2.teamId,
       time: row.FP2.time,
-      driver: {
-        driverId: row.FP2.driverId,
-        name: row.Drivers.name,
-        surname: row.Drivers.surname,
-        nationality: row.Drivers.nationality,
-        number: row.Drivers.number,
-        shortName: row.Drivers.shortName,
-        birthday: row.Drivers.birthday,
-        url: row.Drivers.url,
-      },
-      team: {
-        teamId: row.FP2.teamId,
-        teamName: row.Teams.teamName,
-        nationality: row.Teams.teamNationality,
-        firstAppareance: row.Teams.firstAppeareance,
-        constructorsChampionships: row.Teams.constructorsChampionships,
-        driversChampionships: row.Teams.driversChampionships,
-        url: row.Teams.url,
-      },
+      driver: formatPracticeDriver(row.Drivers),
+      team: formatResultTeam(row.Teams),
     }))
 
-    const circuitData = {
-      circuitId: race.Circuits.circuitId,
-      circuitName: race.Circuits.circuitName,
-      country: race.Circuits.country,
-      city: race.Circuits.city,
-      circuitLength:
-        race.Circuits.circuitLength !== null && race.Circuits.circuitLength !== undefined
-          ? `${race.Circuits.circuitLength}km`
-          : null,
-      lapRecord: race.Circuits.lapRecord,
-      firstParticipationYear: race.Circuits.firstParticipationYear,
-      corners: race.Circuits.numberOfCorners,
-      fastestLapDriverId: race.Circuits.fastestLapDriverId,
-      fastestLapTeamId: race.Circuits.fastestLapTeamId,
-      fastestLapYear: race.Circuits.fastestLapYear,
-      url: race.Circuits.url,
-    }
-
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      limit,
+      offset,
       timezone: timezone || undefined,
       total: fp2Data.length,
       season: year,
@@ -130,16 +89,9 @@ export async function GET(request: Request) {
         url: race.Races.url,
         raceId: race.Races.raceId,
         raceName: race.Races.raceName,
-        circuit: circuitData,
+        circuit: formatRaceCircuit(race.Circuits),
         fp2Results: processedData,
       },
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

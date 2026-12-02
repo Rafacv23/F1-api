@@ -1,21 +1,17 @@
 import { NextResponse } from "next/server"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
-import { BaseApiResponse } from "@/lib/definitions"
-import { InferModel, eq, asc } from "drizzle-orm"
+import {
+  apiNotFound,
+  apiResponse,
+  formatDriver,
+  getLimitAndOffset,
+} from "@/lib/utils"
+import { CURRENT_YEAR } from "@/lib/constants"
+import { eq, asc } from "drizzle-orm"
 import { driverClassifications, drivers } from "@/db/migrations/schema"
 import { db } from "@/db"
 
 export const revalidate = 600
 
-type Driver = InferModel<typeof drivers>
-type ExtendedDriver = Driver & { teamId: string | null }
-
-interface ApiResponse extends BaseApiResponse {
-  season: string | number
-  championshipId: string
-  drivers: ExtendedDriver[]
-}
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
@@ -23,17 +19,7 @@ export async function GET(request: Request) {
     const year = CURRENT_YEAR
 
     const driversData = await db
-      .select({
-        driverId: drivers.driverId,
-        name: drivers.name,
-        surname: drivers.surname,
-        nationality: drivers.nationality,
-        birthday: drivers.birthday,
-        number: drivers.number,
-        shortName: drivers.shortName,
-        url: drivers.url,
-        teamId: driverClassifications.teamId,
-      })
+      .select({ driver: drivers, teamId: driverClassifications.teamId })
       .from(drivers)
       .innerJoin(
         driverClassifications,
@@ -51,22 +37,16 @@ export async function GET(request: Request) {
       )
     }
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
+    return apiResponse(request, {
       limit,
       offset,
       total: driversData.length,
       season: year,
       championshipId: `f1_${year}`,
-      drivers: driversData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
+      drivers: driversData.map((row) => ({
+        ...formatDriver(row.driver),
+        teamId: row.teamId,
+      })),
     })
   } catch (error) {
     console.log(error)

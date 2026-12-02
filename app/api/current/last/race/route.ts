@@ -1,19 +1,20 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
-import { apiNotFound, convertToTimezone, getLimitAndOffset } from "@/lib/utils"
-import { getDay } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import { CURRENT_YEAR } from "@/lib/constants"
+import {
+  apiNotFound,
+  apiResponse,
+  convertToTimezone,
+  formatResultCircuit,
+  formatResultDriver,
+  formatResultTeam,
+  getDay,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import { circuits, drivers, races, results, teams } from "@/db/migrations/schema"
 import { eq, and, lte, desc } from "drizzle-orm"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  timezone?: string
-  races: any
-}
 
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
@@ -65,7 +66,6 @@ export async function GET(request: Request) {
       timezone
     )
 
-    // Procesamos los datos de los resultados
     const processedData = resultsData.map((result) => ({
       position: String(result.Results.finishingPosition),
       points: result.Results.pointsObtained,
@@ -73,50 +73,13 @@ export async function GET(request: Request) {
       time: result.Results.raceTime,
       fastLap: result.Results.fastLap,
       retired: result.Results.retired,
-      driver: {
-        driverId: result.Results.driverId,
-        number: result.Drivers.number,
-        shortName: result.Drivers.shortName,
-        url: result.Drivers.url,
-        name: result.Drivers.name,
-        surname: result.Drivers.surname,
-        nationality: result.Drivers.nationality,
-        birthday: result.Drivers.birthday,
-      },
-      team: {
-        teamId: result.Results.teamId,
-        teamName: result.Teams.teamName,
-        nationality: result.Teams.teamNationality,
-        firstAppareance: result.Teams.firstAppeareance,
-        constructorsChampionships: result.Teams.constructorsChampionships,
-        driversChampionships: result.Teams.driversChampionships,
-        url: result.Teams.url,
-      },
+      driver: formatResultDriver(result.Drivers),
+      team: formatResultTeam(result.Teams),
     }))
 
-    const circuitData = {
-      circuitId: race.Circuits.circuitId,
-      circuitName: race.Circuits.circuitName,
-      country: race.Circuits.country,
-      city: race.Circuits.city,
-      circuitLength:
-        race.Circuits.circuitLength !== null && race.Circuits.circuitLength !== undefined
-          ? `${race.Circuits.circuitLength}km`
-          : null,
-      corners: race.Circuits.numberOfCorners,
-      firstParticipationYear: race.Circuits.firstParticipationYear,
-      lapRecord: race.Circuits.lapRecord,
-      fastestLapDriverId: race.Circuits.fastestLapDriverId,
-      fastestLapTeamId: race.Circuits.fastestLapTeamId,
-      fastestLapYear: race.Circuits.fastestLapYear,
-      url: race.Circuits.url,
-    }
-
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      limit,
+      offset,
       timezone: timezone || undefined,
       total: resultsData.length,
       season: year,
@@ -127,16 +90,9 @@ export async function GET(request: Request) {
         url: race.Races.url,
         raceId: race.Races.raceId,
         raceName: race.Races.raceName,
-        circuit: circuitData,
+        circuit: formatResultCircuit(race.Circuits),
         results: processedData,
       },
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

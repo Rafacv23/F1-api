@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
-import { apiNotFound, getDay, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import { CURRENT_YEAR } from "@/lib/constants"
+import {
+  apiNotFound,
+  apiResponse,
+  formatRaceCircuit,
+  formatResultTeam,
+  formatSprintDriver,
+  getDay,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import {
   circuits,
@@ -13,12 +20,6 @@ import {
 import { and, desc, eq, lte } from "drizzle-orm"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  timezone?: string
-  races: any
-}
 
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
@@ -77,73 +78,30 @@ export async function GET(request: Request) {
       sq2: row.Sprint_Qualy.sq2,
       sq3: row.Sprint_Qualy.sq3,
       gridPosition: row.Sprint_Qualy.gridPosition,
-      driver: {
-        driverId: row.Drivers.driverId,
-        number: row.Drivers.number,
-        name: row.Drivers.name,
-        surname: row.Drivers.surname,
-        shortName: row.Drivers.shortName,
-        url: row.Drivers.url,
-        nationality: row.Drivers.nationality,
-        birthday: row.Drivers.birthday,
-      },
-      team: {
-        teamId: row.Teams.teamId,
-        teamName: row.Teams.teamName,
-        nationality: row.Teams.teamNationality,
-        firstAppareance: row.Teams.firstAppeareance,
-        constructorsChampionships: row.Teams.constructorsChampionships,
-        driversChampionships: row.Teams.driversChampionships,
-        url: row.Teams.url,
-      },
+      driver: formatSprintDriver(row.Drivers),
+      team: formatResultTeam(row.Teams),
     }))
 
-    const circuitData = {
-      circuitId: sprintQualyData[0].Circuits.circuitId,
-      circuitName: sprintQualyData[0].Circuits.circuitName,
-      country: sprintQualyData[0].Circuits.country,
-      city: sprintQualyData[0].Circuits.city,
-      circuitLength:
-        sprintQualyData[0].Circuits.circuitLength !== null &&
-        sprintQualyData[0].Circuits.circuitLength !== undefined
-          ? `${sprintQualyData[0].Circuits.circuitLength}km`
-          : null,
-      lapRecord: sprintQualyData[0].Circuits.lapRecord,
-      firstParticipationYear:
-        sprintQualyData[0].Circuits.firstParticipationYear,
-      corners: sprintQualyData[0].Circuits.numberOfCorners,
-      fastestLapDriverId: sprintQualyData[0].Circuits.fastestLapDriverId,
-      fastestLapTeamId: sprintQualyData[0].Circuits.fastestLapTeamId,
-      fastestLapYear: sprintQualyData[0].Circuits.fastestLapYear,
-      url: sprintQualyData[0].Circuits.url,
-    }
-
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit,
-      offset,
-      total: processedData.length,
-      season: year,
-      races: {
-        date: race.sprintQualyDate,
-        time: race.sprintQualyTime,
-        raceId: race.raceId,
-        raceName: race.raceName,
-        round: race.round,
-        url: race.url,
-        circuit: circuitData,
-        sprintQualyResults: processedData,
+    return apiResponse(
+      request,
+      {
+        limit,
+        offset,
+        total: processedData.length,
+        season: year,
+        races: {
+          date: race.sprintQualyDate,
+          time: race.sprintQualyTime,
+          raceId: race.raceId,
+          raceName: race.raceName,
+          round: race.round,
+          url: race.url,
+          circuit: formatRaceCircuit(sprintQualyData[0].Circuits),
+          sprintQualyResults: processedData,
+        },
       },
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control":
-          "public, s-maxage=120, max-age=30, stale-while-revalidate=600, stale-if-error=86400",
-      },
-      status: 200,
-    })
+      "public, s-maxage=120, max-age=30, stale-while-revalidate=600, stale-if-error=86400"
+    )
   } catch (error) {
     console.log(error)
     return NextResponse.json({ message: "Server error" }, { status: 500 })

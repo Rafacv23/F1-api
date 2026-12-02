@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server"
 import { CURRENT_YEAR, SITE_NAME } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
-import { InferModel, asc, eq } from "drizzle-orm"
+import {
+  apiNotFound,
+  apiResponse,
+  formatTeam,
+  getLimitAndOffset,
+} from "@/lib/utils"
+import { asc, eq } from "drizzle-orm"
 import { constructorsClassifications, teams } from "@/db/migrations/schema"
 import { db } from "@/db"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  teams: InferModel<typeof teams>[]
-  championshipId: string
-  season: string | number
-}
 
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
@@ -20,15 +18,7 @@ export async function GET(request: Request) {
   try {
     const year = CURRENT_YEAR
     const teamsData = await db
-      .select({
-        teamId: teams.teamId,
-        teamName: teams.teamName,
-        teamNationality: teams.teamNationality,
-        firstAppeareance: teams.firstAppeareance,
-        constructorsChampionships: teams.constructorsChampionships,
-        driversChampionships: teams.driversChampionships,
-        url: teams.url,
-      })
+      .select({ team: teams })
       .from(teams)
       .innerJoin(
         constructorsClassifications,
@@ -46,22 +36,14 @@ export async function GET(request: Request) {
       )
     }
 
-    const response: ApiResponse = {
-      api: SITE_NAME,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      api: SITE_NAME, // legacy value kept for output compatibility
+      limit,
+      offset,
       total: teamsData.length,
       season: year,
       championshipId: `f1_${year}`,
-      teams: teamsData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
+      teams: teamsData.map((row) => formatTeam(row.team)),
     })
   } catch (error) {
     console.log(error)

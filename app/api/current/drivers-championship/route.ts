@@ -1,18 +1,17 @@
 import { NextResponse } from "next/server"
 import { CURRENT_YEAR, SITE_NAME } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import {
+  apiNotFound,
+  apiResponse,
+  formatDriver,
+  formatStandingTeam,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import { asc, eq } from "drizzle-orm"
 import { driverClassifications, drivers, teams } from "@/db/migrations/schema"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  championshipId: string
-  drivers_championship: any
-}
 
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
@@ -37,6 +36,8 @@ export async function GET(request: Request) {
     }
 
     const formattedDriverStandings = driverStandings.map((driver) => {
+      // Standings omit driverId from the nested driver (it's on the row).
+      const { driverId: _, ...driverInfo } = formatDriver(driver.Drivers)
       return {
         classificationId: driver.Driver_Classifications.classificationId,
         driverId: driver.Driver_Classifications.driverId,
@@ -44,43 +45,19 @@ export async function GET(request: Request) {
         points: driver.Driver_Classifications.points,
         position: driver.Driver_Classifications.position,
         wins: driver.Driver_Classifications.wins ?? 0,
-        driver: {
-          name: driver.Drivers.name,
-          surname: driver.Drivers.surname,
-          nationality: driver.Drivers.nationality,
-          birthday: driver.Drivers.birthday,
-          number: driver.Drivers.number,
-          shortName: driver.Drivers.shortName,
-          url: driver.Drivers.url,
-        },
-        team: {
-          teamId: driver.Teams.teamId,
-          teamName: driver.Teams.teamName,
-          country: driver.Teams.teamNationality,
-          firstAppareance: driver.Teams.firstAppeareance,
-          constructorsChampionships: driver.Teams.constructorsChampionships,
-          driversChampionships: driver.Teams.driversChampionships,
-          url: driver.Teams.url,
-        },
+        driver: driverInfo,
+        team: formatStandingTeam(driver.Teams),
       }
     })
 
-    const response: ApiResponse = {
-      api: SITE_NAME,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      api: SITE_NAME, // legacy value kept for output compatibility
+      limit,
+      offset,
       total: driverStandings.length,
       season: year,
       championshipId: `f1_${year}`,
       drivers_championship: formattedDriverStandings,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)
