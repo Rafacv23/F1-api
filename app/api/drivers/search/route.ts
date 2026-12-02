@@ -1,31 +1,28 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import {
+  apiNotFound,
+  apiResponse,
+  formatDriver,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import { drivers } from "@/db/migrations/schema"
-import { InferModel, like, or } from "drizzle-orm"
+import { like, or } from "drizzle-orm"
 
 export const revalidate = 600
-
-type Drivers = InferModel<typeof drivers>
-
-interface ApiResponse extends BaseApiResponse {
-  query: string
-  drivers: Drivers[]
-}
 
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
+  const query = queryParams.get("q") ?? ""
   try {
     const driversData = await db
       .select()
       .from(drivers)
       .where(
         or(
-          like(drivers.surname, `%${queryParams.get("q") ?? ""}%`),
-          like(drivers.name, `%${queryParams.get("q") ?? ""}%`)
+          like(drivers.surname, `%${query}%`),
+          like(drivers.name, `%${query}%`)
         )
       )
       .limit(limit)
@@ -36,22 +33,19 @@ export async function GET(request: Request) {
       return apiNotFound(request, "No drivers found.")
     }
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
-      query: queryParams.get("q") ?? "",
-      total: driversData.length,
-      drivers: driversData,
-    }
+    const formattedDrivers = driversData.map(formatDriver)
 
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=300, stale-while-revalidate=30",
+    return apiResponse(
+      request,
+      {
+        limit,
+        offset,
+        query,
+        total: formattedDrivers.length,
+        drivers: formattedDrivers,
       },
-      status: 200,
-    })
+      "public, max-age=300, stale-while-revalidate=30"
+    )
   } catch (error) {
     console.error("Error:", error)
     return NextResponse.json({ message: "Server error" }, { status: 500 })

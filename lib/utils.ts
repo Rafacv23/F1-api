@@ -11,6 +11,256 @@ export function cn(...inputs: ClassValue[]) {
 
 import { NextResponse } from "next/server"
 import { SITE_URL } from "@/lib/constants"
+import type { InferSelectModel } from "drizzle-orm"
+import type { circuits, drivers, races, teams } from "@/db/migrations/schema"
+
+export type DriverRow = InferSelectModel<typeof drivers>
+export type TeamRow = InferSelectModel<typeof teams>
+export type CircuitRow = InferSelectModel<typeof circuits>
+export type RaceRow = InferSelectModel<typeof races>
+
+export function formatDriver(driver: DriverRow) {
+  return {
+    driverId: driver.driverId,
+    name: driver.name,
+    surname: driver.surname,
+    nationality: driver.nationality,
+    birthday: driver.birthday,
+    number: driver.number,
+    shortName: driver.shortName,
+    url: driver.url,
+  }
+}
+
+export function formatTeam(team: TeamRow) {
+  return {
+    teamId: team.teamId,
+    teamName: team.teamName,
+    teamNationality: team.teamNationality,
+    firstAppeareance: team.firstAppeareance,
+    constructorsChampionships: team.constructorsChampionships,
+    driversChampionships: team.driversChampionships,
+    url: team.url,
+  }
+}
+
+export function formatCircuit(circuit: CircuitRow) {
+  return {
+    circuitId: circuit.circuitId,
+    circuitName: circuit.circuitName,
+    country: circuit.country,
+    city: circuit.city,
+    circuitLength: circuit.circuitLength,
+    lapRecord: circuit.lapRecord,
+    firstParticipationYear: circuit.firstParticipationYear,
+    numberOfCorners: circuit.numberOfCorners,
+    fastestLapDriverId: circuit.fastestLapDriverId,
+    fastestLapTeamId: circuit.fastestLapTeamId,
+    fastestLapYear: circuit.fastestLapYear,
+    url: circuit.url,
+  }
+}
+
+const km = (length: number | null) => (length == null ? null : `${length}km`)
+
+// Circuit embedded in a race or session: length with "km", `corners`.
+export function formatRaceCircuit(circuit: CircuitRow) {
+  return {
+    circuitId: circuit.circuitId,
+    circuitName: circuit.circuitName,
+    country: circuit.country,
+    city: circuit.city,
+    circuitLength: km(circuit.circuitLength),
+    lapRecord: circuit.lapRecord,
+    firstParticipationYear: circuit.firstParticipationYear,
+    corners: circuit.numberOfCorners,
+    fastestLapDriverId: circuit.fastestLapDriverId,
+    fastestLapTeamId: circuit.fastestLapTeamId,
+    fastestLapYear: circuit.fastestLapYear,
+    url: circuit.url,
+  }
+}
+
+// The per-route key orders below are public output (snapshotted): keep them.
+
+// Circuit in race and sprint results.
+export function formatResultCircuit(circuit: CircuitRow) {
+  return {
+    circuitId: circuit.circuitId,
+    circuitName: circuit.circuitName,
+    country: circuit.country,
+    city: circuit.city,
+    circuitLength: km(circuit.circuitLength),
+    corners: circuit.numberOfCorners,
+    firstParticipationYear: circuit.firstParticipationYear,
+    lapRecord: circuit.lapRecord,
+    fastestLapDriverId: circuit.fastestLapDriverId,
+    fastestLapTeamId: circuit.fastestLapTeamId,
+    fastestLapYear: circuit.fastestLapYear,
+    url: circuit.url,
+  }
+}
+
+// Driver in race and qualy results.
+export function formatResultDriver(driver: DriverRow) {
+  return {
+    driverId: driver.driverId,
+    number: driver.number,
+    shortName: driver.shortName,
+    url: driver.url,
+    name: driver.name,
+    surname: driver.surname,
+    nationality: driver.nationality,
+    birthday: driver.birthday,
+  }
+}
+
+// Driver in fp1/fp2/fp3 results.
+export function formatPracticeDriver(driver: DriverRow) {
+  return {
+    driverId: driver.driverId,
+    name: driver.name,
+    surname: driver.surname,
+    nationality: driver.nationality,
+    number: driver.number,
+    shortName: driver.shortName,
+    birthday: driver.birthday,
+    url: driver.url,
+  }
+}
+
+// Driver in sprint qualy/race results.
+export function formatSprintDriver(driver: DriverRow) {
+  return {
+    driverId: driver.driverId,
+    number: driver.number,
+    name: driver.name,
+    surname: driver.surname,
+    shortName: driver.shortName,
+    url: driver.url,
+    nationality: driver.nationality,
+    birthday: driver.birthday,
+  }
+}
+
+// Team in race, qualy and practice results.
+export function formatResultTeam(team: TeamRow) {
+  return {
+    teamId: team.teamId,
+    teamName: team.teamName,
+    nationality: team.teamNationality,
+    firstAppareance: team.firstAppeareance,
+    constructorsChampionships: team.constructorsChampionships,
+    driversChampionships: team.driversChampionships,
+    url: team.url,
+  }
+}
+
+// Team in drivers/constructors championship standings.
+export function formatStandingTeam(team: TeamRow) {
+  return {
+    teamId: team.teamId,
+    teamName: team.teamName,
+    country: team.teamNationality,
+    firstAppareance: team.firstAppeareance,
+    constructorsChampionships: team.constructorsChampionships,
+    driversChampionships: team.driversChampionships,
+    url: team.url,
+  }
+}
+
+export function formatRace(
+  race: {
+    Races: RaceRow
+    Circuits: CircuitRow
+    Drivers?: DriverRow | null
+    Teams?: TeamRow | null
+  },
+  timezone: string | null = null
+) {
+  return {
+    raceId: race.Races.raceId,
+    championshipId: race.Races.championshipId,
+    raceName: race.Races.raceName,
+    schedule: {
+      race: convertToTimezone(
+        race.Races.raceDate,
+        race.Races.raceTime,
+        timezone
+      ),
+      qualy: convertToTimezone(
+        race.Races.qualyDate,
+        race.Races.qualyTime,
+        timezone
+      ),
+      fp1: convertToTimezone(race.Races.fp1Date, race.Races.fp1Time, timezone),
+      fp2: convertToTimezone(race.Races.fp2Date, race.Races.fp2Time, timezone),
+      fp3: convertToTimezone(race.Races.fp3Date, race.Races.fp3Time, timezone),
+      sprintQualy: convertToTimezone(
+        race.Races.sprintQualyDate,
+        race.Races.sprintQualyTime,
+        timezone
+      ),
+      sprintRace: convertToTimezone(
+        race.Races.sprintRaceDate,
+        race.Races.sprintRaceTime,
+        timezone
+      ),
+    },
+    laps: race.Races.laps,
+    round: race.Races.round,
+    url: race.Races.url,
+    fast_lap: {
+      fast_lap: race.Races.fastLap,
+      fast_lap_driver_id: race.Races.fastLapDriverId,
+      fast_lap_team_id: race.Races.fastLapTeamId,
+    },
+    circuit: formatRaceCircuit(race.Circuits),
+    winner: race.Drivers?.driverId
+      ? {
+          driverId: race.Drivers.driverId,
+          name: race.Drivers.name,
+          surname: race.Drivers.surname,
+          country: race.Drivers.nationality,
+          birthday: race.Drivers.birthday,
+          number: race.Drivers.number,
+          shortName: race.Drivers.shortName,
+          url: race.Drivers.url,
+        }
+      : null,
+    teamWinner: race.Teams?.teamId
+      ? {
+          teamId: race.Teams.teamId,
+          teamName: race.Teams.teamName,
+          country: race.Teams.teamNationality,
+          firstAppearance: race.Teams.firstAppeareance,
+          constructorsChampionships: race.Teams.constructorsChampionships,
+          driversChampionships: race.Teams.driversChampionships,
+          url: race.Teams.url,
+        }
+      : null,
+  }
+}
+
+export function apiResponse(
+  request: Request,
+  body: Record<string, unknown>,
+  cacheControl = "public, max-age=600, stale-while-revalidate=60"
+) {
+  return NextResponse.json(
+    {
+      api: SITE_URL,
+      url: request.url,
+      ...body,
+    },
+    {
+      headers: {
+        "Cache-Control": cacheControl,
+      },
+      status: 200,
+    }
+  )
+}
 
 export function apiNotFound(request: Request, message: string) {
   return NextResponse.json(

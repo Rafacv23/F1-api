@@ -1,33 +1,29 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import {
+  apiNotFound,
+  apiResponse,
+  formatCircuit,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import { circuits } from "@/db/migrations/schema"
-import { InferModel, or, like } from "drizzle-orm"
+import { or, like } from "drizzle-orm"
 
 export const revalidate = 600
 
-type Circuit = InferModel<typeof circuits>
-
-interface ApiResponse extends BaseApiResponse {
-  circuits: Circuit[]
-  query: string
-}
-
 export async function GET(request: Request) {
   const queryParams = new URL(request.url).searchParams
-
   const { limit, offset } = getLimitAndOffset(queryParams)
+  const query = queryParams.get("q") ?? ""
   try {
     const circuitsData = await db
       .select()
       .from(circuits)
       .where(
         or(
-          like(circuits.circuitName, `%${queryParams.get("q") ?? ""}%`),
-          like(circuits.city, `%${queryParams.get("q") ?? ""}%`),
-          like(circuits.country, `%${queryParams.get("q") ?? ""}%`)
+          like(circuits.circuitName, `%${query}%`),
+          like(circuits.city, `%${query}%`),
+          like(circuits.country, `%${query}%`)
         )
       )
       .limit(limit)
@@ -37,21 +33,14 @@ export async function GET(request: Request) {
       return apiNotFound(request, "No circuits found.")
     }
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
-      query: queryParams.get("q") ?? "",
-      total: circuitsData.length,
-      circuits: circuitsData,
-    }
+    const formattedCircuits = circuitsData.map(formatCircuit)
 
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
+    return apiResponse(request, {
+      limit,
+      offset,
+      query,
+      total: formattedCircuits.length,
+      circuits: formattedCircuits,
     })
   } catch (error) {
     console.log(error)
