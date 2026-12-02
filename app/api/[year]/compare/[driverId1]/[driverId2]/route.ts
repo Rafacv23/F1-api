@@ -1,8 +1,6 @@
 import { db } from "@/db"
 import { driverClassifications, drivers } from "@/db/migrations/schema"
-import { SITE_URL } from "@/lib/constants"
-import { BaseApiResponse } from "@/lib/definitions"
-import { apiNotFound } from "@/lib/utils"
+import { apiNotFound, apiResponse, formatDriver } from "@/lib/utils"
 import { and, eq, or, sql } from "drizzle-orm"
 import { NextResponse } from "next/server"
 
@@ -38,26 +36,6 @@ export interface ProcessedComparison {
   bestGridPosition: DriverStats
   dnfs: DriverStats
 }
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  championshipId: string
-  drivers: DriverInfo[]
-  comparison: ProcessedComparison
-}
-
-type DriverInfo = {
-  driverId1?: string
-  driverId2?: string
-  name: string
-  surname: string
-  nationality: string
-  birthday: string
-  number: number | null
-  shortName: string | null
-  url: string | null
-  teamId: string | null
-}
-
 export async function GET(request: Request, context: any) {
   try {
     const { year, driverId1, driverId2 } = context.params
@@ -121,30 +99,15 @@ export async function GET(request: Request, context: any) {
     const driver1Points = driversPointsData[0].Driver_Classifications.points
     const driver2Points = driversPointsData[1].Driver_Classifications.points
 
-    const driversInfo = [
-      {
-        driverId1: driverId1,
-        name: driversPointsData[0].Drivers.name,
-        surname: driversPointsData[0].Drivers.surname,
-        nationality: driversPointsData[0].Drivers.nationality,
-        birthday: driversPointsData[0].Drivers.birthday,
-        number: driversPointsData[0].Drivers.number,
-        shortName: driversPointsData[0].Drivers.shortName,
-        url: driversPointsData[0].Drivers.url,
-        teamId: driversPointsData[0].Driver_Classifications.teamId,
-      },
-      {
-        driverId2: driverId2,
-        name: driversPointsData[1].Drivers.name,
-        surname: driversPointsData[1].Drivers.surname,
-        nationality: driversPointsData[1].Drivers.nationality,
-        birthday: driversPointsData[1].Drivers.birthday,
-        number: driversPointsData[1].Drivers.number,
-        shortName: driversPointsData[1].Drivers.shortName,
-        url: driversPointsData[1].Drivers.url,
-        teamId: driversPointsData[1].Driver_Classifications.teamId,
-      },
-    ]
+    // Output key is `driverId1`/`driverId2` instead of `driverId`.
+    const driversInfo = driversPointsData.map((row, i) => {
+      const { driverId, ...driver } = formatDriver(row.Drivers)
+      return {
+        [`driverId${i + 1}`]: driverId,
+        ...driver,
+        teamId: row.Driver_Classifications.teamId,
+      }
+    })
 
     const processedData: ProcessedComparison = {
       totalRaces: result.Total_Races,
@@ -196,20 +159,11 @@ export async function GET(request: Request, context: any) {
       },
     }
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
+    return apiResponse(request, {
       season: parseInt(year),
       championshipId: `f1_${year}`,
       drivers: driversInfo,
       comparison: processedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

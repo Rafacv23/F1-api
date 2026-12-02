@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import {
+  apiNotFound,
+  apiResponse,
+  formatDriver,
+  formatTeam,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import {
   circuits,
@@ -11,17 +15,9 @@ import {
   sprintRace,
   teams,
 } from "@/db/migrations/schema"
-import { eq, and, InferModel } from "drizzle-orm"
+import { eq, and } from "drizzle-orm"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: string | number
-  championshipId: string
-  driver: InferModel<typeof drivers>
-  team: InferModel<typeof teams>
-  results: any
-}
 
 export async function GET(request: Request, context: any) {
   const queryParams = new URL(request.url).searchParams
@@ -72,31 +68,6 @@ export async function GET(request: Request, context: any) {
       )
     }
 
-    const driver = resultsData.map((row) => {
-      return {
-        driverId: row.Drivers.driverId,
-        name: row.Drivers.name,
-        surname: row.Drivers.surname,
-        nationality: row.Drivers.nationality,
-        birthday: row.Drivers.birthday,
-        number: row.Drivers.number,
-        shortName: row.Drivers.shortName,
-        url: row.Drivers.url,
-      }
-    })
-
-    const team = resultsData.map((row) => {
-      return {
-        teamId: row.Teams.teamId,
-        teamName: row.Teams.teamName,
-        teamNationality: row.Teams.teamNationality,
-        firstAppeareance: row.Teams.firstAppeareance,
-        constructorsChampionships: row.Teams.constructorsChampionships,
-        driversChampionships: row.Teams.driversChampionships,
-        url: row.Teams.url,
-      }
-    })
-
     const sprintResultsByRaceId = new Map(
       sprintResultsData.map((sprint) => [sprint.raceId, sprint])
     )
@@ -144,24 +115,15 @@ export async function GET(request: Request, context: any) {
       }
     })
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      limit,
+      offset,
       total: processedData.length,
       season: parseInt(year),
       championshipId: `f1_${year}`,
-      driver: driver[0],
-      team: team[0],
+      driver: formatDriver(resultsData[0].Drivers),
+      team: formatTeam(resultsData[0].Teams),
       results: processedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

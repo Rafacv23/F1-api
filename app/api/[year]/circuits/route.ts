@@ -1,32 +1,16 @@
 import { NextResponse } from "next/server"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
+import {
+  apiNotFound,
+  apiResponse,
+  formatCircuit,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { SITE_NAME } from "@/lib/constants"
-import { BaseApiResponse } from "@/lib/definitions"
 import { db } from "@/db"
 import { circuits, races } from "@/db/migrations/schema"
 import { eq } from "drizzle-orm"
 
 export const revalidate = 600
-
-type Circuit = {
-  circuitId: string | null
-  circuitName: string | null
-  country: string | null
-  city: string | null
-  circuitLength: number | null
-  firstParticipationYear: number | null
-  corners?: number | null
-  lapRecord: string | null
-  fastestLapDriverId: string | null
-  fastestLapTeamId: string | null
-  fastestLapYear: number | null
-  url: string | null
-}
-
-interface ApiResponse extends BaseApiResponse {
-  season: string | number
-  circuits: Circuit[]
-}
 
 export async function GET(request: Request, context: any) {
   const queryParams = new URL(request.url).searchParams
@@ -35,20 +19,7 @@ export async function GET(request: Request, context: any) {
     const { year } = context.params
 
     const circuitsData = await db
-      .select({
-        circuitId: races.circuit,
-        circuitName: circuits.circuitName,
-        country: circuits.country,
-        city: circuits.city,
-        circuitLength: circuits.circuitLength,
-        lapRecord: circuits.lapRecord,
-        firstParticipationYear: circuits.firstParticipationYear,
-        numberOfCorners: circuits.numberOfCorners,
-        fastestLapDriverId: circuits.fastestLapDriverId,
-        fastestLapTeamId: circuits.fastestLapTeamId,
-        fastestLapYear: circuits.fastestLapYear,
-        url: circuits.url,
-      })
+      .select({ circuit: circuits })
       .from(circuits)
       .innerJoin(races, eq(circuits.circuitId, races.circuit))
       .where(eq(races.championshipId, `f1_${year}`))
@@ -62,21 +33,13 @@ export async function GET(request: Request, context: any) {
       )
     }
 
-    const response: ApiResponse = {
-      api: SITE_NAME,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      api: SITE_NAME, // legacy value kept for output compatibility
+      limit,
+      offset,
       total: circuitsData.length,
       season: parseInt(year),
-      circuits: circuitsData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
+      circuits: circuitsData.map((row) => formatCircuit(row.circuit)),
     })
   } catch (error) {
     console.log(error)

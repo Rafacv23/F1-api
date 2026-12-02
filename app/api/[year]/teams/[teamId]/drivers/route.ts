@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import {
+  apiNotFound,
+  apiResponse,
+  formatDriver,
+  formatTeam,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import {
   constructorsClassifications,
@@ -9,52 +13,15 @@ import {
   drivers,
   teams,
 } from "@/db/migrations/schema"
-import { and, eq, InferModel } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  teamId: string
-  team: InferModel<typeof teams>
-  drivers: {
-    driver: {
-      driverId: string
-      name: string
-      surname: string
-      nationality: string
-      birthday: string
-      number: number | null
-      shortName: string | null
-      url: string | null
-    }
-  }[]
-}
 
 export async function GET(request: Request, context: any) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
     const { year, teamId } = context.params // Captura los parámetros year y driverId de la URL
-
-    // const data = await db
-    //   .select({
-    //     drivers,
-    //     teams,
-    //   })
-    //   .from(results)
-    //   .innerJoin(races, eq(results.raceId, races.raceId))
-    //   .innerJoin(
-    //     championships,
-    //     eq(races.championshipId, championships.championshipId)
-    //   )
-    //   .innerJoin(teams, eq(results.teamId, teams.teamId))
-    //   .innerJoin(drivers, eq(results.driverId, drivers.driverId))
-    //   .where(and(eq(results.teamId, teamId), eq(championships.year, year)))
-    //   .groupBy(drivers.driverId)
-    //   .orderBy(drivers.name)
-    //   .limit(limit || 4)
-    //   .offset(offset || 0)
 
     const data = await db
       .select({
@@ -95,14 +62,7 @@ export async function GET(request: Request, context: any) {
     const processedData = data.map((driver) => {
       return {
         driver: {
-          driverId: driver.drivers.driverId,
-          name: driver.drivers.name,
-          surname: driver.drivers.surname,
-          nationality: driver.drivers.nationality,
-          birthday: driver.drivers.birthday,
-          number: driver.drivers.number,
-          shortName: driver.drivers.shortName,
-          url: driver.drivers.url,
+          ...formatDriver(driver.drivers),
           points: driver.driverClassifications.points,
           position: driver.driverClassifications.position,
           wins: driver.driverClassifications.wins,
@@ -110,38 +70,23 @@ export async function GET(request: Request, context: any) {
       }
     })
 
-    const teamData = data.map((row) => {
-      return {
-        teamId: row.teams.teamId,
-        teamName: row.teams.teamName,
-        teamNationality: row.teams.teamNationality,
-        firstAppeareance: row.teams.firstAppeareance,
-        constructorsChampionships: row.teams.constructorsChampionships,
-        driversChampionships: row.teams.driversChampionships,
-        points: row.constructorsClassifications.points,
-        position: row.constructorsClassifications.position,
-        wins: row.constructorsClassifications.wins,
-        url: row.teams.url,
-      }
-    })
+    // Split `url` off so it stays last, after the standings fields.
+    const { url, ...team } = formatTeam(data[0].teams)
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
+    return apiResponse(request, {
       total: processedData.length,
-      limit: limit,
-      offset: offset,
+      limit,
+      offset,
       season: parseInt(year),
-      teamId: teamId,
-      team: teamData[0],
-      drivers: processedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
+      teamId,
+      team: {
+        ...team,
+        points: data[0].constructorsClassifications.points,
+        position: data[0].constructorsClassifications.position,
+        wins: data[0].constructorsClassifications.wins,
+        url,
       },
-      status: 200,
+      drivers: processedData,
     })
   } catch (error) {
     console.log(error)
