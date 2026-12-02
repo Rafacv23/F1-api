@@ -56,3 +56,5 @@ db/cache/
 /blob-report/
 /playwright/.cache/
 /.playwright-cli
+# local issue tracker
+.scratch/
