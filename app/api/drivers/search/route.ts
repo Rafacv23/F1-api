@@ -43,8 +43,7 @@ export async function GET(request: Request) {
         query,
         total: formattedDrivers.length,
         drivers: formattedDrivers,
-      },
-      "public, max-age=300, stale-while-revalidate=30"
+      }
     )
   } catch (error) {
     console.error("Error:", error)

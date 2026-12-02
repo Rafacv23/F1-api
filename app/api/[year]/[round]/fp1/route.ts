@@ -99,8 +99,7 @@ export async function GET(request: Request, context: any) {
           circuit: formatRaceCircuit(race.Circuits),
           fp1Results: processedData,
         },
-      },
-      "public, max-age=600, stale-while-revalidate=30"
+      }
     )
   } catch (error) {
     console.log(error)

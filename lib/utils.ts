@@ -10,7 +10,7 @@ export function cn(...inputs: ClassValue[]) {
 // return error message when the api not found any result.
 
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
+import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
 import type { InferSelectModel } from "drizzle-orm"
 import type { circuits, drivers, races, teams } from "@/db/migrations/schema"
 
@@ -242,11 +242,20 @@ export function formatRace(
   }
 }
 
-export function apiResponse(
-  request: Request,
-  body: Record<string, unknown>,
-  cacheControl = "public, max-age=600, stale-while-revalidate=60"
-) {
+// Data that can still change (current/* and the season in progress) gets a short
+// CDN cache; closed seasons and global resources are cached for days.
+const SHORT_CACHE =
+  "public, max-age=30, s-maxage=120, stale-while-revalidate=600, stale-if-error=86400"
+const LONG_CACHE =
+  "public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400, stale-if-error=604800"
+
+function cacheControlFor(pathname: string) {
+  const [, , segment] = pathname.split("/") // ["", "api", segment, ...]
+  const live = segment === "current" || Number(segment) >= CURRENT_YEAR
+  return live ? SHORT_CACHE : LONG_CACHE
+}
+
+export function apiResponse(request: Request, body: Record<string, unknown>) {
   return NextResponse.json(
     {
       api: SITE_URL,
@@ -255,7 +264,7 @@ export function apiResponse(
     },
     {
       headers: {
-        "Cache-Control": cacheControl,
+        "Cache-Control": cacheControlFor(new URL(request.url).pathname),
       },
       status: 200,
     }

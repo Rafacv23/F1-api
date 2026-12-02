@@ -70,8 +70,7 @@ export async function GET(request: Request) {
         round: formattedData[0].round,
         championship,
         race: formattedData,
-      },
-      "public, s-maxage=120, max-age=30, stale-while-revalidate=600, stale-if-error=86400"
+      }
     )
   } catch (error) {
     console.log(error)

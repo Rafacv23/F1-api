@@ -69,8 +69,7 @@ export async function GET(request: Request, context: any) {
         season: parseInt(year),
         championship,
         races: formattedData,
-      },
-      "public, max-age=600, stale-while-revalidate=30"
+      }
     )
   } catch (error) {
     console.log(error)
