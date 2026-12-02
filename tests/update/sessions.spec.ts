@@ -17,6 +17,7 @@ const load = (name: string) => JSON.parse(read(name))
 const original = {
   qatar: read("qatar-2026-practice.html"),
   qualy: read("qatar-2026-qualy.html"),
+  race: read("qatar-2026-race.html"),
   china: read("china-2026-sprint.html"),
   standings: read("standings-2026.html"),
 }
@@ -29,6 +30,7 @@ const expected = {
 }
 
 let pages = { ...original }
+let requests: string[] = []
 let server: Server
 let baseUrl: string
 let dbUrl: string
@@ -36,6 +38,7 @@ let db: Client
 
 test.beforeAll(async () => {
   server = createServer((req, res) => {
+    requests.push(req.url ?? "")
     const html =
       req.url === "/2026/qatar-grand-prix/results"
         ? pages.qatar
@@ -55,6 +58,7 @@ test.afterAll(() => server.close())
 
 test.beforeEach(async () => {
   pages = { ...original }
+  requests = []
   dbUrl = `file:${path.join(mkdtempSync(path.join(tmpdir(), "f1-update-")), "test.db")}`
   db = createClient({ url: dbUrl })
   await db.executeMultiple(seed)
@@ -62,12 +66,12 @@ test.beforeEach(async () => {
 
 test.afterEach(() => db.close())
 
-const runTask = (args: string[]) =>
+const runTask = (args: string[], env: Record<string, string> = {}) =>
   new Promise<{ code: number; output: string }>((resolve) => {
     execFile(
       "node",
       ["lib/scrap/index.js", ...args],
-      { env: { ...process.env, TURSO_DATABASE_URL: dbUrl, SCRAPE_BASE_URL: baseUrl } },
+      { env: { ...process.env, TURSO_DATABASE_URL: dbUrl, SCRAPE_BASE_URL: baseUrl, ...env } },
       (err, stdout, stderr) =>
         resolve({ code: err ? (typeof err.code === "number" ? err.code : 1) : 0, output: stdout + stderr }),
     )
@@ -363,6 +367,10 @@ test.describe("championships", () => {
   })
 
   test("requires a round only for session results", async () => {
+    const missingYear = await runTask(["--round", "22", "--session", "race"])
+    expect(missingYear.code).toBe(1)
+    expect(missingYear.output).toMatch(/--year is required/)
+
     const missing = await runTask(["--year", "2026", "--session", "race"])
     expect(missing.code).toBe(1)
     expect(missing.output).toMatch(/--round is required/)
@@ -370,5 +378,64 @@ test.describe("championships", () => {
     const unsupported = await runTask(["--year", "2026", "--round", "22", "--session", "practice"])
     expect(unsupported.code).toBe(1)
     expect(unsupported.output).toMatch(/unsupported session: practice/)
+  })
+})
+
+test.describe("automatic selection", () => {
+  // One row per table is enough for the selector: it only checks presence.
+  const qatarComplete = () =>
+    db.batch(
+      [
+        "INSERT INTO FP1 (Race_ID, Driver_ID, Team_ID, Time) VALUES ('qatar_2026', 'antonelli', 'mercedes', 80)",
+        "INSERT INTO FP2 (Race_ID, Driver_ID, Team_ID, Time) VALUES ('qatar_2026', 'antonelli', 'mercedes', 80)",
+        "INSERT INTO FP3 (Race_ID, Driver_ID, Team_ID, Time) VALUES ('qatar_2026', 'antonelli', 'mercedes', 80)",
+        "INSERT INTO Classifications (Race_ID, Driver_ID, Team_ID, Grid_Position) VALUES ('qatar_2026', 'antonelli', 'mercedes', 1)",
+        "INSERT INTO Results (Race_ID, Driver_ID, Team_ID, Finishing_Position) VALUES ('qatar_2026', 'antonelli', 'mercedes', 1)",
+      ],
+      "write",
+    )
+
+  test("scrapes only the session that is due", async () => {
+    const { code, output } = await runTask([], { SCRAPE_NOW: "2026-11-27T16:30:00Z" })
+    expect(code, output).toBe(0)
+    expect(output).toContain("fp1")
+    expect(requests).toEqual(["/2026/qatar-grand-prix/results"])
+    expect(await tableState("FP1", "Driver_ID, Team_ID, Time")).toEqual(expected.practice.fp1)
+  })
+
+  test("terminates without scraping outside a race weekend", async () => {
+    await qatarComplete()
+    const { code, output } = await runTask([], { SCRAPE_NOW: "2026-12-02T12:00:00Z" })
+    expect(code, output).toBe(0)
+    expect(output).toMatch(/nothing due/)
+    expect(requests).toEqual([])
+  })
+
+  test("overwrites the race and the championships on the Monday after a GP", async () => {
+    pages.qatar = original.race
+    await qatarComplete()
+    const { code, output } = await runTask([], { SCRAPE_NOW: "2026-11-30T12:00:00Z" })
+    expect(code, output).toBe(0)
+    expect(requests).toEqual(expect.arrayContaining(["/2026/qatar-grand-prix/results", "/standings"]))
+
+    const results = (
+      await db.execute(
+        "SELECT Driver_ID, Finishing_Position FROM Results WHERE Race_ID = 'qatar_2026' ORDER BY Result_ID",
+      )
+    ).rows
+    expect(results).toHaveLength(22)
+    expect(
+      (await db.execute("SELECT Winner_ID FROM Races WHERE Race_ID = 'qatar_2026'")).rows[0].Winner_ID,
+    ).toBe("antonelli")
+    expect(
+      await tableState("Driver_Classifications", "Driver_ID, Points, Position, wins", "Championship_ID = 'f1_2026'"),
+    ).toEqual(expected.standings.drivers)
+    expect(
+      await tableState(
+        "Constructors_Classifications",
+        "Team_ID, Points, Position, wins",
+        "Championship_ID = 'f1_2026'",
+      ),
+    ).toEqual(expected.standings.constructors)
   })
 })
