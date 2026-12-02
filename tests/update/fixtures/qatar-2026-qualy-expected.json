@@ -1,0 +1,178 @@
+[
+  {
+    "Driver_ID": "russell",
+    "Team_ID": "mercedes",
+    "Q1": "1:22.557",
+    "Q2": "1:22.079",
+    "Q3": "1:21.695",
+    "Grid_Position": 1
+  },
+  {
+    "Driver_ID": "antonelli",
+    "Team_ID": "mercedes",
+    "Q1": "1:22.708",
+    "Q2": "1:22.373",
+    "Q3": "1:21.823",
+    "Grid_Position": 2
+  },
+  {
+    "Driver_ID": "norris",
+    "Team_ID": "mclaren",
+    "Q1": "1:22.993",
+    "Q2": "1:22.540",
+    "Q3": "1:22.175",
+    "Grid_Position": 3
+  },
+  {
+    "Driver_ID": "piastri",
+    "Team_ID": "mclaren",
+    "Q1": "1:23.165",
+    "Q2": "1:22.615",
+    "Q3": "1:22.245",
+    "Grid_Position": 4
+  },
+  {
+    "Driver_ID": "hadjar",
+    "Team_ID": "red_bull",
+    "Q1": "1:22.858",
+    "Q2": "1:22.344",
+    "Q3": "1:22.291",
+    "Grid_Position": 5
+  },
+  {
+    "Driver_ID": "max_verstappen",
+    "Team_ID": "red_bull",
+    "Q1": "1:22.833",
+    "Q2": "1:22.435",
+    "Q3": "1:22.332",
+    "Grid_Position": 6
+  },
+  {
+    "Driver_ID": "leclerc",
+    "Team_ID": "ferrari",
+    "Q1": "1:23.369",
+    "Q2": "1:23.005",
+    "Q3": "1:22.955",
+    "Grid_Position": 7
+  },
+  {
+    "Driver_ID": "lindblad",
+    "Team_ID": "rb",
+    "Q1": "1:23.438",
+    "Q2": "1:23.071",
+    "Q3": "1:23.032",
+    "Grid_Position": 8
+  },
+  {
+    "Driver_ID": "hamilton",
+    "Team_ID": "ferrari",
+    "Q1": "1:23.550",
+    "Q2": "1:23.118",
+    "Q3": "1:23.108",
+    "Grid_Position": 9
+  },
+  {
+    "Driver_ID": "lawson",
+    "Team_ID": "rb",
+    "Q1": "1:24.100",
+    "Q2": "1:23.127",
+    "Q3": "1:23.134",
+    "Grid_Position": 10
+  },
+  {
+    "Driver_ID": "bearman",
+    "Team_ID": "haas",
+    "Q1": "1:23.819",
+    "Q2": "1:23.367",
+    "Q3": null,
+    "Grid_Position": 11
+  },
+  {
+    "Driver_ID": "gasly",
+    "Team_ID": "alpine",
+    "Q1": "1:23.675",
+    "Q2": "1:23.568",
+    "Q3": null,
+    "Grid_Position": 12
+  },
+  {
+    "Driver_ID": "bortoleto",
+    "Team_ID": "audi",
+    "Q1": "1:23.985",
+    "Q2": "1:23.654",
+    "Q3": null,
+    "Grid_Position": 13
+  },
+  {
+    "Driver_ID": "colapinto",
+    "Team_ID": "alpine",
+    "Q1": "1:24.274",
+    "Q2": "1:23.659",
+    "Q3": null,
+    "Grid_Position": 14
+  },
+  {
+    "Driver_ID": "camara",
+    "Team_ID": "haas",
+    "Q1": "1:24.026",
+    "Q2": "1:23.863",
+    "Q3": null,
+    "Grid_Position": 15
+  },
+  {
+    "Driver_ID": "hulkenberg",
+    "Team_ID": "audi",
+    "Q1": "1:23.867",
+    "Q2": "1:23.899",
+    "Q3": null,
+    "Grid_Position": 16
+  },
+  {
+    "Driver_ID": "sainz",
+    "Team_ID": "williams",
+    "Q1": "1:24.370",
+    "Q2": null,
+    "Q3": null,
+    "Grid_Position": 17
+  },
+  {
+    "Driver_ID": "albon",
+    "Team_ID": "williams",
+    "Q1": "1:24.552",
+    "Q2": null,
+    "Q3": null,
+    "Grid_Position": 18
+  },
+  {
+    "Driver_ID": "alonso",
+    "Team_ID": "aston_martin",
+    "Q1": "1:24.710",
+    "Q2": null,
+    "Q3": null,
+    "Grid_Position": 19
+  },
+  {
+    "Driver_ID": "stroll",
+    "Team_ID": "aston_martin",
+    "Q1": "1:25.250",
+    "Q2": null,
+    "Q3": null,
+    "Grid_Position": 20
+  },
+  {
+    "Driver_ID": "bottas",
+    "Team_ID": "cadillac",
+    "Q1": "1:25.363",
+    "Q2": null,
+    "Q3": null,
+    "Grid_Position": 21
+  },
+  {
+    "Driver_ID": "perez",
+    "Team_ID": "cadillac",
+    "Q1": "1:25.799",
+    "Q2": null,
+    "Q3": null,
+    "Grid_Position": 22
+  }
+]
