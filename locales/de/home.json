@@ -2,5 +2,57 @@
   "subtitle": "Ihre kostenlose F1 API. Bereit für die Entwicklung.",
   "light": "Hell",
   "dark": "Dunkel",
-  "system": "System"
+  "system": "System",
+  "hero": {
+    "badge": "Kostenlos, Open Source und ohne API-Schlüssel",
+    "docs": "Dokumentation lesen",
+    "github": "Stern auf GitHub"
+  },
+  "race": {
+    "updated": "Daten aktualisiert nach dem {{race}}",
+    "cta": "Ergebnisse ansehen",
+    "dismiss": "Schließen"
+  },
+  "stats": {
+    "title": "Von echten Projekten genutzt",
+    "subtitle": "Ein Blick auf den Traffic der API, jeden Monat von Hand aktualisiert.",
+    "period": "Zuletzt aktualisiert: {{date}}",
+    "requestsPerMonth": "Anfragen pro Monat",
+    "rowsReadPerDay": "Gelesene Zeilen pro Tag",
+    "activeDevelopers": "Entwickler bauen damit",
+    "countries": "Erreichte Länder"
+  },
+  "features": {
+    "title": "Alles mit einer Anfrage",
+    "subtitle": "Jede Saison seit 1950, jede Session des Wochenendes und jede Meisterschaft als reines JSON.",
+    "items": {
+      "free": {
+        "title": "Kostenlos und Open Source",
+        "description": "MIT-Lizenz. Keine Schlüssel, keine Kontingente und kein Tracking."
+      },
+      "fast": {
+        "title": "Standardmäßig schnell",
+        "description": "CDN-Caching hält historische Saisons schnell."
+      },
+      "history": {
+        "title": "Vollständige Historie",
+        "description": "Fahrer, Teams, Strecken, Ergebnisse und Meisterschaften seit 1950."
+      },
+      "weekend": {
+        "title": "Das ganze Wochenende",
+        "description": "Training, Qualifying, Sprint und Rennen, mit Zeitzonen-Unterstützung."
+      }
+    }
+  },
+  "quickstart": {
+    "title": "In Sekunden starten",
+    "subtitle": "Kein SDK nötig. Eine Anfrage liefert die aktuelle Saison.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "endpoint": "Im Browser öffnen"
+  },
+  "sponsor": {
+    "title": "Hilf, die API kostenlos zu halten",
+    "subtitle": "Sponsoring bezahlt Datenbank und Server und zeigt dein Logo jedem Entwickler, der die Dokumentation nutzt."
+  }
 }

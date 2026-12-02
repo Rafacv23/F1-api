@@ -2,5 +2,57 @@
   "subtitle": "Votre API F1 gratuite. Prête pour le développement.",
   "light": "Clair",
   "dark": "Sombre",
-  "system": "Système"
+  "system": "Système",
+  "hero": {
+    "badge": "Gratuite, open source et sans clé API",
+    "docs": "Lire la documentation",
+    "github": "Star sur GitHub"
+  },
+  "race": {
+    "updated": "Données mises à jour après le {{race}}",
+    "cta": "Voir les résultats",
+    "dismiss": "Fermer"
+  },
+  "stats": {
+    "title": "Utilisée par de vrais projets",
+    "subtitle": "Un aperçu du trafic de l'API, mis à jour à la main chaque mois.",
+    "period": "Dernière mise à jour : {{date}}",
+    "requestsPerMonth": "Requêtes par mois",
+    "rowsReadPerDay": "Lignes lues par jour",
+    "activeDevelopers": "Développeurs qui créent",
+    "countries": "Pays atteints"
+  },
+  "features": {
+    "title": "Tout en une requête",
+    "subtitle": "Toutes les saisons depuis 1950, chaque session du week-end et chaque championnat, en JSON brut.",
+    "items": {
+      "free": {
+        "title": "Gratuite et open source",
+        "description": "Sous licence MIT. Sans clé, sans quota et sans suivi."
+      },
+      "fast": {
+        "title": "Rapide par défaut",
+        "description": "Le cache CDN garde les saisons historiques rapides."
+      },
+      "history": {
+        "title": "Historique complet",
+        "description": "Pilotes, écuries, circuits, résultats et championnats depuis 1950."
+      },
+      "weekend": {
+        "title": "Tout le week-end",
+        "description": "Essais, qualifications, sprint et course, avec prise en charge des fuseaux horaires."
+      }
+    }
+  },
+  "quickstart": {
+    "title": "Commencez en quelques secondes",
+    "subtitle": "Pas besoin de SDK. Une requête renvoie la saison en cours.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "endpoint": "Ouvrir dans le navigateur"
+  },
+  "sponsor": {
+    "title": "Gardez l'API gratuite",
+    "subtitle": "Le sponsoring finance la base de données et les serveurs, et place votre logo devant chaque développeur qui consulte la documentation."
+  }
 }

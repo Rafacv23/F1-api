@@ -2,5 +2,57 @@
   "subtitle": "您的免费 F1 API。随时准备开发。",
   "light": "浅色",
   "dark": "深色",
-  "system": "系统"
+  "system": "系统",
+  "hero": {
+    "badge": "免费、开源、无需 API 密钥",
+    "docs": "阅读文档",
+    "github": "在 GitHub 上加星"
+  },
+  "race": {
+    "updated": "{{race}} 后已更新数据",
+    "cta": "查看结果",
+    "dismiss": "关闭"
+  },
+  "stats": {
+    "title": "真实项目正在使用",
+    "subtitle": "每月手动更新一次的 API 流量概览。",
+    "period": "最后更新：{{date}}",
+    "requestsPerMonth": "每月请求数",
+    "rowsReadPerDay": "每日读取行数",
+    "activeDevelopers": "开发者正在构建",
+    "countries": "覆盖国家"
+  },
+  "features": {
+    "title": "一次请求，获取全部",
+    "subtitle": "1950 年以来的每个赛季、每个比赛环节和每项锦标赛，均为纯 JSON。",
+    "items": {
+      "free": {
+        "title": "免费且开源",
+        "description": "MIT 许可。无密钥、无配额、无跟踪。"
+      },
+      "fast": {
+        "title": "默认快速",
+        "description": "CDN 缓存让历史赛季保持快速。"
+      },
+      "history": {
+        "title": "完整历史",
+        "description": "1950 年以来的车手、车队、赛道、结果和锦标赛。"
+      },
+      "weekend": {
+        "title": "整个比赛周末",
+        "description": "练习赛、排位赛、冲刺赛和正赛，支持时区。"
+      }
+    }
+  },
+  "quickstart": {
+    "title": "几秒即可开始",
+    "subtitle": "无需 SDK。一次请求即可获取当前赛季。",
+    "copy": "复制",
+    "copied": "已复制",
+    "endpoint": "在浏览器中打开"
+  },
+  "sponsor": {
+    "title": "让 API 保持免费",
+    "subtitle": "赞助用于支付数据库和服务器费用，并让每位查阅文档的开发者看到你的标志。"
+  }
 }

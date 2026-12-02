@@ -7,10 +7,12 @@ export default async function SponsorLogos({
   locale,
   level,
   compact = false,
+  showCta = true,
 }: {
   locale: string
   level: SponsorLevel
   compact?: boolean
+  showCta?: boolean
 }) {
   const { t } = await initTranslations(locale, ["sponsors"])
   const sponsors = getSponsorsAtLeast(level)
@@ -54,14 +56,16 @@ export default async function SponsorLogos({
           {t("invite")}
         </p>
       )}
-      <Link
-        href={SPONSOR_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-2 inline-block text-sm font-medium text-f1 hover:underline"
-      >
-        {t("cta")} →
-      </Link>
+      {showCta && (
+        <Link
+          href={SPONSOR_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-2 inline-block text-sm font-medium text-f1 hover:underline"
+        >
+          {t("cta")} →
+        </Link>
+      )}
     </section>
   )
 }

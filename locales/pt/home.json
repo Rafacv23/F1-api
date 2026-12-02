@@ -2,5 +2,57 @@
   "subtitle": "Sua API F1 gratuita. Pronta para desenvolvimento.",
   "light": "Claro",
   "dark": "Escuro",
-  "system": "Sistema"
+  "system": "Sistema",
+  "hero": {
+    "badge": "Grátis, open source e sem chave de API",
+    "docs": "Ler a documentação",
+    "github": "Estrela no GitHub"
+  },
+  "race": {
+    "updated": "Dados atualizados após o {{race}}",
+    "cta": "Ver resultados",
+    "dismiss": "Fechar"
+  },
+  "stats": {
+    "title": "Usada por projetos reais",
+    "subtitle": "Uma visão do tráfego da API, atualizada à mão todos os meses.",
+    "period": "Última atualização: {{date}}",
+    "requestsPerMonth": "Pedidos por mês",
+    "rowsReadPerDay": "Linhas lidas por dia",
+    "activeDevelopers": "Programadores a criar",
+    "countries": "Países alcançados"
+  },
+  "features": {
+    "title": "Tudo num só pedido",
+    "subtitle": "Todas as temporadas desde 1950, cada sessão do fim de semana e cada campeonato, em JSON simples.",
+    "items": {
+      "free": {
+        "title": "Grátis e open source",
+        "description": "Licença MIT. Sem chaves, sem quotas e sem rastreamento."
+      },
+      "fast": {
+        "title": "Rápida por defeito",
+        "description": "A cache do CDN mantém as temporadas históricas rápidas."
+      },
+      "history": {
+        "title": "Histórico completo",
+        "description": "Pilotos, equipas, circuitos, resultados e campeonatos desde 1950."
+      },
+      "weekend": {
+        "title": "Todo o fim de semana",
+        "description": "Treinos, qualificação, sprint e corrida, com suporte de fusos horários."
+      }
+    }
+  },
+  "quickstart": {
+    "title": "Comece em segundos",
+    "subtitle": "Sem SDK. Um pedido devolve a temporada atual.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "endpoint": "Abrir no navegador"
+  },
+  "sponsor": {
+    "title": "Mantenha a API gratuita",
+    "subtitle": "O patrocínio paga a base de dados e os servidores e mostra o seu logo a cada programador que usa a documentação."
+  }
 }
