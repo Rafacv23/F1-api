@@ -114,9 +114,11 @@ const tableState = async (table: string, columns: string, key = "Race_ID = 'qata
 
 test.describe("practice", () => {
   for (const session of ["fp1", "fp2", "fp3"]) {
-    test(`inserts ${session} results`, async () => {
-      const { code, output } = await runTask(qatar(session))
-      expect(code, output).toBe(0)
+    test(`inserts ${session} results and reruns are idempotent`, async () => {
+      const first = await runTask(qatar(session))
+      expect(first.code, first.output).toBe(0)
+      const again = await runTask(qatar(session))
+      expect(again.code, again.output).toBe(0)
       expect(await tableState(session.toUpperCase(), "Driver_ID, Team_ID, Time")).toEqual(expected.practice[session])
     })
   }
@@ -151,9 +153,11 @@ test.describe("qualifying", () => {
     pages.qatar = original.qualy
   })
 
-  test("inserts the qualifying classification without points", async () => {
-    const { code, output } = await runTask(qatar("qualy"))
-    expect(code, output).toBe(0)
+  test("inserts the qualifying classification without points and reruns are idempotent", async () => {
+    const first = await runTask(qatar("qualy"))
+    expect(first.code, first.output).toBe(0)
+    const again = await runTask(qatar("qualy"))
+    expect(again.code, again.output).toBe(0)
     expect(await tableState("Classifications", "Driver_ID, Team_ID, Q1, Q2, Q3, Grid_Position")).toEqual(expected.qualy)
   })
 
@@ -191,6 +195,20 @@ test.describe("sprint", () => {
         "Race_ID = 'chinese_2026'",
       ),
     ).toEqual(expected.sprint.sprint_race)
+
+    // Rerun both sessions: idempotent state.
+    expect((await runTask(china("sprint-qualy"))).code).toBe(0)
+    expect((await runTask(china("sprint-race"))).code).toBe(0)
+    expect(await tableState("Sprint_Qualy", "Driver_ID, Team_ID, SQ1, SQ2, SQ3, Grid_Position", "Race_ID = 'chinese_2026'")).toEqual(
+      expected.sprint.sprint_qualy,
+    )
+    expect(
+      await tableState(
+        "Sprint_Race",
+        "Driver_ID, Team_ID, Finishing_Position, Grid_Position, Laps, Race_Time, Points_Obtained",
+        "Race_ID = 'chinese_2026'",
+      ),
+    ).toEqual(expected.sprint.sprint_race)
   })
 
   test("rejects inconsistent sprint points and inserts nothing", async () => {
@@ -214,20 +232,38 @@ test.describe("sprint", () => {
     expect(output).toMatch(/expected position 2, got 3/)
     expect(await tableState("Sprint_Qualy", "Driver_ID, Team_ID, SQ1, SQ2, SQ3, Grid_Position", "Race_ID = 'chinese_2026'")).toEqual([])
   })
+
+  test("rejects a sprint race with no grid positions", async () => {
+    pages.china = pages.china.replace(/<section id="SprintQualifying"[\s\S]*?<\/section>/, "")
+    const { code, output } = await runTask(china("sprint_race"))
+    expect(code).toBe(1)
+    expect(output).toMatch(/sprint grid positions are missing or not consecutive/)
+    expect(
+      await tableState(
+        "Sprint_Race",
+        "Driver_ID, Team_ID, Finishing_Position, Grid_Position, Laps, Race_Time, Points_Obtained",
+        "Race_ID = 'chinese_2026'",
+      ),
+    ).toEqual([])
+  })
 })
 
 test.describe("championships", () => {
-  test("inserts the drivers championship standings", async () => {
-    const { code, output } = await runTask(championship("drivers_championship"))
-    expect(code, output).toBe(0)
+  test("inserts the drivers championship standings and reruns are idempotent", async () => {
+    const first = await runTask(championship("drivers_championship"))
+    expect(first.code, first.output).toBe(0)
+    const again = await runTask(championship("drivers_championship"))
+    expect(again.code, again.output).toBe(0)
     expect(
       await tableState("Driver_Classifications", "Driver_ID, Points, Position, wins", "Championship_ID = 'f1_2026'"),
     ).toEqual(expected.standings.drivers)
   })
 
-  test("inserts the constructors championship standings", async () => {
-    const { code, output } = await runTask(championship("constructors_championship"))
-    expect(code, output).toBe(0)
+  test("inserts the constructors championship standings and reruns are idempotent", async () => {
+    const first = await runTask(championship("constructors_championship"))
+    expect(first.code, first.output).toBe(0)
+    const again = await runTask(championship("constructors_championship"))
+    expect(again.code, again.output).toBe(0)
     expect(
       await tableState(
         "Constructors_Classifications",
@@ -307,6 +343,23 @@ test.describe("championships", () => {
     const { code, output } = await runTask(championship("constructors_championship"))
     expect(code).toBe(1)
     expect(output).toMatch(/unknown team brawn/)
+  })
+
+  test("rejects a truncated drivers championship and leaves the old rows untouched", async () => {
+    pages.standings = dropLastRow(pages.standings, "Formula 1 Drivers' Standings")
+    const { code, output } = await runTask(championship("drivers_championship"))
+    expect(code).toBe(1)
+    expect(output).toMatch(/has 25 rows but 24 standings rows were scraped/)
+    expect(
+      await tableState("Driver_Classifications", "Driver_ID, Points, Position, wins", "Championship_ID = 'f1_2026'"),
+    ).toEqual(
+      expected.standings.drivers.map((row: { Driver_ID: string }) => ({
+        Driver_ID: row.Driver_ID,
+        Points: 0,
+        Position: 0,
+        wins: null,
+      })),
+    )
   })
 
   test("requires a round only for session results", async () => {

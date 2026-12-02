@@ -101,6 +101,16 @@ test("a rerun overwrites results already in the DB", async () => {
   ])
 })
 
+test("rejects a race with no fastest lap and inserts nothing", async () => {
+  // Drop every lap time: the race table reader finds no fastest lap at all.
+  html = html.replace(/(aria-hidden="true">)\d+:\d+\.\d+(<\/span>)/g, "$1$2")
+  const before = await dbState()
+  const { code, output } = await runTask()
+  expect(code).toBe(1)
+  expect(output).toMatch(/no fastest lap found/)
+  expect(await dbState()).toEqual(before)
+})
+
 const rejects = (name: string, breakFixture: () => void, message: RegExp) =>
   test(`rejects ${name} and inserts nothing`, async () => {
     breakFixture()
