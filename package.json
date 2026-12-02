@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "playwright test",
+    "sponsors": "tsx scripts/sync-sponsors.ts",
     "insert": "cd lib/insert && node index.js",
     "scrap": "cd lib/scrap && node index.js"
   },

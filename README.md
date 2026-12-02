@@ -13,6 +13,23 @@ Project made with Next.js and Turso to take all the data about the Formula 1 Cha
 ![f1-connect-api-preview](https://i.imgur.com/BDxpw46.png)
 ![f1-connect-api-performance](https://i.imgur.com/9FiC5VK.png)
 
+## 💛 Sponsors
+
+The API is free and open source. [GitHub Sponsors](https://github.com/sponsors/Rafacv23) keeps the data updated and the servers running.
+
+| Tier | Price | What you get |
+| --- | --- | --- |
+| Supporter | $5/month | Your name on the GitHub Sponsors page. |
+| Backer | $50/month | Your logo in the README. |
+| Partner | $250/month | Your logo on the landing page, in the documentation and in the README. |
+
+<!-- sponsors:start -->
+<!-- Generated from app/data/sponsors.json by `npm run sponsors`. Do not edit by hand. -->
+No sponsors yet. [Become the first one](https://github.com/sponsors/Rafacv23).
+<!-- sponsors:end -->
+
+To add a sponsor, add one entry to [`app/data/sponsors.json`](app/data/sponsors.json) and run `npm run sponsors` to refresh this section. Logos live under `public/sponsors/`.
+
 ## 🛫 Endpoints
 
 You can find all the available endpoints in the [docs](https://f1api.dev/docs) section of the website.

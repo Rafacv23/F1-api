@@ -1,5 +1,7 @@
 import ApiReference from "@/components/docs/ApiReference"
+import SponsorLogos from "@/components/sponsors/SponsorLogos"
 import { SITE_NAME } from "@/lib/constants"
+import { PARTNER_LEVEL } from "@/lib/sponsors"
 import { Metadata } from "next"
 import Link from "next/link"
 
@@ -11,6 +13,9 @@ export const metadata: Metadata = {
 export default function Docs() {
   return (
     <main className="pt-28">
+      <div className="mx-auto max-w-7xl px-6 pb-6">
+        <SponsorLogos locale="en" level={PARTNER_LEVEL} compact />
+      </div>
       <div className="mx-auto flex max-w-7xl justify-end px-6 pb-4">
         <Link
           href="/docs/sdk"
