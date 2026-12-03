@@ -84,6 +84,7 @@ git push origin your-branch-name
 
 - Open a Pull Request from your branch in your fork to the main repository.
 - Provide a detailed description of the changes you made and why.
+- Run `npm test` before pushing. GitHub Actions runs the same Playwright suite on every PR (see [`docs/tests-ci.md`](docs/tests-ci.md)). PRs opened from a fork are skipped in CI because GitHub does not share the database secrets with them.
 
 ## Review and Approval
 
