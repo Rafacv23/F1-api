@@ -29,7 +29,28 @@ export function formatDriver(driver: DriverRow) {
     number: driver.number,
     shortName: driver.shortName,
     url: driver.url,
+    image: getDriverImageUrl(driver.driverId),
   }
+}
+
+// Drivers with a photo in F1's 2024Drivers CDN folder (checked against every
+// Driver_ID in the DB). Everyone else gets F1's silhouette. The list is closed on
+// purpose: "verstappen" (Jos) or "duncan_hamilton" would otherwise get a
+// current driver's photo.
+// ponytail: hand-kept list, swap for an Image column on Drivers if it grows.
+const DRIVER_PHOTOS: Record<string, string> = {
+  max_verstappen: "verstappen",
+  kevin_magnussen: "magnussen",
+  ...Object.fromEntries(
+    "albon alonso bearman bottas colapinto gasly hamilton hulkenberg lawson leclerc magnussen norris ocon perez piastri ricciardo russell sainz sargeant stroll tsunoda zhou"
+      .split(" ")
+      .map((id) => [id, id])
+  ),
+}
+
+export function getDriverImageUrl(driverId: string) {
+  const photo = DRIVER_PHOTOS[driverId] ?? "fallback"
+  return `https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/${photo}.jpg.img.1920.medium.jpg`
 }
 
 export function formatTeam(team: TeamRow) {

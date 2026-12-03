@@ -13,6 +13,7 @@
       "number": 14,
       "shortName": "ALO",
       "url": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+      "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg",
       "teamId": "aston_martin"
     },
     {
@@ -24,6 +25,7 @@
       "number": 55,
       "shortName": "SAI",
       "url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.",
+      "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/sainz.jpg.img.1920.medium.jpg",
       "teamId": "ferrari"
     }
   ],

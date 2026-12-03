@@ -13,7 +13,8 @@
       "birthday": "1933-04-27",
       "number": null,
       "shortName": null,
-      "url": "http://en.wikipedia.org/wiki/Bob_Bondurant"
+      "url": "http://en.wikipedia.org/wiki/Bob_Bondurant",
+      "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg"
     },
     {
       "driverId": "bonetto",
@@ -23,7 +24,8 @@
       "birthday": "1903-06-09",
       "number": null,
       "shortName": null,
-      "url": "http://en.wikipedia.org/wiki/Felice_Bonetto"
+      "url": "http://en.wikipedia.org/wiki/Felice_Bonetto",
+      "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg"
     },
     {
       "driverId": "bonnier",
@@ -33,7 +35,8 @@
       "birthday": "1930-01-31",
       "number": null,
       "shortName": null,
-      "url": "http://en.wikipedia.org/wiki/Joakim_Bonnier"
+      "url": "http://en.wikipedia.org/wiki/Joakim_Bonnier",
+      "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg"
     },
     {
       "driverId": "bonomi",
@@ -43,7 +46,8 @@
       "birthday": "1919-09-30",
       "number": null,
       "shortName": null,
-      "url": "http://en.wikipedia.org/wiki/Roberto_Bonomi"
+      "url": "http://en.wikipedia.org/wiki/Roberto_Bonomi",
+      "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg"
     },
     {
       "driverId": "bordeu",
@@ -53,7 +57,8 @@
       "birthday": "1934-01-28",
       "number": null,
       "shortName": null,
-      "url": "http://en.wikipedia.org/wiki/Juan_Manuel_Bordeu"
+      "url": "http://en.wikipedia.org/wiki/Juan_Manuel_Bordeu",
+      "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg"
     }
   ]
 }

@@ -2084,6 +2084,7 @@ components:
         - number
         - shortName
         - url
+        - image
       properties:
         driverId:
           type: string
@@ -2116,6 +2117,10 @@ components:
           type: string
           description: Wikipedia URL for the driver.
           example: https://en.wikipedia.org/wiki/Max_Verstappen
+        image:
+          type: string
+          description: Driver photo from the F1 media CDN. Drivers without a photo get F1's generic silhouette.
+          example: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/verstappen.jpg.img.1920.medium.jpg
     DriverWithTeamId:
       allOf:
         - $ref: '#/components/schemas/Driver'
@@ -3322,6 +3327,7 @@ components:
             - number
             - shortName
             - url
+            - image
           properties:
             name:
               type: string
@@ -3346,6 +3352,10 @@ components:
             url:
               type: string
               example: https://en.wikipedia.org/wiki/Max_Verstappen
+            image:
+              type: string
+              description: Driver photo from the F1 media CDN, or F1's generic silhouette.
+              example: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/verstappen.jpg.img.1920.medium.jpg
         team:
           $ref: '#/components/schemas/StandingTeam'
     ConstructorChampionshipStanding:
@@ -3602,6 +3612,7 @@ components:
         - number
         - shortName
         - url
+        - image
         - teamId
       properties:
         driverId1:
@@ -3636,6 +3647,10 @@ components:
         url:
           type: string
           example: https://en.wikipedia.org/wiki/Fernando_Alonso
+        image:
+          type: string
+          description: Driver photo from the F1 media CDN. Drivers without a photo get F1's generic silhouette.
+          example: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg
         teamId:
           type: string
           example: aston_martin
@@ -4230,6 +4245,7 @@ components:
             number: 14
             shortName: ALO
             url: https://en.wikipedia.org/wiki/Fernando_Alonso
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg
     drivers-search:
       value:
         api: https://f1api.dev
@@ -4247,6 +4263,7 @@ components:
             number: 33
             shortName: VER
             url: https://en.wikipedia.org/wiki/Max_Verstappen
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/verstappen.jpg.img.1920.medium.jpg
           - driverId: verstappen
             name: Jos
             surname: Verstappen
@@ -4255,6 +4272,7 @@ components:
             number: null
             shortName: null
             url: http://en.wikipedia.org/wiki/Jos_Verstappen
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg
     current-drivers:
       value:
         api: https://f1api.dev
@@ -4273,6 +4291,7 @@ components:
             number: 33
             shortName: VER
             url: https://en.wikipedia.org/wiki/Max_Verstappen
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/verstappen.jpg.img.1920.medium.jpg
             teamId: red_bull
     current-driverId:
       value:
@@ -4291,6 +4310,7 @@ components:
           number: 14
           shortName: ALO
           url: https://en.wikipedia.org/wiki/Fernando_Alonso
+          image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg
         team:
           teamId: aston_martin
           teamName: Aston Martin F1 Team
@@ -4343,6 +4363,7 @@ components:
             number: 5
             shortName: VET
             url: https://en.wikipedia.org/wiki/Sebastian_Vettel
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg
             teamId: red_bull
     year-teams:
       value:
@@ -4437,6 +4458,7 @@ components:
               number: 63
               shortName: RUS
               url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+              image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/russell.jpg.img.1920.medium.jpg
               points: 223
               position: 7
               wins: 2
@@ -4449,6 +4471,7 @@ components:
               number: 44
               shortName: HAM
               url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+              image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/hamilton.jpg.img.1920.medium.jpg
               points: 245
               position: 6
               wins: 2
@@ -4482,6 +4505,7 @@ components:
               number: 38
               shortName: BEA
               url: https://en.wikipedia.org/wiki/Oliver_Bearman
+              image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/bearman.jpg.img.1920.medium.jpg
               points: 7
               position: 18
               wins: null
@@ -4494,6 +4518,7 @@ components:
               number: 16
               shortName: LEC
               url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+              image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/leclerc.jpg.img.1920.medium.jpg
               points: 356
               position: 3
               wins: 3
@@ -4544,6 +4569,7 @@ components:
           number: 14
           shortName: ALO
           url: https://en.wikipedia.org/wiki/Fernando_Alonso
+          image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg
         team:
           teamId: aston_martin
           teamName: Aston Martin F1 Team
@@ -4596,6 +4622,7 @@ components:
             number: 14
             shortName: ALO
             url: https://en.wikipedia.org/wiki/Fernando_Alonso
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg
     teams:
       value:
         api: https://f1api.dev
@@ -4742,6 +4769,7 @@ components:
               number: 33
               shortName: VER
               url: https://en.wikipedia.org/wiki/Max_Verstappen
+              image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/verstappen.jpg.img.1920.medium.jpg
             team:
               teamId: red_bull
               teamName: Red Bull Racing
@@ -4796,6 +4824,7 @@ components:
               number: 33
               shortName: VER
               url: https://en.wikipedia.org/wiki/Max_Verstappen
+              image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/verstappen.jpg.img.1920.medium.jpg
             team:
               teamId: red_bull
               teamName: Red Bull Racing
@@ -5944,6 +5973,7 @@ components:
             number: 14
             shortName: ALO
             url: https://en.wikipedia.org/wiki/Fernando_Alonso
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg
             teamId: aston_martin
           - driverId2: sainz
             name: Carlos
@@ -5953,6 +5983,7 @@ components:
             number: 55
             shortName: SAI
             url: https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.
+            image: https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/sainz.jpg.img.1920.medium.jpg
             teamId: ferrari
         comparison:
           totalRaces: 23

@@ -21,7 +21,8 @@
         "birthday": "1997-09-30",
         "number": 3,
         "shortName": "VER",
-        "url": "https://en.wikipedia.org/wiki/Max_Verstappen"
+        "url": "https://en.wikipedia.org/wiki/Max_Verstappen",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/verstappen.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "red_bull",
@@ -47,7 +48,8 @@
         "birthday": "13/11/1999",
         "number": 1,
         "shortName": "NOR",
-        "url": "https://en.wikipedia.org/wiki/Lando_Norris"
+        "url": "https://en.wikipedia.org/wiki/Lando_Norris",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/norris.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "mclaren",
@@ -73,7 +75,8 @@
         "birthday": "16/10/1997",
         "number": 16,
         "shortName": "LEC",
-        "url": "https://en.wikipedia.org/wiki/Charles_Leclerc"
+        "url": "https://en.wikipedia.org/wiki/Charles_Leclerc",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/leclerc.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "ferrari",
@@ -99,7 +102,8 @@
         "birthday": "06/04/2001",
         "number": 81,
         "shortName": "PIA",
-        "url": "https://en.wikipedia.org/wiki/Oscar_Piastri"
+        "url": "https://en.wikipedia.org/wiki/Oscar_Piastri",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/piastri.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "mclaren",
@@ -125,7 +129,8 @@
         "birthday": "01/09/1994",
         "number": 55,
         "shortName": "SAI",
-        "url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr."
+        "url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/sainz.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "ferrari",
@@ -151,7 +156,8 @@
         "birthday": "15/02/1998",
         "number": 63,
         "shortName": "RUS",
-        "url": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)"
+        "url": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/russell.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "mercedes",
@@ -177,7 +183,8 @@
         "birthday": "07/01/1985",
         "number": 44,
         "shortName": "HAM",
-        "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton"
+        "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/hamilton.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "mercedes",
@@ -203,7 +210,8 @@
         "birthday": "1990-01-26",
         "number": 11,
         "shortName": "PER",
-        "url": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez"
+        "url": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/perez.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "red_bull",
@@ -229,7 +237,8 @@
         "birthday": "1981-07-29",
         "number": 14,
         "shortName": "ALO",
-        "url": "https://en.wikipedia.org/wiki/Fernando_Alonso"
+        "url": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "aston_martin",
@@ -255,7 +264,8 @@
         "birthday": "07/02/1996",
         "number": 10,
         "shortName": "GAS",
-        "url": "https://en.wikipedia.org/wiki/Pierre_Gasly"
+        "url": "https://en.wikipedia.org/wiki/Pierre_Gasly",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/gasly.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "alpine",
@@ -281,7 +291,8 @@
         "birthday": "19/08/1987",
         "number": 27,
         "shortName": "HUL",
-        "url": "https://en.wikipedia.org/wiki/Nico_H%C3%BClkenberg"
+        "url": "https://en.wikipedia.org/wiki/Nico_H%C3%BClkenberg",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/hulkenberg.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "haas",
@@ -307,7 +318,8 @@
         "birthday": "11/05/2000",
         "number": 22,
         "shortName": "TSU",
-        "url": "https://en.wikipedia.org/wiki/Yuki_Tsunoda"
+        "url": "https://en.wikipedia.org/wiki/Yuki_Tsunoda",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/tsunoda.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "rb",
@@ -333,7 +345,8 @@
         "birthday": "1998-10-29",
         "number": 18,
         "shortName": "STR",
-        "url": "https://en.wikipedia.org/wiki/Lance_Stroll"
+        "url": "https://en.wikipedia.org/wiki/Lance_Stroll",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/stroll.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "aston_martin",
@@ -359,7 +372,8 @@
         "birthday": "17/09/1996",
         "number": 31,
         "shortName": "OCO",
-        "url": "https://en.wikipedia.org/wiki/Esteban_Ocon"
+        "url": "https://en.wikipedia.org/wiki/Esteban_Ocon",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/ocon.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "alpine",
@@ -385,7 +399,8 @@
         "birthday": "1992-10-05",
         "number": 20,
         "shortName": "MAG",
-        "url": "http://en.wikipedia.org/wiki/Kevin_Magnussen"
+        "url": "http://en.wikipedia.org/wiki/Kevin_Magnussen",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/magnussen.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "haas",
@@ -411,7 +426,8 @@
         "birthday": "1996-03-23",
         "number": 23,
         "shortName": "ALB",
-        "url": "https://en.wikipedia.org/wiki/Alex_Albon"
+        "url": "https://en.wikipedia.org/wiki/Alex_Albon",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/albon.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "williams",
@@ -437,7 +453,8 @@
         "birthday": "01/07/1989",
         "number": 3,
         "shortName": "RIC",
-        "url": "https://en.wikipedia.org/wiki/Daniel_Ricciardo"
+        "url": "https://en.wikipedia.org/wiki/Daniel_Ricciardo",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/ricciardo.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "rb",
@@ -463,7 +480,8 @@
         "birthday": "08/05/2005",
         "number": 87,
         "shortName": "BEA",
-        "url": "https://en.wikipedia.org/wiki/Oliver_Bearman"
+        "url": "https://en.wikipedia.org/wiki/Oliver_Bearman",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/bearman.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "ferrari",
@@ -489,7 +507,8 @@
         "birthday": "2003-05-27",
         "number": 43,
         "shortName": "COL",
-        "url": "https://en.wikipedia.org/wiki/Franco_Colapinto"
+        "url": "https://en.wikipedia.org/wiki/Franco_Colapinto",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/colapinto.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "williams",
@@ -515,7 +534,8 @@
         "birthday": "1999-05-30",
         "number": 24,
         "shortName": "ZHO",
-        "url": "http://en.wikipedia.org/wiki/Zhou_Guanyu"
+        "url": "http://en.wikipedia.org/wiki/Zhou_Guanyu",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/zhou.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "sauber",
@@ -541,7 +561,8 @@
         "birthday": "2002-02-11",
         "number": 30,
         "shortName": "LAW",
-        "url": "http://en.wikipedia.org/wiki/Liam_Lawson"
+        "url": "http://en.wikipedia.org/wiki/Liam_Lawson",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/lawson.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "rb",
@@ -567,7 +588,8 @@
         "birthday": "1989-08-28",
         "number": 77,
         "shortName": "BOT",
-        "url": "https://en.wikipedia.org/wiki/Valtteri_Bottas"
+        "url": "https://en.wikipedia.org/wiki/Valtteri_Bottas",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/bottas.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "sauber",
@@ -593,7 +615,8 @@
         "birthday": "2000-12-31",
         "number": 2,
         "shortName": "SAR",
-        "url": "https://en.wikipedia.org/wiki/Logan_Sargeant"
+        "url": "https://en.wikipedia.org/wiki/Logan_Sargeant",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/sargeant.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "williams",
@@ -619,7 +642,8 @@
         "birthday": "2003-01-20",
         "number": 7,
         "shortName": "DOO",
-        "url": "https://en.wikipedia.org/wiki/Jack_Doohan_(racing_driver)"
+        "url": "https://en.wikipedia.org/wiki/Jack_Doohan_(racing_driver)",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/fallback.jpg.img.1920.medium.jpg"
       },
       "team": {
         "teamId": "alpine",

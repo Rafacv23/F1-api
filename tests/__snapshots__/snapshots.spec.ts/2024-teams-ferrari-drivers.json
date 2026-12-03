@@ -29,6 +29,7 @@
         "number": 87,
         "shortName": "BEA",
         "url": "https://en.wikipedia.org/wiki/Oliver_Bearman",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/bearman.jpg.img.1920.medium.jpg",
         "points": 7,
         "position": 18,
         "wins": null
@@ -44,6 +45,7 @@
         "number": 55,
         "shortName": "SAI",
         "url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/sainz.jpg.img.1920.medium.jpg",
         "points": 290,
         "position": 5,
         "wins": 2
@@ -59,6 +61,7 @@
         "number": 16,
         "shortName": "LEC",
         "url": "https://en.wikipedia.org/wiki/Charles_Leclerc",
+        "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/leclerc.jpg.img.1920.medium.jpg",
         "points": 356,
         "position": 3,
         "wins": 3
