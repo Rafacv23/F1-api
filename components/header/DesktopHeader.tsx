@@ -1,6 +1,6 @@
 "use client"
 
-import { Download, Github } from "lucide-react"
+import { Github, Search } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   CommandDialog,
@@ -33,11 +33,18 @@ export default function DesktopHeader() {
   }, [])
 
   return (
-    <div id="header-end" className="hidden lg:flex gap-2 items-center">
-      <Button onClick={() => setOpen(true)} variant={"outline"}>
-        Search documentation...{" "}
-        <kbd className="pointer-events-none ml-2 hidden h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex">
-          <span className="text-xs">⌘</span>J
+    <div id="header-end" className="hidden items-center gap-1.5 lg:flex">
+      <Button
+        onClick={() => setOpen(true)}
+        variant="outline"
+        size="sm"
+        aria-label="Search documentation"
+        className="h-8 gap-1.5 rounded-full border-border bg-transparent px-3 text-xs font-normal text-muted-foreground hover:text-foreground"
+      >
+        <Search className="h-3.5 w-3.5" aria-hidden />
+        <span>Search</span>
+        <kbd className="pointer-events-none ml-1 hidden h-4 items-center rounded border bg-muted px-1 font-mono text-[10px] font-medium xl:flex">
+          <span className="text-[11px]">⌘</span>J
         </kbd>
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
@@ -50,7 +57,7 @@ export default function DesktopHeader() {
                 <CommandItem key={link.label}>
                   <Link
                     href={link.href}
-                    className="flex items-center gap-2 w-full"
+                    className="flex w-full items-center gap-2"
                     onClick={() => setOpen(false)}
                   >
                     <link.icon />
@@ -66,7 +73,7 @@ export default function DesktopHeader() {
               <CommandItem key={button.label}>
                 <button
                   onClick={button.onclick}
-                  className="flex items-center gap-2 w-full"
+                  className="flex w-full items-center gap-2"
                 >
                   <button.icon />
                   {button.label}
@@ -81,18 +88,14 @@ export default function DesktopHeader() {
         target="_blank"
         rel="noreferrer"
         title="View the source code on GitHub"
-        className={buttonVariants({ variant: "outline" })}
+        aria-label="View the source code on GitHub"
+        className={buttonVariants({
+          variant: "ghost",
+          size: "icon",
+          className: "h-8 w-8 rounded-full text-muted-foreground",
+        })}
       >
-        <Github />
-      </Link>
-      <Link
-        href={"https://www.npmjs.com/package/@f1api/sdk"}
-        target="_blank"
-        rel="noreferrer"
-        title="Download the SDK from NPM"
-        className={buttonVariants({ variant: "outline" })}
-      >
-        <Download />
+        <Github className="h-4 w-4" aria-hidden />
       </Link>
     </div>
   )

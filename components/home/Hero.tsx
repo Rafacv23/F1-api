@@ -51,18 +51,18 @@ export default function Hero({
   )
 
   return (
-    <section className="relative flex w-full justify-center overflow-hidden px-6 pb-16 pt-36 sm:pt-40 lg:pb-24 lg:pt-44">
+    <section className="relative flex w-full justify-center overflow-hidden px-6 pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-f1/15 blur-3xl dark:bg-f1/20" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(100,116,139,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(100,116,139,0.08)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-14 lg:gap-16">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex flex-col items-center text-center lg:items-start lg:text-left"
+          className="flex flex-col items-center text-center"
         >
           <motion.span
             variants={item}
@@ -88,7 +88,7 @@ export default function Hero({
 
           <motion.div
             variants={item}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+            className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
             <Button asChild size="lg" className="gap-2">
               <Link href="/docs">
@@ -111,7 +111,7 @@ export default function Hero({
           </motion.div>
 
           {race && (
-            <motion.div variants={item} className="w-full">
+            <motion.div variants={item} className="w-full max-w-xl">
               <LatestRaceBanner {...race} />
             </motion.div>
           )}

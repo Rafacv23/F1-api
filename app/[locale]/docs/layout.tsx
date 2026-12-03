@@ -6,7 +6,7 @@ export default function DocsLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="pt-28">
+    <div className="pt-20">
       <DocsAd />
       {children}
     </div>
