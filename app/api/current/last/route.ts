@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_URL } from "@/lib/constants"
+import { CURRENT_YEAR } from "@/lib/constants"
 import { apiNotFound, apiResponse, formatRace, getDay } from "@/lib/utils"
 import { db } from "@/db"
 import {
@@ -63,8 +63,6 @@ export async function GET(request: Request) {
     return apiResponse(
       request,
       {
-        // legacy value kept for output compatibility
-        url: `${SITE_URL}/api/current/last`,
         timezone: timezone || undefined,
         total: formattedData.length,
         season: year,

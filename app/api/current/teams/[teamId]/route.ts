@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_NAME } from "@/lib/constants"
+import { CURRENT_YEAR } from "@/lib/constants"
 import { apiNotFound, apiResponse, formatTeam } from "@/lib/utils"
 import { eq } from "drizzle-orm"
 import { teams } from "@/db/migrations/schema"
@@ -25,7 +25,6 @@ export async function GET(request: Request, context: any) {
     }
 
     return apiResponse(request, {
-      api: SITE_NAME, // legacy value kept for output compatibility
       total: teamData.length,
       season: year,
       team: teamData.map(formatTeam),

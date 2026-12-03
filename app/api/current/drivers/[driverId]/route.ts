@@ -6,6 +6,7 @@ import {
   formatDriver,
   formatTeam,
   getLimitAndOffset,
+  toPosition,
 } from "@/lib/utils"
 import { and, eq } from "drizzle-orm"
 import { db } from "@/db"
@@ -98,16 +99,16 @@ export async function GET(request: Request, context: any) {
           },
         },
         result: {
-          finishingPosition: row.Results.finishingPosition,
-          gridPosition: row.Results.gridPosition,
+          finishingPosition: toPosition(row.Results.finishingPosition),
+          gridPosition: toPosition(row.Results.gridPosition),
           raceTime: row.Results.raceTime,
           pointsObtained: row.Results.pointsObtained,
           retired: row.Results.retired,
         },
         sprintResult: sprintResult
           ? {
-              finishingPosition: sprintResult.finishingPosition,
-              gridPosition: sprintResult.gridPosition,
+              finishingPosition: toPosition(sprintResult.finishingPosition),
+              gridPosition: toPosition(sprintResult.gridPosition),
               raceTime: sprintResult.raceTime,
               pointsObtained: sprintResult.pointsObtained,
               retired: sprintResult.retired,

@@ -28,9 +28,9 @@ test.describe("GET /api/[year]/teams/[teamId]/drivers", async () => {
         teamNationality: expect.any(String),
         url: expect.any(String),
       })
-      team.firstAppeareance === null
-        ? expect(team.firstAppeareance).toBeNull()
-        : expect(team.firstAppeareance).toEqual(expect.any(Number))
+      team.firstAppearance === null
+        ? expect(team.firstAppearance).toBeNull()
+        : expect(team.firstAppearance).toEqual(expect.any(Number))
 
       team.driversChampionships === null
         ? expect(team.driversChampionships).toBeNull()

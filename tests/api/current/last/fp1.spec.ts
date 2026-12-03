@@ -30,7 +30,7 @@ test.describe("GET /api/current/last/fp1", async () => {
         raceId: expect.any(String),
         raceName: expect.any(String),
         circuit: expect.any(Object),
-        fp1Results: expect.any(Array),
+        results: expect.any(Array),
       })
     }
   })
@@ -64,7 +64,7 @@ test.describe("GET /api/current/last/fp1", async () => {
         raceId: expect.any(String),
         raceName: expect.any(String),
         circuit: expect.any(Object),
-        fp1Results: expect.any(Array),
+        results: expect.any(Array),
       })
     }
   })

@@ -3,7 +3,7 @@
   "url": "/api/2024/3",
   "total": 1,
   "season": 2024,
-  "round": "3",
+  "round": 3,
   "championship": {
     "championshipId": "f1_2024",
     "championshipName": "2024 Formula 1 World Championship",

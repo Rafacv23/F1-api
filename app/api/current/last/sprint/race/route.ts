@@ -3,6 +3,7 @@ import { CURRENT_YEAR } from "@/lib/constants"
 import {
   apiNotFound,
   apiResponse,
+  toPosition,
   formatRaceCircuit,
   formatResultDriver,
   formatResultTeam,
@@ -71,9 +72,11 @@ export async function GET(request: Request) {
 
     const processedData = sprintRaceData.map((row) => ({
       sprintRaceId: row.Sprint_Race.sprintRaceId,
-      position: row.Sprint_Race.finishingPosition,
+      driverId: row.Sprint_Race.driverId,
+      teamId: row.Sprint_Race.teamId,
+      position: toPosition(row.Sprint_Race.finishingPosition),
       points: row.Sprint_Race.pointsObtained,
-      grid: row.Sprint_Race.gridPosition,
+      gridPosition: toPosition(row.Sprint_Race.gridPosition),
       laps: row.Sprint_Race.laps,
       time: row.Sprint_Race.raceTime,
       retired: row.Sprint_Race.retired,
@@ -96,7 +99,7 @@ export async function GET(request: Request) {
           round: race.round,
           url: race.url,
           circuit: formatRaceCircuit(sprintRaceData[0].Circuits),
-          sprintRaceResults: processedData,
+          results: processedData,
         },
       }
     )

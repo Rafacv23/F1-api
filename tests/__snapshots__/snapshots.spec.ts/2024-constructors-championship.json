@@ -16,7 +16,7 @@
       "team": {
         "teamName": "McLaren Formula 1 Team",
         "country": "Great Britain",
-        "firstAppareance": 1966,
+        "firstAppearance": 1966,
         "constructorsChampionships": 10,
         "driversChampionships": 13,
         "url": "https://en.wikipedia.org/wiki/McLaren"
@@ -31,7 +31,7 @@
       "team": {
         "teamName": "Scuderia Ferrari",
         "country": "Italy",
-        "firstAppareance": 1950,
+        "firstAppearance": 1950,
         "constructorsChampionships": 16,
         "driversChampionships": 15,
         "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
@@ -46,7 +46,7 @@
       "team": {
         "teamName": "Red Bull Racing",
         "country": "Austria",
-        "firstAppareance": 2005,
+        "firstAppearance": 2005,
         "constructorsChampionships": 6,
         "driversChampionships": 8,
         "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
@@ -61,7 +61,7 @@
       "team": {
         "teamName": "Mercedes Formula 1 Team",
         "country": "Germany",
-        "firstAppareance": 1954,
+        "firstAppearance": 1954,
         "constructorsChampionships": 8,
         "driversChampionships": 9,
         "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
@@ -76,7 +76,7 @@
       "team": {
         "teamName": "Aston Martin F1 Team",
         "country": "Great Britain",
-        "firstAppareance": 1959,
+        "firstAppearance": 1959,
         "constructorsChampionships": null,
         "driversChampionships": null,
         "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
@@ -91,7 +91,7 @@
       "team": {
         "teamName": "Alpine F1 Team",
         "country": "France",
-        "firstAppareance": 2021,
+        "firstAppearance": 2021,
         "constructorsChampionships": null,
         "driversChampionships": null,
         "url": "https://en.wikipedia.org/wiki/Alpine_F1_Team"
@@ -106,7 +106,7 @@
       "team": {
         "teamName": "Haas F1 Team",
         "country": "United States",
-        "firstAppareance": 2016,
+        "firstAppearance": 2016,
         "constructorsChampionships": null,
         "driversChampionships": null,
         "url": "https://en.wikipedia.org/wiki/Haas_F1_Team"
@@ -121,7 +121,7 @@
       "team": {
         "teamName": "RB F1 Team",
         "country": "Italy",
-        "firstAppareance": 2024,
+        "firstAppearance": 2024,
         "constructorsChampionships": null,
         "driversChampionships": null,
         "url": "https://en.wikipedia.org/wiki/RB_Formula_One_Team"
@@ -136,7 +136,7 @@
       "team": {
         "teamName": "Williams Racing",
         "country": "Great Britain",
-        "firstAppareance": 1977,
+        "firstAppearance": 1977,
         "constructorsChampionships": 9,
         "driversChampionships": 7,
         "url": "https://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering"
@@ -151,7 +151,7 @@
       "team": {
         "teamName": "Sauber F1 Team",
         "country": "Switzerland",
-        "firstAppareance": 1993,
+        "firstAppearance": 1993,
         "constructorsChampionships": null,
         "driversChampionships": null,
         "url": "https://en.wikipedia.org/wiki/Sauber_Motorsport"

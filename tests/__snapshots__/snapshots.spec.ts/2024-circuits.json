@@ -1,5 +1,5 @@
 {
-  "api": "F1 API",
+  "api": "https://f1api.dev",
   "url": "/api/2024/circuits",
   "limit": 30,
   "offset": 0,

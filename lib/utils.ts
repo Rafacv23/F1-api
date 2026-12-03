@@ -37,7 +37,7 @@ export function formatTeam(team: TeamRow) {
     teamId: team.teamId,
     teamName: team.teamName,
     teamNationality: team.teamNationality,
-    firstAppeareance: team.firstAppeareance,
+    firstAppearance: team.firstAppeareance,
     constructorsChampionships: team.constructorsChampionships,
     driversChampionships: team.driversChampionships,
     url: team.url,
@@ -149,7 +149,7 @@ export function formatResultTeam(team: TeamRow) {
     teamId: team.teamId,
     teamName: team.teamName,
     nationality: team.teamNationality,
-    firstAppareance: team.firstAppeareance,
+    firstAppearance: team.firstAppeareance,
     constructorsChampionships: team.constructorsChampionships,
     driversChampionships: team.driversChampionships,
     url: team.url,
@@ -162,7 +162,7 @@ export function formatStandingTeam(team: TeamRow) {
     teamId: team.teamId,
     teamName: team.teamName,
     country: team.teamNationality,
-    firstAppareance: team.firstAppeareance,
+    firstAppearance: team.firstAppeareance,
     constructorsChampionships: team.constructorsChampionships,
     driversChampionships: team.driversChampionships,
     url: team.url,
@@ -258,6 +258,16 @@ function cacheHeadersFor(pathname: string): Record<string, string> {
   return live
     ? { "Cache-Control": SHORT_CACHE, "Vercel-Cache-Tag": LIVE_CACHE_TAG }
     : { "Cache-Control": LONG_CACHE }
+}
+
+// Positions are stored as integers, plus a few text markers ("NC", "-",
+// "not available") for cars without a classified position: those become null.
+// Numeric strings are coerced so a text-typed row never hides a real position.
+export const toPosition = (value: unknown) => {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null
+  if (typeof value === "string" && /^\d+$/.test(value.trim()))
+    return Number(value)
+  return null
 }
 
 export function apiResponse(request: Request, body: Record<string, unknown>) {

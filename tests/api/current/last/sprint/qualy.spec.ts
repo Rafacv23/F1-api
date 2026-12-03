@@ -30,7 +30,7 @@ test.describe("GET /api/current/last/sprint/qualy", async () => {
           raceId: expect.any(String),
           raceName: expect.any(String),
           circuit: expect.any(Object),
-          sprintQualyResults: expect.any(Array),
+          results: expect.any(Array),
         },
       })
     })

@@ -86,14 +86,14 @@ export async function GET(request: Request, context: any) {
       total: fp3Data.length,
       season: parseInt(year),
       races: {
-        round: round,
+        round: roundNumber,
         fp3Date: localDate,
         fp3Time: localTime,
         url: race.Races.url,
         raceId: race.Races.raceId,
         raceName: race.Races.raceName,
         circuit: formatRaceCircuit(race.Circuits),
-        fp3Results: processedData,
+        results: processedData,
       },
     })
   } catch (error) {

@@ -89,7 +89,7 @@ export interface ProcessedTeam {
   teamId: string
   teamName: string
   country: string
-  firstAppareance: number
+  firstAppearance: number
   constructorsChampionships?: number
   driversChampionships?: number
   url: string

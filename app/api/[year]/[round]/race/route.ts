@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import {
   apiNotFound,
   apiResponse,
+  toPosition,
   convertToTimezone,
   formatResultCircuit,
   formatResultDriver,
@@ -83,9 +84,11 @@ export async function GET(request: Request, context: any) {
 
     // Procesamos los datos de los resultados
     const processedData = resultsData.map((result) => ({
-      position: String(result.Results.finishingPosition),
+      position: toPosition(result.Results.finishingPosition),
+      driverId: result.Results.driverId,
+      teamId: result.Results.teamId,
       points: result.Results.pointsObtained,
-      grid: String(result.Results.gridPosition),
+      gridPosition: toPosition(result.Results.gridPosition),
       time: result.Results.raceTime,
       fastLap: result.Results.fastLap,
       retired: result.Results.retired,
@@ -100,13 +103,13 @@ export async function GET(request: Request, context: any) {
       total: resultsData.length,
       season: parseInt(year),
       races: {
-        round: round,
+        round: roundNumber,
         date: localDate,
         time: localTime,
         url: race.Races.url,
         raceId: race.Races.raceId,
         raceName: race.Races.raceName,
-        circuit: raceData.map((row) => formatResultCircuit(row.Circuits)),
+        circuit: formatResultCircuit(race.Circuits),
         results: processedData,
       },
     })

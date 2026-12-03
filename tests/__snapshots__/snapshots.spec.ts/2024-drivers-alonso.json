@@ -20,7 +20,7 @@
     "teamId": "aston_martin",
     "teamName": "Aston Martin F1 Team",
     "teamNationality": "Great Britain",
-    "firstAppeareance": 1959,
+    "firstAppearance": 1959,
     "constructorsChampionships": null,
     "driversChampionships": null,
     "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
@@ -622,7 +622,7 @@
         }
       },
       "result": {
-        "finishingPosition": "NC",
+        "finishingPosition": null,
         "gridPosition": 13,
         "raceTime": "DNF (15)",
         "pointsObtained": 0,

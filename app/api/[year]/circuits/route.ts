@@ -5,7 +5,6 @@ import {
   formatCircuit,
   getLimitAndOffset,
 } from "@/lib/utils"
-import { SITE_NAME } from "@/lib/constants"
 import { db } from "@/db"
 import { circuits, races } from "@/db/migrations/schema"
 import { eq } from "drizzle-orm"
@@ -34,7 +33,6 @@ export async function GET(request: Request, context: any) {
     }
 
     return apiResponse(request, {
-      api: SITE_NAME, // legacy value kept for output compatibility
       limit,
       offset,
       total: circuitsData.length,

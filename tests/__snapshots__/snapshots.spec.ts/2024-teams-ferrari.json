@@ -1,5 +1,5 @@
 {
-  "api": "F1 API",
+  "api": "https://f1api.dev",
   "url": "/api/2024/teams/ferrari",
   "total": 1,
   "season": 2024,
@@ -8,7 +8,7 @@
       "teamId": "ferrari",
       "teamName": "Scuderia Ferrari",
       "teamNationality": "Italy",
-      "firstAppeareance": 1950,
+      "firstAppearance": 1950,
       "constructorsChampionships": 16,
       "driversChampionships": 15,
       "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"

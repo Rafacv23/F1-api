@@ -3,6 +3,7 @@ import { CURRENT_YEAR } from "@/lib/constants"
 import {
   apiNotFound,
   apiResponse,
+  toPosition,
   convertToTimezone,
   formatResultCircuit,
   formatResultDriver,
@@ -67,9 +68,11 @@ export async function GET(request: Request) {
     )
 
     const processedData = resultsData.map((result) => ({
-      position: String(result.Results.finishingPosition),
+      position: toPosition(result.Results.finishingPosition),
+      driverId: result.Results.driverId,
+      teamId: result.Results.teamId,
       points: result.Results.pointsObtained,
-      grid: String(result.Results.gridPosition),
+      gridPosition: toPosition(result.Results.gridPosition),
       time: result.Results.raceTime,
       fastLap: result.Results.fastLap,
       retired: result.Results.retired,

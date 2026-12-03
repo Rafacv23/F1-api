@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { CURRENT_YEAR, SITE_NAME } from "@/lib/constants"
+import { CURRENT_YEAR } from "@/lib/constants"
 import {
   apiNotFound,
   apiResponse,
@@ -51,7 +51,6 @@ export async function GET(request: Request) {
     })
 
     return apiResponse(request, {
-      api: SITE_NAME, // legacy value kept for output compatibility
       limit,
       offset,
       total: driverStandings.length,

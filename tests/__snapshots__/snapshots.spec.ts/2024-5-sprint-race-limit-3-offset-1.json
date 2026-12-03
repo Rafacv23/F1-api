@@ -6,7 +6,7 @@
   "total": 3,
   "season": 2024,
   "races": {
-    "round": "5",
+    "round": 5,
     "date": "2024-04-20",
     "time": "04:00:00Z",
     "url": "https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix",
@@ -26,7 +26,7 @@
       "fastestLapYear": 2004,
       "url": "http://en.wikipedia.org/wiki/Shanghai_International_Circuit"
     },
-    "sprintRaceResults": [
+    "results": [
       {
         "sprintRaceId": 5,
         "driverId": "hamilton",
@@ -48,7 +48,7 @@
           "teamId": "mercedes",
           "teamName": "Mercedes Formula 1 Team",
           "teamNationality": "Germany",
-          "firstAppeareance": 1954,
+          "firstAppearance": 1954,
           "constructorsChampionships": 8,
           "driversChampionships": 9,
           "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
@@ -75,7 +75,7 @@
           "teamId": "red_bull",
           "teamName": "Red Bull Racing",
           "teamNationality": "Austria",
-          "firstAppeareance": 2005,
+          "firstAppearance": 2005,
           "constructorsChampionships": 6,
           "driversChampionships": 8,
           "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
@@ -102,7 +102,7 @@
           "teamId": "ferrari",
           "teamName": "Scuderia Ferrari",
           "teamNationality": "Italy",
-          "firstAppeareance": 1950,
+          "firstAppearance": 1950,
           "constructorsChampionships": 16,
           "driversChampionships": 15,
           "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"

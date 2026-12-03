@@ -8,6 +8,7 @@ import {
   formatSprintDriver,
   getDay,
   getLimitAndOffset,
+  toPosition,
 } from "@/lib/utils"
 import { db } from "@/db"
 import {
@@ -77,7 +78,7 @@ export async function GET(request: Request) {
       sq1: row.Sprint_Qualy.sq1,
       sq2: row.Sprint_Qualy.sq2,
       sq3: row.Sprint_Qualy.sq3,
-      gridPosition: row.Sprint_Qualy.gridPosition,
+      gridPosition: toPosition(row.Sprint_Qualy.gridPosition),
       driver: formatSprintDriver(row.Drivers),
       team: formatResultTeam(row.Teams),
     }))
@@ -97,7 +98,7 @@ export async function GET(request: Request) {
           round: race.round,
           url: race.url,
           circuit: formatRaceCircuit(sprintQualyData[0].Circuits),
-          sprintQualyResults: processedData,
+          results: processedData,
         },
       }
     )

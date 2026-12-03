@@ -7,7 +7,7 @@
   "total": 20,
   "season": 2024,
   "races": {
-    "round": "5",
+    "round": 5,
     "date": "2024-04-19",
     "time": "10:30:00",
     "url": "https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix",
@@ -27,7 +27,7 @@
       "fastestLapYear": 2004,
       "url": "http://en.wikipedia.org/wiki/Shanghai_International_Circuit"
     },
-    "sprintQualyResults": [
+    "results": [
       {
         "sprintQualyId": 17,
         "driverId": "norris",
@@ -50,7 +50,7 @@
           "teamId": "mclaren",
           "teamName": "McLaren Formula 1 Team",
           "teamNationality": "Great Britain",
-          "firstAppeareance": 1966,
+          "firstAppearance": 1966,
           "constructorsChampionships": 10,
           "driversChampionships": 13,
           "url": "https://en.wikipedia.org/wiki/McLaren"
@@ -78,7 +78,7 @@
           "teamId": "mercedes",
           "teamName": "Mercedes Formula 1 Team",
           "teamNationality": "Germany",
-          "firstAppeareance": 1954,
+          "firstAppearance": 1954,
           "constructorsChampionships": 8,
           "driversChampionships": 9,
           "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
@@ -106,7 +106,7 @@
           "teamId": "aston_martin",
           "teamName": "Aston Martin F1 Team",
           "teamNationality": "Great Britain",
-          "firstAppeareance": 1959,
+          "firstAppearance": 1959,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
@@ -134,7 +134,7 @@
           "teamId": "red_bull",
           "teamName": "Red Bull Racing",
           "teamNationality": "Austria",
-          "firstAppeareance": 2005,
+          "firstAppearance": 2005,
           "constructorsChampionships": 6,
           "driversChampionships": 8,
           "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
@@ -162,7 +162,7 @@
           "teamId": "ferrari",
           "teamName": "Scuderia Ferrari",
           "teamNationality": "Italy",
-          "firstAppeareance": 1950,
+          "firstAppearance": 1950,
           "constructorsChampionships": 16,
           "driversChampionships": 15,
           "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
@@ -190,7 +190,7 @@
           "teamId": "red_bull",
           "teamName": "Red Bull Racing",
           "teamNationality": "Austria",
-          "firstAppeareance": 2005,
+          "firstAppearance": 2005,
           "constructorsChampionships": 6,
           "driversChampionships": 8,
           "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
@@ -218,7 +218,7 @@
           "teamId": "ferrari",
           "teamName": "Scuderia Ferrari",
           "teamNationality": "Italy",
-          "firstAppeareance": 1950,
+          "firstAppearance": 1950,
           "constructorsChampionships": 16,
           "driversChampionships": 15,
           "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
@@ -246,7 +246,7 @@
           "teamId": "mclaren",
           "teamName": "McLaren Formula 1 Team",
           "teamNationality": "Great Britain",
-          "firstAppeareance": 1966,
+          "firstAppearance": 1966,
           "constructorsChampionships": 10,
           "driversChampionships": 13,
           "url": "https://en.wikipedia.org/wiki/McLaren"
@@ -274,7 +274,7 @@
           "teamId": "sauber",
           "teamName": "Sauber F1 Team",
           "teamNationality": "Switzerland",
-          "firstAppeareance": 1993,
+          "firstAppearance": 1993,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Sauber_Motorsport"
@@ -302,7 +302,7 @@
           "teamId": "sauber",
           "teamName": "Sauber F1 Team",
           "teamNationality": "Switzerland",
-          "firstAppeareance": 1993,
+          "firstAppearance": 1993,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Sauber_Motorsport"
@@ -330,7 +330,7 @@
           "teamId": "mercedes",
           "teamName": "Mercedes Formula 1 Team",
           "teamNationality": "Germany",
-          "firstAppeareance": 1954,
+          "firstAppearance": 1954,
           "constructorsChampionships": 8,
           "driversChampionships": 9,
           "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
@@ -358,7 +358,7 @@
           "teamId": "haas",
           "teamName": "Haas F1 Team",
           "teamNationality": "United States",
-          "firstAppeareance": 2016,
+          "firstAppearance": 2016,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Haas_F1_Team"
@@ -386,7 +386,7 @@
           "teamId": "haas",
           "teamName": "Haas F1 Team",
           "teamNationality": "United States",
-          "firstAppeareance": 2016,
+          "firstAppearance": 2016,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Haas_F1_Team"
@@ -414,7 +414,7 @@
           "teamId": "rb",
           "teamName": "RB F1 Team",
           "teamNationality": "Italy",
-          "firstAppeareance": 2024,
+          "firstAppearance": 2024,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/RB_Formula_One_Team"
@@ -442,7 +442,7 @@
           "teamId": "aston_martin",
           "teamName": "Aston Martin F1 Team",
           "teamNationality": "Great Britain",
-          "firstAppeareance": 1959,
+          "firstAppearance": 1959,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
@@ -470,7 +470,7 @@
           "teamId": "alpine",
           "teamName": "Alpine F1 Team",
           "teamNationality": "France",
-          "firstAppeareance": 2021,
+          "firstAppearance": 2021,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Alpine_F1_Team"
@@ -498,7 +498,7 @@
           "teamId": "alpine",
           "teamName": "Alpine F1 Team",
           "teamNationality": "France",
-          "firstAppeareance": 2021,
+          "firstAppearance": 2021,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/Alpine_F1_Team"
@@ -526,7 +526,7 @@
           "teamId": "williams",
           "teamName": "Williams Racing",
           "teamNationality": "Great Britain",
-          "firstAppeareance": 1977,
+          "firstAppearance": 1977,
           "constructorsChampionships": 9,
           "driversChampionships": 7,
           "url": "https://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering"
@@ -554,7 +554,7 @@
           "teamId": "rb",
           "teamName": "RB F1 Team",
           "teamNationality": "Italy",
-          "firstAppeareance": 2024,
+          "firstAppearance": 2024,
           "constructorsChampionships": null,
           "driversChampionships": null,
           "url": "https://en.wikipedia.org/wiki/RB_Formula_One_Team"
@@ -582,7 +582,7 @@
           "teamId": "williams",
           "teamName": "Williams Racing",
           "teamNationality": "Great Britain",
-          "firstAppeareance": 1977,
+          "firstAppearance": 1977,
           "constructorsChampionships": 9,
           "driversChampionships": 7,
           "url": "https://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering"

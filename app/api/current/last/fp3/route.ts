@@ -91,7 +91,7 @@ export async function GET(request: Request) {
         raceId: race.Races.raceId,
         raceName: race.Races.raceName,
         circuit: formatRaceCircuit(race.Circuits),
-        fp3Results: processedData,
+        results: processedData,
       },
     })
   } catch (error) {

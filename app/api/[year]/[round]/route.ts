@@ -63,7 +63,7 @@ export async function GET(request: Request, context: any) {
         total: formattedData.length,
         timezone: timezone ?? undefined,
         season: parseInt(year),
-        round,
+        round: Number(round),
         championship,
         race: formattedData,
       }

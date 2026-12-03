@@ -42,32 +42,33 @@ info:
     - The live cache is purged right after every successful data update, so new
       results appear immediately.
 
-    ## Known response quirks
+    ## Response shape
 
-    These are part of the public contract and are intentionally preserved:
+    Since December 2026 the historical inconsistencies are fixed. Migration
+    guide: [blog post](https://f1api.dev/blog/dev-blog-08) and
+    [GitHub release](https://github.com/Rafacv23/F1-api/releases):
 
-    - **`firstAppeareance` / `firstAppareance` / `firstAppearance`** – the
-      "year the team first appeared" field is spelled differently depending on the
-      payload:
-      - team lists and team detail (`/api/teams`, `/api/{year}/teams`, …):
-        `firstAppeareance`;
-      - race, practice, qualifying, sprint and standings results:
-        `firstAppareance`;
-      - `teamWinner` inside a race summary: `firstAppearance` (correct spelling).
-    - **Positions as strings** – in race results
-      (`/{year}/{round}/race` and `/current/last/race`), `results[].position`
-      and `results[].grid` are strings such as `"1"`. Qualifying and sprint
-      endpoints use integers.
-    - **`races` as an object** – in `/current/last/race` (and the other
-      `current/last/*` session endpoints) `races` is an object, not an array.
-      `/api/{year}` and `/api/current` return `races` as an array.
-    - **Circuit shape** – `/api/{year}/{round}/race` returns `races.circuit` as
-      an array with one element, while `/current/last/race` returns an object.
-      Circuit length is an integer in `/api/circuits` and a string such as
-      `"5412km"` inside race and session payloads.
-    - **Legacy envelope values** – a few legacy endpoints return `F1 API` in the
-      `api` field instead of the base URL, and `/api/current/next` returns a
-      `url` that points to `/api/current/last`.
+    - The team debut year is always `firstAppearance`.
+    - Every position field (`position`, `gridPosition`,
+      `finishingPosition`) is an integer, or `null` when the car has no
+      classified position (text markers such as `"NC"` are gone). Race results
+      no longer call the grid field `grid`.
+    - Every result item has `driverId` and `teamId` at the top level, in addition
+      to the nested `driver` and `team` objects.
+    - Every session (race, sprint, qualifying and practice) exposes its
+      classification under `results`, so you no longer need a different key per
+      session type.
+    - `round` is an integer everywhere, including `/{year}/{round}/*`.
+    - Single-race endpoints (`/{year}/{round}/*` and `current/last/*`) return
+      `races` as an object with `circuit` as an object. Season endpoints
+      (`/api/{year}`, `/api/current`) return `races` as an array.
+    - `api` is always the base URL and `url` is always the URL of the request.
+
+    Shapes still kept on purpose: profile endpoints (`/api/drivers/{driverId}`,
+    `/api/teams/{teamId}`, `/api/circuits/{circuitId}`, …) return the resource as
+    an array with one element, and circuit length is an integer in
+    `/api/circuits` and a string such as `"5412km"` inside race and session
+    payloads.
 
     ## Errors
 
@@ -295,7 +296,7 @@ paths:
       tags:
         - races
       summary: Race results
-      description: 'Race classification for a round, ordered by finishing position. Known quirks: `results[].position` and `results[].grid` are strings, and `races.circuit` is an array with one circuit object.'
+      description: Race classification for a round, ordered by finishing position.
       operationId: getYearRoundRace
       parameters:
         - $ref: '#/components/parameters/year'
@@ -1247,7 +1248,7 @@ paths:
       tags:
         - races
       summary: Last race results
-      description: 'Race classification of the most recent race in the current season. Known quirks: `results[].position` and `results[].grid` are strings, and `races` is an object (not an array) whose `circuit` is also an object.'
+      description: Race classification of the most recent race in the current season. Same shape as `/api/{year}/{round}/race`.
       operationId: getCurrentLastRace
       parameters:
         - $ref: '#/components/parameters/limit'
@@ -1397,7 +1398,7 @@ paths:
       tags:
         - seasons
       summary: Next race weekend
-      description: Next race weekend of the current season. Returns 404 once the last race of the season has been run. The `url` field is a legacy value and points to `/api/current/last`.
+      description: Next race weekend of the current season. Returns 404 once the last race of the season has been run.
       operationId: getCurrentNext
       parameters:
         - $ref: '#/components/parameters/timezone'
@@ -2015,7 +2016,7 @@ components:
       properties:
         api:
           type: string
-          description: Base URL of the API. A few legacy endpoints return the site name (`F1 API`) instead.
+          description: Base URL of the API.
           example: https://f1api.dev
         url:
           type: string
@@ -2133,7 +2134,7 @@ components:
         - teamId
         - teamName
         - teamNationality
-        - firstAppeareance
+        - firstAppearance
         - constructorsChampionships
         - driversChampionships
         - url
@@ -2148,9 +2149,9 @@ components:
         teamNationality:
           type: string
           example: Austria
-        firstAppeareance:
+        firstAppearance:
           type: integer
-          description: Year the team first appeared in a Grand Prix. The misspelling `firstAppeareance` is part of the public response and is intentionally preserved.
+          description: Year the team first appeared in a Grand Prix.
           example: 2005
           nullable: true
         constructorsChampionships:
@@ -2426,7 +2427,7 @@ components:
           example: Italy
         firstAppearance:
           type: integer
-          description: Correctly spelled here, unlike the `firstAppeareance` / `firstAppareance` fields of team and result payloads.
+          description: Year the team first appeared in a Grand Prix.
           example: 1950
           nullable: true
         constructorsChampionships:
@@ -2607,7 +2608,7 @@ components:
         - teamId
         - teamName
         - nationality
-        - firstAppareance
+        - firstAppearance
         - constructorsChampionships
         - driversChampionships
         - url
@@ -2622,9 +2623,9 @@ components:
           type: string
           description: Team nationality. Named `teamNationality` in team-list payloads.
           example: Austria
-        firstAppareance:
+        firstAppearance:
           type: integer
-          description: Year the team first appeared in a Grand Prix. Result payloads use `firstAppareance` (no second `e`); team lists use `firstAppeareance`.
+          description: Year the team first appeared in a Grand Prix.
           example: 2005
           nullable: true
         constructorsChampionships:
@@ -2643,7 +2644,7 @@ components:
       required:
         - teamName
         - country
-        - firstAppareance
+        - firstAppearance
         - constructorsChampionships
         - driversChampionships
         - url
@@ -2659,9 +2660,9 @@ components:
           type: string
           description: Team nationality. Named `teamNationality` in team-list payloads.
           example: Austria
-        firstAppareance:
+        firstAppearance:
           type: integer
-          description: Year the team first appeared in a Grand Prix. Standings use `firstAppareance` (no second `e`).
+          description: Year the team first appeared in a Grand Prix.
           example: 2005
           nullable: true
         constructorsChampionships:
@@ -2679,8 +2680,10 @@ components:
       type: object
       required:
         - position
+        - driverId
+        - teamId
         - points
-        - grid
+        - gridPosition
         - time
         - fastLap
         - retired
@@ -2688,17 +2691,25 @@ components:
         - team
       properties:
         position:
+          type: integer
+          description: Finishing position, or `null` when the car was not classified.
+          example: 1
+          nullable: true
+        driverId:
           type: string
-          description: 'Finishing position as a string (known quirk: `"1"`, not `1`). `null` becomes the string `"null"` for retired cars.'
-          example: '1'
+          example: sainz
+        teamId:
+          type: string
+          example: ferrari
         points:
           type: number
           description: Championship points scored in this race.
           example: 25
-        grid:
-          type: string
-          description: Starting grid position as a string (known quirk).
-          example: '2'
+        gridPosition:
+          type: integer
+          description: Starting grid position.
+          example: 2
+          nullable: true
         time:
           type: string
           description: Finish time or gap to the winner. Retired cars can have a reason instead of a time.
@@ -2731,8 +2742,8 @@ components:
         - results
       properties:
         round:
-          type: string
-          example: '3'
+          type: integer
+          example: 3
         date:
           type: string
           example: '2024-03-24'
@@ -2749,10 +2760,7 @@ components:
           type: string
           example: Rolex Australian Grand Prix 2024
         circuit:
-          type: array
-          description: 'Known quirk: `/api/{year}/{round}/race` returns the circuit as an array with one object.'
-          items:
-            $ref: '#/components/schemas/RaceCircuit'
+          $ref: '#/components/schemas/RaceCircuit'
         results:
           type: array
           items:
@@ -2833,13 +2841,11 @@ components:
         - raceId
         - raceName
         - circuit
+        - results
       properties:
         round:
-          oneOf:
-            - type: string
-            - type: integer
-          description: Round number. `/{year}/{round}` routes return it as a string; `current/last/*` routes return an integer.
-          example: '3'
+          type: integer
+          example: 3
         fp1Date:
           type: string
           example: '2024-03-22'
@@ -2869,16 +2875,9 @@ components:
           example: Rolex Australian Grand Prix 2024
         circuit:
           $ref: '#/components/schemas/RaceCircuit'
-        fp1Results:
+        results:
           type: array
-          items:
-            $ref: '#/components/schemas/PracticeResult'
-        fp2Results:
-          type: array
-          items:
-            $ref: '#/components/schemas/PracticeResult'
-        fp3Results:
-          type: array
+          description: Practice classification for this session.
           items:
             $ref: '#/components/schemas/PracticeResult'
     QualyResult:
@@ -2917,8 +2916,9 @@ components:
           nullable: true
         gridPosition:
           type: integer
-          description: Grid position as a number (unlike race results).
+          description: Grid position, or `null` when it is not available.
           example: 1
+          nullable: true
         driver:
           $ref: '#/components/schemas/ResultDriver'
         team:
@@ -2933,14 +2933,11 @@ components:
         - raceId
         - raceName
         - circuit
-        - qualyResults
+        - results
       properties:
         round:
-          oneOf:
-            - type: string
-            - type: integer
-          description: Round number. `/{year}/{round}` routes return it as a string; `current/last/*` routes return an integer.
-          example: '3'
+          type: integer
+          example: 3
         qualyTime:
           type: string
           example: 05:00:00Z
@@ -2958,7 +2955,7 @@ components:
           example: Rolex Australian Grand Prix 2024
         circuit:
           $ref: '#/components/schemas/RaceCircuit'
-        qualyResults:
+        results:
           type: array
           items:
             $ref: '#/components/schemas/QualyResult'
@@ -2998,7 +2995,9 @@ components:
           nullable: true
         gridPosition:
           type: integer
+          description: Grid position, or `null` when it is not available.
           example: 1
+          nullable: true
         driver:
           $ref: '#/components/schemas/SprintDriver'
         team:
@@ -3013,14 +3012,11 @@ components:
         - raceId
         - raceName
         - circuit
-        - sprintQualyResults
+        - results
       properties:
         round:
-          oneOf:
-            - type: string
-            - type: integer
-          description: Round number. `/{year}/{round}` routes return it as a string; `current/last/*` routes return an integer.
-          example: '3'
+          type: integer
+          example: 3
         date:
           type: string
           example: '2024-04-19'
@@ -3038,7 +3034,7 @@ components:
           example: Lenovo Chinese Grand Prix 2024
         circuit:
           $ref: '#/components/schemas/RaceCircuit'
-        sprintQualyResults:
+        results:
           type: array
           items:
             $ref: '#/components/schemas/SprintQualyResult'
@@ -3065,11 +3061,13 @@ components:
           example: red_bull
         position:
           type: integer
-          description: Integer in sprint races (unlike the string used in race results).
+          description: Finishing position, or `null` when the driver was not classified.
           example: 1
+          nullable: true
         gridPosition:
           type: integer
           example: 4
+          nullable: true
         points:
           type: number
           example: 8
@@ -3087,14 +3085,11 @@ components:
         - raceId
         - raceName
         - circuit
-        - sprintRaceResults
+        - results
       properties:
         round:
-          oneOf:
-            - type: string
-            - type: integer
-          description: Round number. `/{year}/{round}` routes return it as a string; `current/last/*` routes return an integer.
-          example: '3'
+          type: integer
+          example: 3
         date:
           type: string
           example: '2024-04-20'
@@ -3112,7 +3107,7 @@ components:
           example: Lenovo Chinese Grand Prix 2024
         circuit:
           $ref: '#/components/schemas/RaceCircuit'
-        sprintRaceResults:
+        results:
           type: array
           items:
             $ref: '#/components/schemas/SprintRaceResult'
@@ -3156,7 +3151,9 @@ components:
           nullable: true
         gridPosition:
           type: integer
+          description: Grid position, or `null` when it is not available.
           example: 1
+          nullable: true
         driver:
           $ref: '#/components/schemas/SprintDriver'
         team:
@@ -3171,14 +3168,11 @@ components:
         - raceId
         - raceName
         - circuit
-        - sprintQualyResults
+        - results
       properties:
         round:
-          oneOf:
-            - type: string
-            - type: integer
-          description: Round number. `/{year}/{round}` routes return it as a string; `current/last/*` routes return an integer.
-          example: '3'
+          type: integer
+          example: 3
         date:
           type: string
           example: '2024-04-19'
@@ -3196,7 +3190,7 @@ components:
           example: Lenovo Chinese Grand Prix 2024
         circuit:
           $ref: '#/components/schemas/RaceCircuit'
-        sprintQualyResults:
+        results:
           type: array
           items:
             $ref: '#/components/schemas/CurrentSprintQualyResult'
@@ -3204,9 +3198,11 @@ components:
       type: object
       required:
         - sprintRaceId
+        - driverId
+        - teamId
         - position
         - points
-        - grid
+        - gridPosition
         - laps
         - time
         - retired
@@ -3216,16 +3212,24 @@ components:
         sprintRaceId:
           type: integer
           example: 1
+        driverId:
+          type: string
+          example: max_verstappen
+        teamId:
+          type: string
+          example: red_bull
         position:
           type: integer
           example: 1
+          nullable: true
         points:
           type: number
           example: 8
-        grid:
+        gridPosition:
           type: integer
-          description: Grid position. Named `gridPosition` in the round-based sprint endpoint.
+          description: Starting grid position.
           example: 4
+          nullable: true
         laps:
           type: integer
           example: 19
@@ -3252,14 +3256,11 @@ components:
         - raceId
         - raceName
         - circuit
-        - sprintRaceResults
+        - results
       properties:
         round:
-          oneOf:
-            - type: string
-            - type: integer
-          description: Round number. `/{year}/{round}` routes return it as a string; `current/last/*` routes return an integer.
-          example: '3'
+          type: integer
+          example: 3
         date:
           type: string
           example: '2024-04-20'
@@ -3277,7 +3278,7 @@ components:
           example: Lenovo Chinese Grand Prix 2024
         circuit:
           $ref: '#/components/schemas/RaceCircuit'
-        sprintRaceResults:
+        results:
           type: array
           items:
             $ref: '#/components/schemas/CurrentSprintRaceResult'
@@ -3463,14 +3464,14 @@ components:
         - retired
       properties:
         finishingPosition:
-          oneOf:
-            - type: integer
-            - type: string
-          description: Finishing position, or a status such as `NC` when the driver was not classified.
+          type: integer
+          description: Finishing position, or `null` when the driver was not classified.
           example: 9
+          nullable: true
         gridPosition:
           type: integer
           example: 6
+          nullable: true
         raceTime:
           type: string
           example: +1:14.887
@@ -3499,14 +3500,14 @@ components:
           description: Sprint result for the same round, or `null` when the round had no sprint.
           properties:
             finishingPosition:
-              oneOf:
-                - type: integer
-                - type: string
-              description: Finishing position, or a status such as `NC` when the driver was not classified.
+              type: integer
+              description: Finishing position, or `null` when the driver was not classified.
               example: 17
+              nullable: true
             gridPosition:
               type: integer
               example: 18
+              nullable: true
             raceTime:
               type: string
               example: "+42.998\t"
@@ -3524,7 +3525,7 @@ components:
         - teamId
         - teamName
         - teamNationality
-        - firstAppeareance
+        - firstAppearance
         - constructorsChampionships
         - driversChampionships
         - points
@@ -3541,7 +3542,7 @@ components:
         teamNationality:
           type: string
           example: Germany
-        firstAppeareance:
+        firstAppearance:
           type: integer
           example: 1954
           nullable: true
@@ -4043,8 +4044,8 @@ components:
               type: integer
               example: 2024
             round:
-              type: string
-              example: '5'
+              type: integer
+              example: 5
             championship:
               $ref: '#/components/schemas/Championship'
             race:
@@ -4295,7 +4296,7 @@ components:
           teamId: aston_martin
           teamName: Aston Martin F1 Team
           teamNationality: Great Britain
-          firstAppeareance: 1959
+          firstAppearance: 1959
           constructorsChampionships: null
           driversChampionships: null
           url: https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One
@@ -4357,7 +4358,7 @@ components:
           - teamId: mercedes
             teamName: Mercedes Formula 1 Team
             teamNationality: Germany
-            firstAppeareance: 1954
+            firstAppearance: 1954
             constructorsChampionships: 8
             driversChampionships: 9
             url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
@@ -4373,21 +4374,21 @@ components:
           - teamId: cooper-ferrari
             teamName: Cooper-Ferrari
             teamNationality: British
-            firstAppeareance: null
+            firstAppearance: null
             constructorsChampionships: null
             driversChampionships: null
             url: http://en.wikipedia.org/wiki/Cooper_Car_Company
           - teamId: de_tomaso-ferrari
             teamName: De Tomaso-Ferrari
             teamNationality: Italian
-            firstAppeareance: null
+            firstAppearance: null
             constructorsChampionships: null
             driversChampionships: null
             url: http://en.wikipedia.org/wiki/De_Tomaso
           - teamId: ferrari
             teamName: Scuderia Ferrari
             teamNationality: Italy
-            firstAppeareance: 1950
+            firstAppearance: 1950
             constructorsChampionships: 16
             driversChampionships: 15
             url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
@@ -4404,7 +4405,7 @@ components:
           - teamId: red_bull
             teamName: Red Bull Racing
             teamNationality: Austria
-            firstAppeareance: 2005
+            firstAppearance: 2005
             constructorsChampionships: 6
             driversChampionships: 8
             url: https://en.wikipedia.org/wiki/Red_Bull_Racing
@@ -4425,7 +4426,7 @@ components:
           position: 4
           wins: 4
           url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
-          firstAppeareance: 1954
+          firstAppearance: 1954
           teamNationality: Germany
         drivers:
           - driver:
@@ -4470,7 +4471,7 @@ components:
           position: 2
           wins: 5
           url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
-          firstAppeareance: 1950
+          firstAppearance: 1950
           teamNationality: Italy
         drivers:
           - driver:
@@ -4508,7 +4509,7 @@ components:
           - teamId: mercedes
             teamName: Mercedes Formula 1 Team
             teamNationality: Germany
-            firstAppeareance: 1954
+            firstAppearance: 1954
             constructorsChampionships: 8
             driversChampionships: 9
             url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
@@ -4522,7 +4523,7 @@ components:
           - teamId: ferrari
             teamName: Scuderia Ferrari
             teamNationality: Italy
-            firstAppeareance: 1950
+            firstAppearance: 1950
             constructorsChampionships: 16
             driversChampionships: 15
             url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
@@ -4548,7 +4549,7 @@ components:
           teamId: aston_martin
           teamName: Aston Martin F1 Team
           teamNationality: Great Britain
-          firstAppeareance: 1959
+          firstAppearance: 1959
           constructorsChampionships: null
           driversChampionships: null
           url: https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One
@@ -4607,7 +4608,7 @@ components:
           - teamId: ferrari
             teamName: Scuderia Ferrari
             teamNationality: Italy
-            firstAppeareance: 1950
+            firstAppearance: 1950
             constructorsChampionships: 16
             driversChampionships: 15
             url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
@@ -4620,7 +4621,7 @@ components:
           - teamId: ferrari
             teamName: Scuderia Ferrari
             teamNationality: Italy
-            firstAppeareance: 1950
+            firstAppearance: 1950
             constructorsChampionships: 16
             driversChampionships: 15
             url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
@@ -4746,7 +4747,7 @@ components:
               teamId: red_bull
               teamName: Red Bull Racing
               country: Austria
-              firstAppareance: 2005
+              firstAppearance: 2005
               constructorsChampionships: 6
               driversChampionships: 8
               url: https://en.wikipedia.org/wiki/Red_Bull_Racing
@@ -4769,7 +4770,7 @@ components:
             team:
               teamName: Mercedes Formula 1 Team
               country: Germany
-              firstAppareance: 1954
+              firstAppearance: 1954
               constructorsChampionships: 8
               driversChampionships: 9
               url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
@@ -4800,7 +4801,7 @@ components:
               teamId: red_bull
               teamName: Red Bull Racing
               country: Austria
-              firstAppareance: 2005
+              firstAppearance: 2005
               constructorsChampionships: 6
               driversChampionships: 8
               url: https://en.wikipedia.org/wiki/Red_Bull_Racing
@@ -4823,7 +4824,7 @@ components:
             team:
               teamName: McLaren Formula 1 Team
               country: Great Britain
-              firstAppareance: 1966
+              firstAppearance: 1966
               constructorsChampionships: 9
               driversChampionships: 12
               url: https://en.wikipedia.org/wiki/McLaren
@@ -4836,7 +4837,7 @@ components:
         total: 1
         season: 2024
         races:
-          round: '1'
+          round: 1
           fp1Date: '2024-02-29'
           fp1Time: 11:30:00Z
           url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
@@ -4855,7 +4856,7 @@ components:
             fastestLapTeamId: mclaren
             fastestLapYear: 2005
             url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
-          fp1Results:
+          results:
             - fp1Id: 1
               driverId: ricciardo
               teamId: rb
@@ -4873,7 +4874,7 @@ components:
                 teamId: rb
                 teamName: RB F1 Team
                 nationality: Italy
-                firstAppareance: 2024
+                firstAppearance: 2024
                 constructorsChampionships: null
                 driversChampionships: null
                 url: https://en.wikipedia.org/wiki/RB_Formula_One_Team
@@ -4905,7 +4906,7 @@ components:
             fastestLapTeamId: red_bull
             fastestLapYear: 2021
             url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
-          fp1Results:
+          results:
             - fp1Id: 481
               driverId: leclerc
               teamId: ferrari
@@ -4923,7 +4924,7 @@ components:
                 teamId: ferrari
                 teamName: Scuderia Ferrari
                 nationality: Italy
-                firstAppareance: 1950
+                firstAppearance: 1950
                 constructorsChampionships: 16
                 driversChampionships: 15
                 url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
@@ -4935,7 +4936,7 @@ components:
         offset: 0
         total: 1
         races:
-          round: '1'
+          round: 1
           fp2Date: '2024-02-29'
           fp2Time: 15:00:00Z
           url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
@@ -4954,7 +4955,7 @@ components:
             fastestLapTeamId: mclaren
             fastestLapYear: 2005
             url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
-          fp2Results:
+          results:
             - fp2Id: 1
               driverId: hamilton
               teamId: mercedes
@@ -4972,7 +4973,7 @@ components:
                 teamId: mercedes
                 teamName: Mercedes Formula 1 Team
                 nationality: Germany
-                firstAppareance: 1954
+                firstAppearance: 1954
                 constructorsChampionships: 8
                 driversChampionships: 9
                 url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
@@ -5005,7 +5006,7 @@ components:
             fastestLapTeamId: red_bull
             fastestLapYear: 2021
             url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
-          fp2Results:
+          results:
             - fp2Id: 353
               driverId: norris
               teamId: mclaren
@@ -5023,7 +5024,7 @@ components:
                 teamId: mclaren
                 teamName: McLaren Formula 1 Team
                 nationality: Great Britain
-                firstAppareance: 1966
+                firstAppearance: 1966
                 constructorsChampionships: 9
                 driversChampionships: 12
                 url: https://en.wikipedia.org/wiki/McLaren
@@ -5035,7 +5036,7 @@ components:
         offset: 0
         total: 1
         races:
-          round: '1'
+          round: 1
           fp3Date: '2024-02-29'
           fp3Time: 15:00:00Z
           url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
@@ -5054,7 +5055,7 @@ components:
             fastestLapTeamId: mclaren
             fastestLapYear: 2005
             url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
-          fp3Results:
+          results:
             - fp3Id: 1
               driverId: sainz
               teamId: ferrari
@@ -5072,7 +5073,7 @@ components:
                 teamId: ferrari
                 teamName: Scuderia Ferrari
                 nationality: Italy
-                firstAppareance: 1950
+                firstAppearance: 1950
                 constructorsChampionships: 16
                 driversChampionships: 15
                 url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
@@ -5105,7 +5106,7 @@ components:
             fastestLapTeamId: red_bull
             fastestLapYear: 2021
             url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
-          fp3Results:
+          results:
             - fp3Id: 360
               driverId: piastri
               teamId: mclaren
@@ -5123,7 +5124,7 @@ components:
                 teamId: mclaren
                 teamName: McLaren Formula 1 Team
                 nationality: Great Britain
-                firstAppareance: 1966
+                firstAppearance: 1966
                 constructorsChampionships: 9
                 driversChampionships: 12
                 url: https://en.wikipedia.org/wiki/McLaren
@@ -5135,7 +5136,7 @@ components:
         offset: 0
         total: 1
         races:
-          round: '1'
+          round: 1
           qualyTime: 16:00:00Z
           qualyDate: '2024-03-01'
           url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
@@ -5154,7 +5155,7 @@ components:
             fastestLapTeamId: mclaren
             fastestLapYear: 2005
             url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
-          qualyResults:
+          results:
             - classificationId: 1
               driverId: max_verstappen
               teamId: red_bull
@@ -5175,7 +5176,7 @@ components:
                 teamId: red_bull
                 teamName: Red Bull Racing
                 nationality: Austria
-                firstAppareance: 2005
+                firstAppearance: 2005
                 constructorsChampionships: 6
                 driversChampionships: 8
                 url: https://en.wikipedia.org/wiki/Red_Bull_Racing
@@ -5208,7 +5209,7 @@ components:
             fastestLapTeamId: red_bull
             fastestLapYear: 2021
             url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
-          qualyResults:
+          results:
             - classificationId: 10496
               driverId: norris
               teamId: mclaren
@@ -5229,7 +5230,7 @@ components:
                 teamId: mclaren
                 teamName: McLaren Formula 1 Team
                 nationality: Great Britain
-                firstAppareance: 1966
+                firstAppearance: 1966
                 constructorsChampionships: 9
                 driversChampionships: 12
                 url: https://en.wikipedia.org/wiki/McLaren
@@ -5241,7 +5242,7 @@ components:
         total: 1
         season: 2024
         races:
-          round: '5'
+          round: 5
           date: '2024-04-19'
           time: 08:30:00Z
           url: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
@@ -5260,7 +5261,7 @@ components:
             fastestLapTeamId: ferrari
             fastestLapYear: 2004
             url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
-          sprintQualyResults:
+          results:
             - sprintQualyId: 17
               driverId: norris
               teamId: mclaren
@@ -5281,7 +5282,7 @@ components:
                 teamId: mclaren
                 teamName: McLaren Formula 1 Team
                 teamNationality: Great Britain
-                firstAppeareance: 1966
+                firstAppearance: 1966
                 constructorsChampionships: 9
                 driversChampionships: 12
                 url: https://en.wikipedia.org/wiki/McLaren
@@ -5313,7 +5314,7 @@ components:
             fastestLapTeamId: ferrari
             fastestLapYear: 2004
             url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
-          sprintQualyResults:
+          results:
             - sprintQualyId: 17
               raceId: china_2024
               driverId: norris
@@ -5335,7 +5336,7 @@ components:
                 teamId: mclaren
                 teamName: McLaren Formula 1 Team
                 nationality: Great Britain
-                firstAppareance: 1966
+                firstAppearance: 1966
                 constructorsChampionships: 9
                 driversChampionships: 12
                 url: https://en.wikipedia.org/wiki/McLaren
@@ -5348,29 +5349,31 @@ components:
         offset: 0
         total: 1
         races:
-          round: '1'
+          round: 1
           date: '2024-03-02'
           time: 15:00:00Z
           url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
           raceId: bahrein_2024
           raceName: Gulf Air Bahrain Grand Prix 2024
           circuit:
-            - circuitId: bahrein
-              circuitName: Bahrein International Circuit
-              country: Bahrein
-              city: Sakhir
-              circuitLength: 5412km
-              lapRecord: 1:31:447
-              firstParticipationYear: 2004
-              corners: 15
-              fastestLapDriverId: de_la_rosa
-              fastestLapTeamId: mclaren
-              fastestLapYear: 2005
-              url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+            circuitId: bahrein
+            circuitName: Bahrein International Circuit
+            country: Bahrein
+            city: Sakhir
+            circuitLength: 5412km
+            lapRecord: 1:31:447
+            firstParticipationYear: 2004
+            corners: 15
+            fastestLapDriverId: de_la_rosa
+            fastestLapTeamId: mclaren
+            fastestLapYear: 2005
+            url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
           results:
-            - position: '1'
+            - position: 1
+              driverId: max_verstappen
+              teamId: red_bull
               points: 26
-              grid: '1'
+              gridPosition: 1
               time: 1:31:44
               fastLap: null
               retired: null
@@ -5387,7 +5390,7 @@ components:
                 teamId: red_bull
                 teamName: Red Bull Racing
                 nationality: Austria
-                firstAppareance: 2005
+                firstAppearance: 2005
                 constructorsChampionships: 6
                 driversChampionships: 8
                 url: https://en.wikipedia.org/wiki/Red_Bull_Racing
@@ -5401,7 +5404,7 @@ components:
         total: 1
         season: 2024
         races:
-          round: '5'
+          round: 5
           date: '2024-04-20'
           time: 04:00:00Z
           url: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
@@ -5420,7 +5423,7 @@ components:
             fastestLapTeamId: ferrari
             fastestLapYear: 2004
             url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
-          sprintRaceResults:
+          results:
             - sprintRaceId: 1
               driverId: max_verstappen
               teamId: red_bull
@@ -5440,7 +5443,7 @@ components:
                 teamId: red_bull
                 teamName: Red Bull Racing
                 teamNationality: Austria
-                firstAppeareance: 2005
+                firstAppearance: 2005
                 constructorsChampionships: 6
                 driversChampionships: 8
                 url: https://en.wikipedia.org/wiki/Red_Bull_Racing
@@ -5472,11 +5475,13 @@ components:
             fastestLapTeamId: ferrari
             fastestLapYear: 2004
             url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
-          sprintRaceResults:
+          results:
             - sprintRaceId: 1
+              driverId: max_verstappen
+              teamId: red_bull
               position: 1
               points: 8
-              grid: 4
+              gridPosition: 4
               laps: 19
               time: 30:34.901
               retired: null
@@ -5493,7 +5498,7 @@ components:
                 teamId: red_bull
                 teamName: Red Bull Racing
                 nationality: Austria
-                firstAppareance: 2005
+                firstAppearance: 2005
                 constructorsChampionships: 6
                 driversChampionships: 8
                 url: https://en.wikipedia.org/wiki/Red_Bull_Racing
@@ -5526,9 +5531,11 @@ components:
             fastestLapYear: 2021
             url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
           results:
-            - position: '1'
+            - position: 1
+              driverId: norris
+              teamId: mclaren
               points: 25
-              grid: '1'
+              gridPosition: 1
               time: 1:26:33.291
               fastLap: null
               retired: null
@@ -5545,7 +5552,7 @@ components:
                 teamId: mclaren
                 teamName: McLaren Formula 1 Team
                 nationality: Great Britain
-                firstAppareance: 1966
+                firstAppearance: 1966
                 constructorsChampionships: 9
                 driversChampionships: 12
                 url: https://en.wikipedia.org/wiki/McLaren
@@ -5827,7 +5834,7 @@ components:
         url: https://f1api.dev/api/2024/5
         total: 1
         season: 2024
-        round: '5'
+        round: 5
         championship:
           championshipId: f1_2024
           championshipName: 2024 Formula 1 World Championship

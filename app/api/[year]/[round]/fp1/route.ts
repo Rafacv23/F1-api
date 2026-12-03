@@ -90,14 +90,14 @@ export async function GET(request: Request, context: any) {
         total: fp1Data.length,
         season: parseInt(year),
         races: {
-          round: round,
+          round: roundNumber,
           fp1Date: localDate,
           fp1Time: localTime,
           url: race.Races.url,
           raceId: race.Races.raceId,
           raceName: race.Races.raceName,
           circuit: formatRaceCircuit(race.Circuits),
-          fp1Results: processedData,
+          results: processedData,
         },
       }
     )
