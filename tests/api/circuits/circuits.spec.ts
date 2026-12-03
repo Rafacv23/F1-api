@@ -55,9 +55,8 @@ test.describe("GET /api/circuits", async () => {
     expect(data.circuits).toHaveLength(limit) // Ajusta si la base de datos no tiene suficientes datos
   })
 
-  test("should return 404 when no circuits are found", async ({ request }) => {
-    const limit = 0 // Forzamos un límite inválido
-    const response = await request.get(`/api/circuits?limit=${limit}`)
+  test("should return 404 when the offset is past the last circuit", async ({ request }) => {
+    const response = await request.get("/api/circuits?limit=1&offset=10000")
     expect(response.status()).toBe(404)
 
     const data = await response.json()
