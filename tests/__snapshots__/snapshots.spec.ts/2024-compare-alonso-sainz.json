@@ -1,0 +1,79 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/2024/compare/alonso/sainz",
+  "season": 2024,
+  "championshipId": "f1_2024",
+  "drivers": [
+    {
+      "driverId1": "alonso",
+      "name": "Fernando",
+      "surname": "Alonso",
+      "nationality": "Spain",
+      "birthday": "1981-07-29",
+      "number": 14,
+      "shortName": "ALO",
+      "url": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+      "teamId": "aston_martin"
+    },
+    {
+      "driverId2": "sainz",
+      "name": "Carlos",
+      "surname": "Sainz",
+      "nationality": "Spain",
+      "birthday": "01/09/1994",
+      "number": 55,
+      "shortName": "SAI",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.",
+      "teamId": "ferrari"
+    }
+  ],
+  "comparison": {
+    "totalRaces": 23,
+    "championship": {
+      "totalPoints": {
+        "alonso": 70,
+        "sainz": 290
+      },
+      "position": {
+        "alonso": 9,
+        "sainz": 5
+      }
+    },
+    "raceComparison": {
+      "alonso": 3,
+      "sainz": 20
+    },
+    "qualifyingComparison": {
+      "alonso": 5,
+      "sainz": 18
+    },
+    "wins": {
+      "alonso": null,
+      "sainz": 2
+    },
+    "podiums": {
+      "alonso": 0,
+      "sainz": 9
+    },
+    "poles": {
+      "alonso": 0,
+      "sainz": 1
+    },
+    "pointFinishes": {
+      "alonso": 13,
+      "sainz": 20
+    },
+    "bestRaceFinish": {
+      "alonso": 6,
+      "sainz": 1
+    },
+    "bestGridPosition": {
+      "alonso": 3,
+      "sainz": 1
+    },
+    "dnfs": {
+      "alonso": 0,
+      "sainz": 1
+    }
+  }
+}

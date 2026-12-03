@@ -2,5 +2,57 @@
   "subtitle": "Your free F1 API. Ready for development.",
   "light": "Light",
   "dark": "Dark",
-  "system": "System"
+  "system": "System",
+  "hero": {
+    "badge": "Free, open source and no API key",
+    "docs": "Read the docs",
+    "github": "Star on GitHub"
+  },
+  "race": {
+    "updated": "Data updated after the {{race}}",
+    "cta": "Check out",
+    "dismiss": "Dismiss"
+  },
+  "stats": {
+    "title": "Used by real projects",
+    "subtitle": "A look at the traffic behind the API, updated by hand every month.",
+    "period": "Last updated {{date}}",
+    "requestsPerMonth": "Requests per month",
+    "rowsReadPerDay": "Rows read per day",
+    "activeDevelopers": "Developers building",
+    "countries": "Countries reached"
+  },
+  "features": {
+    "title": "Everything, one request away",
+    "subtitle": "Every season since 1950, every session of the weekend and every championship, in plain JSON.",
+    "items": {
+      "free": {
+        "title": "Free and open source",
+        "description": "MIT licensed. No keys, no quotas and no tracking."
+      },
+      "fast": {
+        "title": "Fast by default",
+        "description": "CDN caching keeps historical seasons fast."
+      },
+      "history": {
+        "title": "Full history",
+        "description": "Drivers, teams, circuits, results and championships since 1950."
+      },
+      "weekend": {
+        "title": "The whole weekend",
+        "description": "Practice, qualifying, sprint and race, with timezone support."
+      }
+    }
+  },
+  "quickstart": {
+    "title": "Start in seconds",
+    "subtitle": "No SDK required. One request returns the current season.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "endpoint": "Open in the browser"
+  },
+  "sponsor": {
+    "title": "Keep the API free",
+    "subtitle": "Sponsorship pays for the database and the servers, and puts your logo in front of every developer who uses the docs."
+  }
 }

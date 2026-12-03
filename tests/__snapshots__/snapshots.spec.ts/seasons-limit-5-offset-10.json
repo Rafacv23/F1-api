@@ -1,0 +1,39 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/seasons?limit=5&offset=10",
+  "limit": 5,
+  "offset": 10,
+  "total": 5,
+  "championships": [
+    {
+      "championshipId": "f1_2016",
+      "championshipName": "2016 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2016_Formula_One_World_Championship",
+      "year": 2016
+    },
+    {
+      "championshipId": "f1_2015",
+      "championshipName": "2015 Formula 1 World Championship",
+      "url": "https://en.wikipedia.org/wiki/2015_Formula_One_World_Championship",
+      "year": 2015
+    },
+    {
+      "championshipId": "f1_2014",
+      "championshipName": "2014 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2014_Formula_One_season",
+      "year": 2014
+    },
+    {
+      "championshipId": "f1_2013",
+      "championshipName": "2013 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2013_Formula_One_season",
+      "year": 2013
+    },
+    {
+      "championshipId": "f1_2012",
+      "championshipName": "2012 Formula 1 World Championship",
+      "url": "http://en.wikipedia.org/wiki/2012_Formula_One_season",
+      "year": 2012
+    }
+  ]
+}

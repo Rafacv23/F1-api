@@ -109,3 +109,15 @@
 html {
   scroll-behavior: smooth;
 }
+
+/*
+ * The site header is fixed. Scalar uses this variable as the sticky offset for
+ * its sidebar and mobile navigation, and as the anchor scroll margin, so the
+ * docs navigation never slides underneath the header.
+ * Keep it in sync with the bottom edge of the fixed header in
+ * components/header/Header.tsx (pt-3 + h-12 = 60px). The docs layout keeps its
+ * own pt-20 so the first screen has some breathing room.
+ */
+.scalar-app {
+  --scalar-custom-header-height: 3.75rem;
+}

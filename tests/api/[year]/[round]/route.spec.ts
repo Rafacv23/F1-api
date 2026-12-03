@@ -13,8 +13,8 @@ test.describe("GET /api/[year]/[round]", async () => {
       api: expect.any(String),
       url: expect.any(String),
       total: expect.any(Number),
-      season: expect.any(String),
-      round: expect.any(String),
+      season: expect.any(Number),
+      round: expect.any(Number),
       championship: expect.any(Object),
       race: expect.any(Array),
     })

@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound, convertToTimezone, getLimitAndOffset } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import {
+  apiNotFound,
+  apiResponse,
+  toPosition,
+  convertToTimezone,
+  formatResultCircuit,
+  formatResultDriver,
+  formatResultTeam,
+  getLimitAndOffset,
+} from "@/lib/utils"
 import { db } from "@/db"
 import { eq, and } from "drizzle-orm"
 import {
@@ -13,12 +20,6 @@ import {
 } from "@/db/migrations/schema"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  timezone?: string
-  races: any
-}
 
 export async function GET(request: Request, context: any) {
   const queryParams = new URL(request.url).searchParams
@@ -83,80 +84,34 @@ export async function GET(request: Request, context: any) {
 
     // Procesamos los datos de los resultados
     const processedData = resultsData.map((result) => ({
-      position: String(result.Results.finishingPosition),
+      position: toPosition(result.Results.finishingPosition),
+      driverId: result.Results.driverId,
+      teamId: result.Results.teamId,
       points: result.Results.pointsObtained,
-      grid: String(result.Results.gridPosition),
+      gridPosition: toPosition(result.Results.gridPosition),
       time: result.Results.raceTime,
       fastLap: result.Results.fastLap,
       retired: result.Results.retired,
-      driver: {
-        driverId: result.Results.driverId,
-        number: result.Drivers.number,
-        shortName: result.Drivers.shortName,
-        url: result.Drivers.url,
-        name: result.Drivers.name,
-        surname: result.Drivers.surname,
-        nationality: result.Drivers.nationality,
-        birthday: result.Drivers.birthday,
-      },
-      team: {
-        teamId: result.Results.teamId,
-        teamName: result.Teams.teamName,
-        nationality: result.Teams.teamNationality,
-        firstAppareance: result.Teams.firstAppeareance,
-        constructorsChampionships: result.Teams.constructorsChampionships,
-        driversChampionships: result.Teams.driversChampionships,
-        url: result.Teams.url,
-      },
+      driver: formatResultDriver(result.Drivers),
+      team: formatResultTeam(result.Teams),
     }))
 
-    // Obtener el circuito correspondiente a la carrera
-    const circuitData = raceData.map((circuit) => {
-      return {
-        circuitId: circuit.Circuits.circuitId,
-        circuitName: circuit.Circuits.circuitName,
-        country: circuit.Circuits.country,
-        city: circuit.Circuits.city,
-        circuitLength:
-          circuit.Circuits.circuitLength !== null &&
-          circuit.Circuits.circuitLength !== undefined
-            ? `${circuit.Circuits.circuitLength}km`
-            : null,
-        corners: circuit.Circuits.numberOfCorners,
-        firstParticipationYear: circuit.Circuits.firstParticipationYear,
-        lapRecord: circuit.Circuits.lapRecord,
-        fastestLapDriverId: circuit.Circuits.fastestLapDriverId,
-        fastestLapTeamId: circuit.Circuits.fastestLapTeamId,
-        fastestLapYear: circuit.Circuits.fastestLapYear,
-        url: circuit.Circuits.url,
-      }
-    })
-
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      limit: limit,
-      offset: offset,
+    return apiResponse(request, {
+      limit,
+      offset,
       timezone: timezone || undefined,
       total: resultsData.length,
       season: parseInt(year),
       races: {
-        round: round,
+        round: roundNumber,
         date: localDate,
         time: localTime,
         url: race.Races.url,
         raceId: race.Races.raceId,
         raceName: race.Races.raceName,
-        circuit: circuitData,
+        circuit: formatResultCircuit(race.Circuits),
         results: processedData,
       },
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

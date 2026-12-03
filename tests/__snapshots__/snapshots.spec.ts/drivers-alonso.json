@@ -1,0 +1,17 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/drivers/alonso",
+  "total": 1,
+  "driver": [
+    {
+      "driverId": "alonso",
+      "name": "Fernando",
+      "surname": "Alonso",
+      "nationality": "Spain",
+      "birthday": "1981-07-29",
+      "number": 14,
+      "shortName": "ALO",
+      "url": "https://en.wikipedia.org/wiki/Fernando_Alonso"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import matter from "gray-matter"
 import path from "path"
 import moment from "moment"
 import { remark } from "remark"
+import remarkGfm from "remark-gfm"
 import html from "remark-html"
 import { ArticleItem } from "@/lib/definitions"
 
@@ -90,6 +91,7 @@ export const getArticleData = async (id: string) => {
   const matterResult = matter(fileContents)
 
   const processedContent = await remark()
+    .use(remarkGfm)
     .use(html)
     .process(matterResult.content)
 

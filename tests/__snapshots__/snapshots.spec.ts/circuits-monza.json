@@ -1,0 +1,21 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/circuits/monza",
+  "total": 1,
+  "circuit": [
+    {
+      "circuitId": "monza",
+      "circuitName": "Autodromo Nazionale Monza",
+      "country": "Italy",
+      "city": "Monza",
+      "circuitLength": 5793,
+      "lapRecord": "1:21:046",
+      "firstParticipationYear": 1950,
+      "numberOfCorners": 11,
+      "fastestLapDriverId": "barrichelo",
+      "fastestLapTeamId": "ferrari",
+      "fastestLapYear": 2004,
+      "url": "https://en.wikipedia.org/wiki/Monza_Circuit"
+    }
+  ]
+}

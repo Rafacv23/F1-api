@@ -1,18 +1,10 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import { apiNotFound, apiResponse, formatCircuit } from "@/lib/utils"
 import { db } from "@/db"
-import { eq, InferModel } from "drizzle-orm"
+import { eq } from "drizzle-orm"
 import { circuits } from "@/db/migrations/schema"
 
 export const revalidate = 600
-
-type Circuit = InferModel<typeof circuits>
-
-interface ApiResponse extends BaseApiResponse {
-  circuit: Circuit[]
-}
 
 export async function GET(request: Request, context: any) {
   try {
@@ -32,35 +24,11 @@ export async function GET(request: Request, context: any) {
       )
     }
 
-    circuitData.forEach((circuit) => {
-      return {
-        circuitId: circuit.circuitId,
-        circuitName: circuit.circuitName,
-        country: circuit.country,
-        city: circuit.city,
-        circuitLength: circuit.circuitLength,
-        corners: circuit.numberOfCorners,
-        firstParticipationYear: circuit.firstParticipationYear,
-        lapRecord: circuit.lapRecord,
-        fastestLapDriverId: circuit.fastestLapDriverId,
-        fastestLapTeamId: circuit.fastestLapTeamId,
-        fastestLapYear: circuit.fastestLapYear,
-        url: circuit.url,
-      }
-    })
+    const formattedCircuit = circuitData.map(formatCircuit)
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      total: circuitData.length,
-      circuit: circuitData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
+    return apiResponse(request, {
+      total: formattedCircuit.length,
+      circuit: formattedCircuit,
     })
   } catch (error) {
     console.log(error)

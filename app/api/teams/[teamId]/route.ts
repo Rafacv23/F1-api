@@ -1,18 +1,10 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import { apiNotFound, apiResponse, formatTeam } from "@/lib/utils"
 import { db } from "@/db"
 import { teams } from "@/db/migrations/schema"
-import { eq, InferModel } from "drizzle-orm"
+import { eq } from "drizzle-orm"
 
 export const revalidate = 600
-
-type Team = InferModel<typeof teams>
-
-interface ApiResponse extends BaseApiResponse {
-  team: Team[]
-}
 
 export async function GET(request: Request, context: any) {
   try {
@@ -28,30 +20,11 @@ export async function GET(request: Request, context: any) {
       return apiNotFound(request, "No team found for this id, try with other.")
     }
 
-    teamData.forEach((team) => {
-      return {
-        teamId: team.teamId,
-        teamName: team.teamName,
-        country: team.teamNationality,
-        firstAppareance: team.firstAppeareance,
-        driversChampionships: team.driversChampionships,
-        constructorsChampionships: team.constructorsChampionships,
-        url: team.url,
-      }
-    })
+    const formattedTeam = teamData.map(formatTeam)
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      total: teamData.length,
-      team: teamData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
+    return apiResponse(request, {
+      total: formattedTeam.length,
+      team: formattedTeam,
     })
   } catch (error) {
     console.error("Error:", error)

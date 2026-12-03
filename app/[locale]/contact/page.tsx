@@ -48,8 +48,8 @@ export default async function ContactPage({
       description: t("support-description"),
       links: [
         {
-          link: "https://ko-fi.com/rafacanosa",
-          linkTitle: "Buy me a coffee",
+          link: "https://github.com/sponsors/Rafacv23",
+          linkTitle: "GitHub Sponsors",
         },
       ],
     },

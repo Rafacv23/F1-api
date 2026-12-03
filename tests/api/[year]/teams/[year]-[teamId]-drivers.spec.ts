@@ -14,7 +14,7 @@ test.describe("GET /api/[year]/teams/[teamId]/drivers", async () => {
       url: expect.any(String),
       total: expect.any(Number),
       limit: expect.any(Number),
-      season: expect.any(String),
+      season: expect.any(Number),
       teamId: expect.any(String),
       team: expect.any(Object),
       drivers: expect.any(Array),
@@ -28,9 +28,9 @@ test.describe("GET /api/[year]/teams/[teamId]/drivers", async () => {
         teamNationality: expect.any(String),
         url: expect.any(String),
       })
-      team.firstAppeareance === null
-        ? expect(team.firstAppeareance).toBeNull()
-        : expect(team.firstAppeareance).toEqual(expect.any(Number))
+      team.firstAppearance === null
+        ? expect(team.firstAppearance).toBeNull()
+        : expect(team.firstAppearance).toEqual(expect.any(Number))
 
       team.driversChampionships === null
         ? expect(team.driversChampionships).toBeNull()
@@ -69,10 +69,4 @@ test.describe("GET /api/[year]/teams/[teamId]/drivers", async () => {
       status: 404,
     })
   })
-
-  // test("should handle server errors gracefully", async ({ request }) => {
-  //   // Simula un caso donde el endpoint lanza un error, por ejemplo, manipulando datos inválidos o desconectando la DB
-  //   const response = await request.get(`/api/circuitsinvalida`)
-  //   expect(response.status()).toBe(500)
-  // })
 })

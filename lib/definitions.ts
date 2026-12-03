@@ -1,11 +1,3 @@
-export type EndpointType = {
-  url: string
-  title: string
-  description: string
-  params: string
-  example: number
-}
-
 export type ProcessedFastLap = {
   fast_lap: string
   fast_lap_driver_id: string
@@ -97,7 +89,7 @@ export interface ProcessedTeam {
   teamId: string
   teamName: string
   country: string
-  firstAppareance: number
+  firstAppearance: number
   constructorsChampionships?: number
   driversChampionships?: number
   url: string

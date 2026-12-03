@@ -1,0 +1,5999 @@
+openapi: 3.0.3
+info:
+  title: F1 API
+  description: |-
+    F1 API is a free, open-source, unofficial API with historical and current
+    Formula 1 data. Every current URL and JSON response shape is frozen: there is no
+    API key and no version prefix.
+
+    ## Base URL
+
+    `https://f1api.dev`
+
+    ## Authentication
+
+    No authentication is required. The API is public and free to use.
+
+    ## Rate limit
+
+    The API allows **100 requests every 10 minutes per IP address** (fixed window,
+    enforced with Upstash in the middleware). Successful responses include:
+
+    - `X-RateLimit-Limit`: requests allowed in the window (100).
+    - `X-RateLimit-Remaining`: requests left in the window.
+    - `X-RateLimit-Reset`: Unix timestamp in milliseconds when the window resets.
+
+    When the limit is exceeded the API returns `429 Too Many Requests` with the
+    plain-text body `Rate limit exceeded` and the same rate-limit headers.
+
+    ## CORS
+
+    `GET` requests are allowed from any origin. Responses include
+    `Access-Control-Allow-Origin: *`.
+
+    ## Caching
+
+    Responses are cached at the CDN:
+
+    - Historical data and closed seasons: long cache
+      (`s-maxage=604800`, 7 days).
+    - The current season and `current/*` endpoints: short cache
+      (`s-maxage=120`, 2 minutes, with stale-while-revalidate and stale-if-error).
+    - The live cache is purged right after every successful data update, so new
+      results appear immediately.
+
+    ## Response shape
+
+    Since December 2026 the historical inconsistencies are fixed. Migration
+    guide: [blog post](https://f1api.dev/blog/dev-blog-08) and
+    [GitHub release](https://github.com/Rafacv23/F1-api/releases):
+
+    - The team debut year is always `firstAppearance`.
+    - Every position field (`position`, `gridPosition`,
+      `finishingPosition`) is an integer, or `null` when the car has no
+      classified position (text markers such as `"NC"` are gone). Race results
+      no longer call the grid field `grid`.
+    - Every result item has `driverId` and `teamId` at the top level, in addition
+      to the nested `driver` and `team` objects.
+    - Every session (race, sprint, qualifying and practice) exposes its
+      classification under `results`, so you no longer need a different key per
+      session type.
+    - `round` is an integer everywhere, including `/{year}/{round}/*`.
+    - Single-race endpoints (`/{year}/{round}/*` and `current/last/*`) return
+      `races` as an object with `circuit` as an object. Season endpoints
+      (`/api/{year}`, `/api/current`) return `races` as an array.
+    - `api` is always the base URL and `url` is always the URL of the request.
+
+    Shapes still kept on purpose: profile endpoints (`/api/drivers/{driverId}`,
+    `/api/teams/{teamId}`, `/api/circuits/{circuitId}`, …) return the resource as
+    an array with one element, and circuit length is an integer in
+    `/api/circuits` and a string such as `"5412km"` inside race and session
+    payloads.
+
+    ## Errors
+
+    - `404` – unknown year, round, driver, team, circuit or search term; the body
+      contains `api`, `url`, `message` and `status`.
+    - `429` – rate limit exceeded (plain text, see above).
+    - `500` – unexpected server error; the body is `{ "message": "Server error" }`.
+
+    ## License and data usage
+
+    The source code is released under the **MIT license** (see LICENSE in the
+    repository). The Formula 1 data served by the API is compiled from public
+    sources and is intended for **personal, non-commercial use only**. Commercial
+    use of the data requires your own agreement with the corresponding rights
+    holders. See the README for the full notice.
+
+    ## Non-affiliation notice
+
+    This project is unofficial and is not associated in any way with the Formula 1
+    companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP,
+    GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.
+  version: 1.0.0
+  license:
+    name: MIT (source code) - data for non-commercial use only
+    url: https://github.com/Rafacv23/F1-api/blob/main/LICENSE
+  contact:
+    name: F1 API
+    url: https://f1api.dev
+externalDocs:
+  description: Project repository and SDK
+  url: https://github.com/Rafacv23/F1-api
+servers:
+  - url: https://f1api.dev
+    description: Production server
+security: []
+tags:
+  - name: circuits
+    description: Circuits and circuit search.
+  - name: drivers
+    description: Drivers, season results, comparison and search.
+  - name: races
+    description: Race weekends, practice, qualifying, sprint and race results.
+  - name: seasons
+    description: Seasons, calendars and the next/last race.
+  - name: standings
+    description: Drivers' and constructors' championship standings.
+  - name: teams
+    description: Teams, season teams and team line-ups.
+x-tagGroups:
+  - name: Races
+    tags:
+      - races
+      - standings
+  - name: Drivers and teams
+    tags:
+      - drivers
+      - teams
+  - name: Seasons and circuits
+    tags:
+      - seasons
+      - circuits
+paths:
+  /api/{year}/{round}/fp1:
+    get:
+      tags:
+        - races
+      summary: Free practice 1 results
+      description: Results of free practice 1 for a race, ordered by lap time. Returns 404 when the race exists but the session has no results.
+      operationId: getYearRoundFp1
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/round-fp1'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/{round}/fp2:
+    get:
+      tags:
+        - races
+      summary: Free practice 2 results
+      description: Results of free practice 2 for a race, ordered by lap time.
+      operationId: getYearRoundFp2
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/round-fp2'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/{round}/fp3:
+    get:
+      tags:
+        - races
+      summary: Free practice 3 results
+      description: Results of free practice 3 for a race, ordered by lap time.
+      operationId: getYearRoundFp3
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/round-fp3'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/{round}/qualy:
+    get:
+      tags:
+        - races
+      summary: Qualifying results
+      description: Qualifying results for a race, ordered by grid position. `gridPosition` is an integer here.
+      operationId: getYearRoundQualy
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualySessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/round-qualy'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/{round}/race:
+    get:
+      tags:
+        - races
+      summary: Race results
+      description: Race classification for a round, ordered by finishing position.
+      operationId: getYearRoundRace
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoundRaceResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/round-race'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/{round}:
+    get:
+      tags:
+        - races
+      summary: Race weekend summary
+      description: 'Calendar data for one round: race name, schedule for every session, circuit, winner and fastest lap. `race` is an array with one element.'
+      operationId: getYearRound
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RaceWeekendResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year-round'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/{round}/sprint/qualy:
+    get:
+      tags:
+        - races
+      summary: Sprint qualifying results
+      description: Sprint qualifying results for a sprint weekend. Returns 404 when the round had no sprint qualifying session.
+      operationId: getYearRoundSprintQualy
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SprintQualySessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/round-sprintQualy'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/{round}/sprint/race:
+    get:
+      tags:
+        - races
+      summary: Sprint race results
+      description: Sprint race classification. Sprint positions and grid positions are integers. Returns 404 when the round had no sprint.
+      operationId: getYearRoundSprintRace
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/round'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SprintRaceSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/round-sprintRace'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/circuits:
+    get:
+      tags:
+        - circuits
+      summary: Circuits of a season
+      description: Circuits that hosted at least one race in the given season. Uses the same circuit shape as `/api/circuits` (`circuitLength` is an integer).
+      operationId: getYearCircuits
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YearCircuitsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year-circuits'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/compare/{driverId1}/{driverId2}:
+    get:
+      tags:
+        - drivers
+      summary: Head-to-head driver comparison
+      description: 'Compares two drivers in a season: points, championship position, race and qualifying head-to-head, wins, podiums, poles, point finishes, best results and DNFs. Both drivers must be classified in that championship. The result maps are keyed by the two driver ids.'
+      operationId: getYearCompareDriverId1DriverId2
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/driverId1'
+        - $ref: '#/components/parameters/driverId2'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompareResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/compare'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/constructors-championship:
+    get:
+      tags:
+        - standings
+      summary: Constructors' championship standings
+      description: Constructor standings for a season, ordered by position. The nested `team` object omits `teamId` because it is already on the row.
+      operationId: getYearConstructorsChampionship
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstructorsChampionshipResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/constructors-championship'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/drivers-championship:
+    get:
+      tags:
+        - standings
+      summary: Drivers' championship standings
+      description: Driver standings for a season, ordered by position. The nested `driver` object omits `driverId`; the nested `team` object omits `teamId`.
+      operationId: getYearDriversChampionship
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriversChampionshipResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/drivers-championship'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/drivers/{driverId}:
+    get:
+      tags:
+        - drivers
+      summary: Driver results in a season
+      description: Driver profile, the team used for the last result, and every race result of that driver in the season. `sprintResult` is `null` when there was no sprint.
+      operationId: getYearDriversDriverId
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/driverId'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriverSeasonResultsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year-driverId'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/drivers:
+    get:
+      tags:
+        - drivers
+      summary: Drivers of a season
+      description: Drivers classified in the given season, ordered by championship position. Each driver also includes its `teamId`.
+      operationId: getYearDrivers
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YearDriversResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year-drivers'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}:
+    get:
+      tags:
+        - seasons
+      summary: Races of a season
+      description: Calendar of the season with one entry per race, including every session date/time, circuit, winner and fastest lap. `races` is an array here.
+      operationId: getYear
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeasonResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/teams/{teamId}/drivers:
+    get:
+      tags:
+        - teams
+      summary: Drivers of a team in a season
+      description: Team and the drivers who scored points for it in the season, with each driver's points, position and wins.
+      operationId: getYearTeamsTeamIdDrivers
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/teamId'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamDriversResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year-teamId-drivers'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/teams/{teamId}:
+    get:
+      tags:
+        - teams
+      summary: Team of a season
+      description: Team profile for the season. `team` is an array with one element (legacy shape).
+      operationId: getYearTeamsTeamId
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/teamId'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year-teamId'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/{year}/teams:
+    get:
+      tags:
+        - teams
+      summary: Teams of a season
+      description: Teams that took part in the given season, ordered by constructors' championship position.
+      operationId: getYearTeams
+      parameters:
+        - $ref: '#/components/parameters/year'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YearTeamsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/year-teams'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/circuits/{circuitId}:
+    get:
+      tags:
+        - circuits
+      summary: Circuit by id
+      description: Circuit profile. `circuit` is an array with one element (legacy shape).
+      operationId: getCircuitsCircuitId
+      parameters:
+        - $ref: '#/components/parameters/circuitId'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CircuitResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/circuitId'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/circuits:
+    get:
+      tags:
+        - circuits
+      summary: All circuits
+      description: Every circuit in the database, active and historical. `circuitLength` is an integer in metres and the corner count is `numberOfCorners`.
+      operationId: getCircuits
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CircuitsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/circuits'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/circuits/search:
+    get:
+      tags:
+        - circuits
+      summary: Search circuits
+      description: Searches circuits by name, city or country. Returns 404 when nothing matches.
+      operationId: getCircuitsSearch
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/q'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CircuitsSearchResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/circuits-search'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/constructors-championship:
+    get:
+      tags:
+        - standings
+      summary: Current constructors' championship standings
+      description: Constructor standings for the current season, ordered by position.
+      operationId: getCurrentConstructorsChampionship
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstructorsChampionshipResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-constructors-championship'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/drivers-championship:
+    get:
+      tags:
+        - standings
+      summary: Current drivers' championship standings
+      description: Driver standings for the current season, ordered by position.
+      operationId: getCurrentDriversChampionship
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriversChampionshipResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-drivers-championship'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/drivers/{driverId}:
+    get:
+      tags:
+        - drivers
+      summary: Current-season results of a driver
+      description: Driver profile, current team and every race result of the driver in the current season, including sprint results when available.
+      operationId: getCurrentDriversDriverId
+      parameters:
+        - $ref: '#/components/parameters/driverId'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriverSeasonResultsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-driverId'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/drivers:
+    get:
+      tags:
+        - drivers
+      summary: Current-season drivers
+      description: Drivers classified in the current season, ordered by championship position.
+      operationId: getCurrentDrivers
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YearDriversResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-drivers'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last/fp1:
+    get:
+      tags:
+        - races
+      summary: Last free practice 1
+      description: Most recent free practice 1 session with results in the current season.
+      operationId: getCurrentLastFp1
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-fp1'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last/fp2:
+    get:
+      tags:
+        - races
+      summary: Last free practice 2
+      description: Most recent free practice 2 session with results in the current season.
+      operationId: getCurrentLastFp2
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-fp2'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last/fp3:
+    get:
+      tags:
+        - races
+      summary: Last free practice 3
+      description: Most recent free practice 3 session with results in the current season.
+      operationId: getCurrentLastFp3
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PracticeSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-fp3'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last/qualy:
+    get:
+      tags:
+        - races
+      summary: Last qualifying session
+      description: Most recent qualifying session with results in the current season.
+      operationId: getCurrentLastQualy
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualySessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-qualy'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last/race:
+    get:
+      tags:
+        - races
+      summary: Last race results
+      description: Race classification of the most recent race in the current season. Same shape as `/api/{year}/{round}/race`.
+      operationId: getCurrentLastRace
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentRaceResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-race'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last:
+    get:
+      tags:
+        - races
+      summary: Last race weekend
+      description: 'Most recent race weekend of the current season: schedule, circuit, winner and fastest lap. `race` is an array with one element.'
+      operationId: getCurrentLast
+      parameters:
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NextLastRaceResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-last'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last/sprint/qualy:
+    get:
+      tags:
+        - races
+      summary: Last sprint qualifying session
+      description: Most recent sprint qualifying session with results in the current season.
+      operationId: getCurrentLastSprintQualy
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentSprintQualySessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-sprintQualy'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/last/sprint/race:
+    get:
+      tags:
+        - races
+      summary: Last sprint race
+      description: Most recent sprint race with results in the current season.
+      operationId: getCurrentLastSprintRace
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentSprintRaceSessionResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-sprintRace'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/next:
+    get:
+      tags:
+        - seasons
+      summary: Next race weekend
+      description: Next race weekend of the current season. Returns 404 once the last race of the season has been run.
+      operationId: getCurrentNext
+      parameters:
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NextLastRaceResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-next'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current:
+    get:
+      tags:
+        - seasons
+      summary: Current season races
+      description: Calendar of the current season. `races` is an array here, unlike the session endpoints where it is an object.
+      operationId: getCurrent
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/timezone'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentSeasonResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/teams/{teamId}/drivers:
+    get:
+      tags:
+        - teams
+      summary: Current drivers of a team
+      description: Team and its current drivers with points, position and wins.
+      operationId: getCurrentTeamsTeamIdDrivers
+      parameters:
+        - $ref: '#/components/parameters/teamId'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamDriversResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-teamId-drivers'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/teams/{teamId}:
+    get:
+      tags:
+        - teams
+      summary: Current team by id
+      description: Team profile for the current season. `team` is an array with one element (legacy shape).
+      operationId: getCurrentTeamsTeamId
+      parameters:
+        - $ref: '#/components/parameters/teamId'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-teamId'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/current/teams:
+    get:
+      tags:
+        - teams
+      summary: Current-season teams
+      description: Teams of the current season, ordered by constructors' championship position.
+      operationId: getCurrentTeams
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YearTeamsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/current-teams'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/drivers/{driverId}:
+    get:
+      tags:
+        - drivers
+      summary: Driver by id
+      description: Driver profile. `driver` is an array with one element (legacy shape).
+      operationId: getDriversDriverId
+      parameters:
+        - $ref: '#/components/parameters/driverId'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriverResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/driverId'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/drivers:
+    get:
+      tags:
+        - drivers
+      summary: All drivers
+      description: Every driver who has raced at least one Formula 1 race, active and historical, ordered by `driverId`.
+      operationId: getDrivers
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriversResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/drivers'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/drivers/search:
+    get:
+      tags:
+        - drivers
+      summary: Search drivers
+      description: Searches drivers by name or surname. Returns 404 when nothing matches.
+      operationId: getDriversSearch
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/q'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DriversSearchResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/drivers-search'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/seasons:
+    get:
+      tags:
+        - seasons
+      summary: All seasons
+      description: Every Formula 1 season since 1950, newest first, ordered by championship id.
+      operationId: getSeasons
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeasonsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/seasons'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/teams/{teamId}:
+    get:
+      tags:
+        - teams
+      summary: Team by id
+      description: Team profile. `team` is an array with one element (legacy shape).
+      operationId: getTeamsTeamId
+      parameters:
+        - $ref: '#/components/parameters/teamId'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/teamId'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/teams:
+    get:
+      tags:
+        - teams
+      summary: All teams
+      description: Every team that has taken part in a Formula 1 race, active and historical, ordered by `teamId`.
+      operationId: getTeams
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamsResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/teams'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/teams/search:
+    get:
+      tags:
+        - teams
+      summary: Search teams
+      description: Searches teams by name. Returns 404 when nothing matches.
+      operationId: getTeamsSearch
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - $ref: '#/components/parameters/q'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/CacheControl'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeamsSearchResponse'
+              examples:
+                default:
+                  $ref: '#/components/examples/teams-search'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  parameters:
+    year:
+      in: path
+      name: year
+      required: true
+      description: Season year (for example `2024`).
+      schema:
+        type: integer
+        example: 2024
+    round:
+      in: path
+      name: round
+      required: true
+      description: Race round number within the season (for example `1`).
+      schema:
+        type: integer
+        example: 1
+    driverId:
+      in: path
+      name: driverId
+      required: true
+      description: Driver identifier (for example `max_verstappen` or `alonso`).
+      schema:
+        type: string
+        example: alonso
+    driverId1:
+      in: path
+      name: driverId1
+      required: true
+      description: First driver identifier.
+      schema:
+        type: string
+        example: alonso
+    driverId2:
+      in: path
+      name: driverId2
+      required: true
+      description: Second driver identifier.
+      schema:
+        type: string
+        example: sainz
+    teamId:
+      in: path
+      name: teamId
+      required: true
+      description: Team identifier (for example `ferrari`).
+      schema:
+        type: string
+        example: ferrari
+    circuitId:
+      in: path
+      name: circuitId
+      required: true
+      description: Circuit identifier (for example `monza`).
+      schema:
+        type: string
+        example: monza
+    limit:
+      in: query
+      name: limit
+      required: false
+      description: Number of records to return. Values are clamped to 1-100; invalid values fall back to 30.
+      schema:
+        type: integer
+        default: 30
+        minimum: 1
+        maximum: 100
+    offset:
+      in: query
+      name: offset
+      required: false
+      description: Number of records to skip before collecting the response. Values are clamped to 0-10000; invalid values fall back to 0.
+      schema:
+        type: integer
+        default: 0
+        minimum: 0
+        maximum: 10000
+    q:
+      in: query
+      name: q
+      required: false
+      description: Search term. Drivers match name or surname; teams match the team name; circuits match name, city or country. An empty `q` returns the first page.
+      schema:
+        type: string
+        example: verstappen
+    timezone:
+      in: query
+      name: timezone
+      required: false
+      description: IANA timezone used to convert every date/time field (for example `Europe/Madrid`). Invalid values are ignored and UTC values are returned.
+      schema:
+        type: string
+        example: Europe/Madrid
+  headers:
+    CacheControl:
+      description: CDN cache policy. Historical data and closed seasons use a long `s-maxage` (7 days); the current season and `current/*` use a short one (120 seconds). Live responses are purged after every data update.
+      schema:
+        type: string
+        example: public, max-age=3600, s-maxage=604800
+    X-RateLimit-Limit:
+      description: Requests allowed in the current fixed window (100).
+      schema:
+        type: integer
+        example: 100
+    X-RateLimit-Remaining:
+      description: Requests remaining in the current window.
+      schema:
+        type: integer
+        example: 99
+    X-RateLimit-Reset:
+      description: Unix timestamp in milliseconds when the current window resets.
+      schema:
+        type: integer
+        example: 1735689600000
+    Access-Control-Allow-Origin:
+      description: CORS is open to every origin for GET requests.
+      schema:
+        type: string
+        example: '*'
+  responses:
+    NotFound:
+      description: 'Unknown year, round, driver, team, circuit, search term or missing results. The body keeps the standard envelope and a `status: 404` field.'
+      headers:
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/X-RateLimit-Limit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/X-RateLimit-Remaining'
+        X-RateLimit-Reset:
+          $ref: '#/components/headers/X-RateLimit-Reset'
+        Access-Control-Allow-Origin:
+          $ref: '#/components/headers/Access-Control-Allow-Origin'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            default:
+              value:
+                api: https://f1api.dev
+                url: https://f1api.dev/api/drivers/unknown
+                message: No driver found for this id, try with other one.
+                status: 404
+    InternalServerError:
+      description: Unexpected database or server error. The body only contains a `message` field.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ServerError'
+          examples:
+            default:
+              value:
+                message: Server error
+    TooManyRequests:
+      description: 'Rate limit exceeded: 100 requests per 10 minutes per IP address (Upstash fixed window). The body is plain text, not JSON.'
+      headers:
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/X-RateLimit-Limit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/X-RateLimit-Remaining'
+        X-RateLimit-Reset:
+          $ref: '#/components/headers/X-RateLimit-Reset'
+      content:
+        text/plain:
+          schema:
+            type: string
+          examples:
+            default:
+              value: Rate limit exceeded
+  schemas:
+    Pagination:
+      type: object
+      required:
+        - api
+        - url
+        - total
+      properties:
+        api:
+          type: string
+          description: Base URL of the API.
+          example: https://f1api.dev
+        url:
+          type: string
+          description: URL of the request that produced this response.
+          example: https://f1api.dev/api/drivers
+        limit:
+          type: integer
+          description: Maximum number of records requested (1-100, default 30).
+          example: 30
+        offset:
+          type: integer
+          description: Number of records skipped before this page (default 0).
+          example: 0
+        total:
+          type: integer
+          description: Number of records returned in this response.
+          example: 1
+        query:
+          type: string
+          description: Search term echoed by the search endpoints.
+          example: verstappen
+        timezone:
+          type: string
+          nullable: true
+          description: IANA timezone used to convert dates and times. Omitted when the request did not send `timezone`.
+          example: Europe/Madrid
+    Error:
+      type: object
+      required:
+        - api
+        - url
+        - message
+        - status
+      properties:
+        api:
+          type: string
+          example: https://f1api.dev
+        url:
+          type: string
+          example: https://f1api.dev/api/drivers/unknown
+        message:
+          type: string
+          description: Human-readable reason for the 404.
+          example: No driver found for this id, try with other one.
+        status:
+          type: integer
+          enum:
+            - 404
+          example: 404
+    ServerError:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: Server error
+    Driver:
+      type: object
+      required:
+        - driverId
+        - name
+        - surname
+        - nationality
+        - birthday
+        - number
+        - shortName
+        - url
+      properties:
+        driverId:
+          type: string
+          description: Stable driver identifier used by all endpoints.
+          example: max_verstappen
+        name:
+          type: string
+          example: Max
+        surname:
+          type: string
+          example: Verstappen
+        nationality:
+          type: string
+          example: Netherlands
+        birthday:
+          type: string
+          description: Birthday. Most records use `DD/MM/YYYY`; a few historical records and the comparison endpoint can return `YYYY-MM-DD`.
+          example: 30/09/1997
+        number:
+          type: integer
+          description: Permanent racing number, or `null` when unknown.
+          example: 33
+          nullable: true
+        shortName:
+          type: string
+          description: Three-letter abbreviation, or `null` when unknown.
+          example: VER
+          nullable: true
+        url:
+          type: string
+          description: Wikipedia URL for the driver.
+          example: https://en.wikipedia.org/wiki/Max_Verstappen
+    DriverWithTeamId:
+      allOf:
+        - $ref: '#/components/schemas/Driver'
+        - type: object
+          required:
+            - teamId
+          properties:
+            teamId:
+              type: string
+              description: Team the driver raced for in that season.
+              example: red_bull
+    Team:
+      type: object
+      required:
+        - teamId
+        - teamName
+        - teamNationality
+        - firstAppearance
+        - constructorsChampionships
+        - driversChampionships
+        - url
+      properties:
+        teamId:
+          type: string
+          description: Stable team identifier.
+          example: red_bull
+        teamName:
+          type: string
+          example: Red Bull Racing
+        teamNationality:
+          type: string
+          example: Austria
+        firstAppearance:
+          type: integer
+          description: Year the team first appeared in a Grand Prix.
+          example: 2005
+          nullable: true
+        constructorsChampionships:
+          type: integer
+          example: 6
+          nullable: true
+        driversChampionships:
+          type: integer
+          example: 8
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Red_Bull_Racing
+    Circuit:
+      type: object
+      required:
+        - circuitId
+        - circuitName
+        - country
+        - city
+        - circuitLength
+        - lapRecord
+        - firstParticipationYear
+        - numberOfCorners
+        - fastestLapDriverId
+        - fastestLapTeamId
+        - fastestLapYear
+        - url
+      properties:
+        circuitId:
+          type: string
+          example: bahrain
+        circuitName:
+          type: string
+          example: Bahrain International Circuit
+        country:
+          type: string
+          example: Bahrain
+        city:
+          type: string
+          example: Sakhir
+        circuitLength:
+          type: integer
+          description: Circuit length in metres. In race/session payloads the same value is a string such as `5412km`.
+          example: 5412
+          nullable: true
+        lapRecord:
+          type: string
+          example: 1:31:447
+          nullable: true
+        firstParticipationYear:
+          type: integer
+          example: 2004
+          nullable: true
+        numberOfCorners:
+          type: integer
+          example: 15
+          nullable: true
+        fastestLapDriverId:
+          type: string
+          example: de_la_rosa
+          nullable: true
+        fastestLapTeamId:
+          type: string
+          example: mclaren
+          nullable: true
+        fastestLapYear:
+          type: integer
+          example: 2005
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+    RaceCircuit:
+      type: object
+      required:
+        - circuitId
+        - circuitName
+        - country
+        - city
+        - circuitLength
+        - lapRecord
+        - firstParticipationYear
+        - corners
+        - fastestLapDriverId
+        - fastestLapTeamId
+        - fastestLapYear
+        - url
+      properties:
+        circuitId:
+          type: string
+          example: bahrain
+        circuitName:
+          type: string
+          example: Bahrain International Circuit
+        country:
+          type: string
+          example: Bahrain
+        city:
+          type: string
+          example: Sakhir
+        circuitLength:
+          type: string
+          description: Circuit length with the `km` suffix (for example `5412km`). This differs from the integer used by `/api/circuits`.
+          example: 5412km
+          nullable: true
+        lapRecord:
+          type: string
+          example: 1:31:447
+          nullable: true
+        firstParticipationYear:
+          type: integer
+          example: 2004
+          nullable: true
+        corners:
+          type: integer
+          description: Number of corners. Named `numberOfCorners` in `/api/circuits`.
+          example: 15
+          nullable: true
+        fastestLapDriverId:
+          type: string
+          example: de_la_rosa
+          nullable: true
+        fastestLapTeamId:
+          type: string
+          example: mclaren
+          nullable: true
+        fastestLapYear:
+          type: integer
+          example: 2005
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+    Championship:
+      type: object
+      required:
+        - championshipId
+        - championshipName
+        - url
+        - year
+      properties:
+        championshipId:
+          type: string
+          example: f1_2024
+        championshipName:
+          type: string
+          example: 2024 Formula 1 World Championship
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Formula_One_World_Championship
+        year:
+          type: integer
+          example: 2024
+    ScheduleSession:
+      type: object
+      required:
+        - date
+        - time
+      properties:
+        date:
+          type: string
+          description: Session date in `YYYY-MM-DD` format.
+          example: '2024-03-02'
+          nullable: true
+        time:
+          type: string
+          description: Session start time in `HH:MM:SSZ` format (UTC unless `timezone` was requested).
+          example: 15:00:00Z
+          nullable: true
+    Schedule:
+      type: object
+      required:
+        - race
+        - qualy
+        - fp1
+        - fp2
+        - fp3
+        - sprintQualy
+        - sprintRace
+      properties:
+        race:
+          $ref: '#/components/schemas/ScheduleSession'
+        qualy:
+          $ref: '#/components/schemas/ScheduleSession'
+        fp1:
+          $ref: '#/components/schemas/ScheduleSession'
+        fp2:
+          $ref: '#/components/schemas/ScheduleSession'
+        fp3:
+          $ref: '#/components/schemas/ScheduleSession'
+        sprintQualy:
+          $ref: '#/components/schemas/ScheduleSession'
+        sprintRace:
+          $ref: '#/components/schemas/ScheduleSession'
+    FastLap:
+      type: object
+      required:
+        - fast_lap
+        - fast_lap_driver_id
+        - fast_lap_team_id
+      properties:
+        fast_lap:
+          type: string
+          example: 1:32.608
+          nullable: true
+        fast_lap_driver_id:
+          type: string
+          example: max_verstappen
+          nullable: true
+        fast_lap_team_id:
+          type: string
+          example: red_bull
+          nullable: true
+    RaceWinner:
+      type: object
+      required:
+        - driverId
+        - name
+        - surname
+        - country
+        - birthday
+        - number
+        - shortName
+        - url
+      properties:
+        driverId:
+          type: string
+          example: sainz
+        name:
+          type: string
+          example: Carlos
+        surname:
+          type: string
+          example: Sainz
+        country:
+          type: string
+          example: Spain
+        birthday:
+          type: string
+          example: 01/09/1994
+        number:
+          type: integer
+          example: 55
+          nullable: true
+        shortName:
+          type: string
+          example: SAI
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.
+      nullable: true
+    RaceTeamWinner:
+      type: object
+      required:
+        - teamId
+        - teamName
+        - country
+        - firstAppearance
+        - constructorsChampionships
+        - driversChampionships
+        - url
+      properties:
+        teamId:
+          type: string
+          example: ferrari
+        teamName:
+          type: string
+          example: Scuderia Ferrari
+        country:
+          type: string
+          example: Italy
+        firstAppearance:
+          type: integer
+          description: Year the team first appeared in a Grand Prix.
+          example: 1950
+          nullable: true
+        constructorsChampionships:
+          type: integer
+          example: 16
+          nullable: true
+        driversChampionships:
+          type: integer
+          example: 15
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+      nullable: true
+    Race:
+      type: object
+      required:
+        - raceId
+        - championshipId
+        - raceName
+        - schedule
+        - laps
+        - round
+        - url
+        - fast_lap
+        - circuit
+        - winner
+        - teamWinner
+      properties:
+        raceId:
+          type: string
+          example: bahrein_2024
+        championshipId:
+          type: string
+          example: f1_2024
+        raceName:
+          type: string
+          example: Gulf Air Bahrain Grand Prix 2024
+          nullable: true
+        schedule:
+          $ref: '#/components/schemas/Schedule'
+        laps:
+          type: integer
+          example: 57
+          nullable: true
+        round:
+          type: integer
+          example: 1
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
+          nullable: true
+        fast_lap:
+          $ref: '#/components/schemas/FastLap'
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        winner:
+          $ref: '#/components/schemas/RaceWinner'
+        teamWinner:
+          $ref: '#/components/schemas/RaceTeamWinner'
+    ResultDriver:
+      type: object
+      required:
+        - driverId
+        - number
+        - shortName
+        - url
+        - name
+        - surname
+        - nationality
+        - birthday
+      properties:
+        driverId:
+          type: string
+          example: max_verstappen
+        number:
+          type: integer
+          example: 33
+          nullable: true
+        shortName:
+          type: string
+          example: VER
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Max_Verstappen
+        name:
+          type: string
+          example: Max
+        surname:
+          type: string
+          example: Verstappen
+        nationality:
+          type: string
+          example: Netherlands
+        birthday:
+          type: string
+          example: 30/09/1997
+    PracticeDriver:
+      type: object
+      required:
+        - driverId
+        - name
+        - surname
+        - nationality
+        - number
+        - shortName
+        - birthday
+        - url
+      properties:
+        driverId:
+          type: string
+          example: norris
+        name:
+          type: string
+          example: Lando
+        surname:
+          type: string
+          example: Norris
+        nationality:
+          type: string
+          example: Great Britain
+        number:
+          type: integer
+          example: 1
+          nullable: true
+        shortName:
+          type: string
+          example: NOR
+          nullable: true
+        birthday:
+          type: string
+          example: 13/11/1999
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Lando_Norris
+    SprintDriver:
+      type: object
+      required:
+        - driverId
+        - number
+        - name
+        - surname
+        - shortName
+        - url
+        - nationality
+        - birthday
+      properties:
+        driverId:
+          type: string
+          example: max_verstappen
+        number:
+          type: integer
+          example: 33
+          nullable: true
+        name:
+          type: string
+          example: Max
+        surname:
+          type: string
+          example: Verstappen
+        shortName:
+          type: string
+          example: VER
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Max_Verstappen
+        nationality:
+          type: string
+          example: Netherlands
+        birthday:
+          type: string
+          example: 30/09/1997
+    ResultTeam:
+      type: object
+      required:
+        - teamId
+        - teamName
+        - nationality
+        - firstAppearance
+        - constructorsChampionships
+        - driversChampionships
+        - url
+      properties:
+        teamId:
+          type: string
+          example: red_bull
+        teamName:
+          type: string
+          example: Red Bull Racing
+        nationality:
+          type: string
+          description: Team nationality. Named `teamNationality` in team-list payloads.
+          example: Austria
+        firstAppearance:
+          type: integer
+          description: Year the team first appeared in a Grand Prix.
+          example: 2005
+          nullable: true
+        constructorsChampionships:
+          type: integer
+          example: 6
+          nullable: true
+        driversChampionships:
+          type: integer
+          example: 8
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Red_Bull_Racing
+    StandingTeam:
+      type: object
+      required:
+        - teamName
+        - country
+        - firstAppearance
+        - constructorsChampionships
+        - driversChampionships
+        - url
+      properties:
+        teamId:
+          type: string
+          description: Included in driver-standings payloads; the constructor standings omit it from the nested team.
+          example: red_bull
+        teamName:
+          type: string
+          example: Red Bull Racing
+        country:
+          type: string
+          description: Team nationality. Named `teamNationality` in team-list payloads.
+          example: Austria
+        firstAppearance:
+          type: integer
+          description: Year the team first appeared in a Grand Prix.
+          example: 2005
+          nullable: true
+        constructorsChampionships:
+          type: integer
+          example: 6
+          nullable: true
+        driversChampionships:
+          type: integer
+          example: 8
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Red_Bull_Racing
+    RaceResult:
+      type: object
+      required:
+        - position
+        - driverId
+        - teamId
+        - points
+        - gridPosition
+        - time
+        - fastLap
+        - retired
+        - driver
+        - team
+      properties:
+        position:
+          type: integer
+          description: Finishing position, or `null` when the car was not classified.
+          example: 1
+          nullable: true
+        driverId:
+          type: string
+          example: sainz
+        teamId:
+          type: string
+          example: ferrari
+        points:
+          type: number
+          description: Championship points scored in this race.
+          example: 25
+        gridPosition:
+          type: integer
+          description: Starting grid position.
+          example: 2
+          nullable: true
+        time:
+          type: string
+          description: Finish time or gap to the winner. Retired cars can have a reason instead of a time.
+          example: 1:20:26
+          nullable: true
+        fastLap:
+          type: string
+          description: Fastest lap time, or `null` when the driver did not set one.
+          example: null
+          nullable: true
+        retired:
+          type: string
+          description: Retirement reason, or `null` when the driver finished.
+          example: null
+          nullable: true
+        driver:
+          $ref: '#/components/schemas/ResultDriver'
+        team:
+          $ref: '#/components/schemas/ResultTeam'
+    RoundRaceResults:
+      type: object
+      required:
+        - round
+        - date
+        - time
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 3
+        date:
+          type: string
+          example: '2024-03-24'
+        time:
+          type: string
+          example: 04:00:00Z
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix
+        raceId:
+          type: string
+          example: australia_2024
+        raceName:
+          type: string
+          example: Rolex Australian Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RaceResult'
+    CurrentRaceResults:
+      type: object
+      required:
+        - round
+        - date
+        - time
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 24
+        date:
+          type: string
+          example: '2024-12-08'
+        time:
+          type: string
+          example: 13:00:00Z
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix
+        raceId:
+          type: string
+          example: abu_dhabi_2024
+        raceName:
+          type: string
+          example: Etihad Airways Abu Dhabi Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RaceResult'
+    PracticeResult:
+      type: object
+      required:
+        - driverId
+        - teamId
+        - time
+        - driver
+        - team
+      properties:
+        fp1Id:
+          type: integer
+          description: Result id; the field is named after the session (`fp1Id`, `fp2Id`, `fp3Id`).
+          example: 41
+        fp2Id:
+          type: integer
+          example: 353
+        fp3Id:
+          type: integer
+          example: 360
+        driverId:
+          type: string
+          example: norris
+        teamId:
+          type: string
+          example: mclaren
+        time:
+          type: string
+          example: 1:18.564
+        driver:
+          $ref: '#/components/schemas/PracticeDriver'
+        team:
+          $ref: '#/components/schemas/ResultTeam'
+    PracticeSession:
+      type: object
+      required:
+        - round
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 3
+        fp1Date:
+          type: string
+          example: '2024-03-22'
+        fp1Time:
+          type: string
+          example: 01:30:00Z
+        fp2Date:
+          type: string
+          example: '2024-03-22'
+        fp2Time:
+          type: string
+          example: 05:00:00Z
+        fp3Date:
+          type: string
+          example: '2024-03-23'
+        fp3Time:
+          type: string
+          example: 01:30:00Z
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix
+        raceId:
+          type: string
+          example: australia_2024
+        raceName:
+          type: string
+          example: Rolex Australian Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          description: Practice classification for this session.
+          items:
+            $ref: '#/components/schemas/PracticeResult'
+    QualyResult:
+      type: object
+      required:
+        - classificationId
+        - driverId
+        - teamId
+        - q1
+        - q2
+        - q3
+        - gridPosition
+        - driver
+        - team
+      properties:
+        classificationId:
+          type: integer
+          example: 1
+        driverId:
+          type: string
+          example: max_verstappen
+        teamId:
+          type: string
+          example: red_bull
+        q1:
+          type: string
+          example: 1:30:031
+          nullable: true
+        q2:
+          type: string
+          example: 1:29:374
+          nullable: true
+        q3:
+          type: string
+          example: 1:29:179
+          nullable: true
+        gridPosition:
+          type: integer
+          description: Grid position, or `null` when it is not available.
+          example: 1
+          nullable: true
+        driver:
+          $ref: '#/components/schemas/ResultDriver'
+        team:
+          $ref: '#/components/schemas/ResultTeam'
+    QualySession:
+      type: object
+      required:
+        - round
+        - qualyTime
+        - qualyDate
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 3
+        qualyTime:
+          type: string
+          example: 05:00:00Z
+        qualyDate:
+          type: string
+          example: '2024-03-23'
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix
+        raceId:
+          type: string
+          example: australia_2024
+        raceName:
+          type: string
+          example: Rolex Australian Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/QualyResult'
+    SprintQualyResult:
+      type: object
+      required:
+        - sprintQualyId
+        - driverId
+        - teamId
+        - sq1
+        - sq2
+        - sq3
+        - gridPosition
+        - driver
+        - team
+      properties:
+        sprintQualyId:
+          type: integer
+          example: 17
+        driverId:
+          type: string
+          example: norris
+        teamId:
+          type: string
+          example: mclaren
+        sq1:
+          type: string
+          example: "1:36.384\t"
+          nullable: true
+        sq2:
+          type: string
+          example: "1:36.047\t"
+          nullable: true
+        sq3:
+          type: string
+          example: "1:57.940\t"
+          nullable: true
+        gridPosition:
+          type: integer
+          description: Grid position, or `null` when it is not available.
+          example: 1
+          nullable: true
+        driver:
+          $ref: '#/components/schemas/SprintDriver'
+        team:
+          $ref: '#/components/schemas/Team'
+    SprintQualySession:
+      type: object
+      required:
+        - round
+        - date
+        - time
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 3
+        date:
+          type: string
+          example: '2024-04-19'
+        time:
+          type: string
+          example: 08:30:00Z
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+        raceId:
+          type: string
+          example: china_2024
+        raceName:
+          type: string
+          example: Lenovo Chinese Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SprintQualyResult'
+    SprintRaceResult:
+      type: object
+      required:
+        - sprintRaceId
+        - driverId
+        - teamId
+        - position
+        - gridPosition
+        - points
+        - driver
+        - team
+      properties:
+        sprintRaceId:
+          type: integer
+          example: 1
+        driverId:
+          type: string
+          example: max_verstappen
+        teamId:
+          type: string
+          example: red_bull
+        position:
+          type: integer
+          description: Finishing position, or `null` when the driver was not classified.
+          example: 1
+          nullable: true
+        gridPosition:
+          type: integer
+          example: 4
+          nullable: true
+        points:
+          type: number
+          example: 8
+        driver:
+          $ref: '#/components/schemas/SprintDriver'
+        team:
+          $ref: '#/components/schemas/Team'
+    SprintRaceSession:
+      type: object
+      required:
+        - round
+        - date
+        - time
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 3
+        date:
+          type: string
+          example: '2024-04-20'
+        time:
+          type: string
+          example: 04:00:00Z
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+        raceId:
+          type: string
+          example: china_2024
+        raceName:
+          type: string
+          example: Lenovo Chinese Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SprintRaceResult'
+    CurrentSprintQualyResult:
+      type: object
+      required:
+        - sprintQualyId
+        - raceId
+        - driverId
+        - teamId
+        - sq1
+        - sq2
+        - sq3
+        - gridPosition
+        - driver
+        - team
+      properties:
+        sprintQualyId:
+          type: integer
+          example: 17
+        raceId:
+          type: string
+          example: china_2024
+        driverId:
+          type: string
+          example: norris
+        teamId:
+          type: string
+          example: mclaren
+        sq1:
+          type: string
+          example: "1:36.384\t"
+          nullable: true
+        sq2:
+          type: string
+          example: "1:36.047\t"
+          nullable: true
+        sq3:
+          type: string
+          example: "1:57.940\t"
+          nullable: true
+        gridPosition:
+          type: integer
+          description: Grid position, or `null` when it is not available.
+          example: 1
+          nullable: true
+        driver:
+          $ref: '#/components/schemas/SprintDriver'
+        team:
+          $ref: '#/components/schemas/ResultTeam'
+    CurrentSprintQualySession:
+      type: object
+      required:
+        - round
+        - date
+        - time
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 3
+        date:
+          type: string
+          example: '2024-04-19'
+        time:
+          type: string
+          example: 08:30:00Z
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+        raceId:
+          type: string
+          example: china_2024
+        raceName:
+          type: string
+          example: Lenovo Chinese Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CurrentSprintQualyResult'
+    CurrentSprintRaceResult:
+      type: object
+      required:
+        - sprintRaceId
+        - driverId
+        - teamId
+        - position
+        - points
+        - gridPosition
+        - laps
+        - time
+        - retired
+        - driver
+        - team
+      properties:
+        sprintRaceId:
+          type: integer
+          example: 1
+        driverId:
+          type: string
+          example: max_verstappen
+        teamId:
+          type: string
+          example: red_bull
+        position:
+          type: integer
+          example: 1
+          nullable: true
+        points:
+          type: number
+          example: 8
+        gridPosition:
+          type: integer
+          description: Starting grid position.
+          example: 4
+          nullable: true
+        laps:
+          type: integer
+          example: 19
+          nullable: true
+        time:
+          type: string
+          example: 30:34.901
+          nullable: true
+        retired:
+          type: string
+          example: null
+          nullable: true
+        driver:
+          $ref: '#/components/schemas/ResultDriver'
+        team:
+          $ref: '#/components/schemas/ResultTeam'
+    CurrentSprintRaceSession:
+      type: object
+      required:
+        - round
+        - date
+        - time
+        - url
+        - raceId
+        - raceName
+        - circuit
+        - results
+      properties:
+        round:
+          type: integer
+          example: 3
+        date:
+          type: string
+          example: '2024-04-20'
+        time:
+          type: string
+          example: 04:00:00Z
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+        raceId:
+          type: string
+          example: china_2024
+        raceName:
+          type: string
+          example: Lenovo Chinese Grand Prix 2024
+        circuit:
+          $ref: '#/components/schemas/RaceCircuit'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CurrentSprintRaceResult'
+    DriverChampionshipStanding:
+      type: object
+      required:
+        - classificationId
+        - driverId
+        - teamId
+        - points
+        - position
+        - wins
+        - driver
+        - team
+      properties:
+        classificationId:
+          type: integer
+          example: 3112
+        driverId:
+          type: string
+          example: max_verstappen
+        teamId:
+          type: string
+          example: red_bull
+        points:
+          type: number
+          example: 395.5
+        position:
+          type: integer
+          example: 1
+        wins:
+          type: integer
+          example: 10
+        driver:
+          type: object
+          description: Driver details. `driverId` is omitted here because it is already on the standing row.
+          required:
+            - name
+            - surname
+            - nationality
+            - birthday
+            - number
+            - shortName
+            - url
+          properties:
+            name:
+              type: string
+              example: Max
+            surname:
+              type: string
+              example: Verstappen
+            nationality:
+              type: string
+              example: Netherlands
+            birthday:
+              type: string
+              example: 30/09/1997
+            number:
+              type: integer
+              example: 33
+              nullable: true
+            shortName:
+              type: string
+              example: VER
+              nullable: true
+            url:
+              type: string
+              example: https://en.wikipedia.org/wiki/Max_Verstappen
+        team:
+          $ref: '#/components/schemas/StandingTeam'
+    ConstructorChampionshipStanding:
+      type: object
+      required:
+        - classificationId
+        - teamId
+        - points
+        - position
+        - wins
+        - team
+      properties:
+        classificationId:
+          type: integer
+          example: 891
+        teamId:
+          type: string
+          example: mercedes
+        points:
+          type: number
+          example: 613.5
+        position:
+          type: integer
+          example: 1
+        wins:
+          type: integer
+          example: 9
+        team:
+          $ref: '#/components/schemas/StandingTeam'
+    SeasonCircuit:
+      type: object
+      required:
+        - circuitId
+        - name
+        - country
+        - city
+        - length
+        - lapRecord
+        - firstParticipationYear
+        - numberOfCorners
+        - fastestLapDriverId
+        - fastestLapTeamId
+        - fastestLapYear
+      properties:
+        circuitId:
+          type: string
+          example: bahrein
+        name:
+          type: string
+          example: Bahrein International Circuit
+        country:
+          type: string
+          example: Bahrein
+        city:
+          type: string
+          example: Sakhir
+        length:
+          type: integer
+          example: 5412
+          nullable: true
+        lapRecord:
+          type: string
+          example: 1:31:447
+          nullable: true
+        firstParticipationYear:
+          type: integer
+          example: 2004
+          nullable: true
+        numberOfCorners:
+          type: integer
+          example: 15
+          nullable: true
+        fastestLapDriverId:
+          type: string
+          example: de_la_rosa
+          nullable: true
+        fastestLapTeamId:
+          type: string
+          example: mclaren
+          nullable: true
+        fastestLapYear:
+          type: integer
+          example: 2005
+          nullable: true
+    SeasonRace:
+      type: object
+      required:
+        - raceId
+        - name
+        - round
+        - date
+        - circuit
+      properties:
+        raceId:
+          type: string
+          example: bahrein_2024
+        name:
+          type: string
+          example: Gulf Air Bahrain Grand Prix 2024
+        round:
+          type: integer
+          example: 1
+        date:
+          type: string
+          example: '2024-03-02'
+        circuit:
+          $ref: '#/components/schemas/SeasonCircuit'
+    SeasonResult:
+      type: object
+      required:
+        - finishingPosition
+        - gridPosition
+        - raceTime
+        - pointsObtained
+        - retired
+      properties:
+        finishingPosition:
+          type: integer
+          description: Finishing position, or `null` when the driver was not classified.
+          example: 9
+          nullable: true
+        gridPosition:
+          type: integer
+          example: 6
+          nullable: true
+        raceTime:
+          type: string
+          example: +1:14.887
+          nullable: true
+        pointsObtained:
+          type: number
+          example: 2
+        retired:
+          type: string
+          example: null
+          nullable: true
+    DriverRaceResult:
+      type: object
+      required:
+        - race
+        - result
+        - sprintResult
+      properties:
+        race:
+          $ref: '#/components/schemas/SeasonRace'
+        result:
+          $ref: '#/components/schemas/SeasonResult'
+        sprintResult:
+          type: object
+          nullable: true
+          description: Sprint result for the same round, or `null` when the round had no sprint.
+          properties:
+            finishingPosition:
+              type: integer
+              description: Finishing position, or `null` when the driver was not classified.
+              example: 17
+              nullable: true
+            gridPosition:
+              type: integer
+              example: 18
+              nullable: true
+            raceTime:
+              type: string
+              example: "+42.998\t"
+              nullable: true
+            pointsObtained:
+              type: number
+              example: 0
+            retired:
+              type: string
+              example: null
+              nullable: true
+    TeamStanding:
+      type: object
+      required:
+        - teamId
+        - teamName
+        - teamNationality
+        - firstAppearance
+        - constructorsChampionships
+        - driversChampionships
+        - points
+        - position
+        - wins
+        - url
+      properties:
+        teamId:
+          type: string
+          example: mercedes
+        teamName:
+          type: string
+          example: Mercedes Formula 1 Team
+        teamNationality:
+          type: string
+          example: Germany
+        firstAppearance:
+          type: integer
+          example: 1954
+          nullable: true
+        constructorsChampionships:
+          type: integer
+          example: 8
+          nullable: true
+        driversChampionships:
+          type: integer
+          example: 9
+          nullable: true
+        points:
+          type: number
+          example: 468
+        position:
+          type: integer
+          example: 4
+        wins:
+          type: integer
+          example: 4
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+    DriverStanding:
+      allOf:
+        - $ref: '#/components/schemas/Driver'
+        - type: object
+          required:
+            - points
+            - position
+            - wins
+          properties:
+            points:
+              type: number
+              example: 223
+            position:
+              type: integer
+              example: 7
+            wins:
+              type: integer
+              example: 2
+              nullable: true
+    TeamDriverEntry:
+      type: object
+      required:
+        - driver
+      properties:
+        driver:
+          $ref: '#/components/schemas/DriverStanding'
+    CompareDriver:
+      type: object
+      required:
+        - name
+        - surname
+        - nationality
+        - birthday
+        - number
+        - shortName
+        - url
+        - teamId
+      properties:
+        driverId1:
+          type: string
+          description: Present instead of `driverId` on the first driver.
+          example: alonso
+        driverId2:
+          type: string
+          description: Present instead of `driverId` on the second driver.
+          example: sainz
+        name:
+          type: string
+          example: Fernando
+        surname:
+          type: string
+          example: Alonso
+        nationality:
+          type: string
+          example: Spain
+        birthday:
+          type: string
+          description: Can be `YYYY-MM-DD` here because this endpoint exposes the stored value directly.
+          example: '1981-07-29'
+        number:
+          type: integer
+          example: 14
+          nullable: true
+        shortName:
+          type: string
+          example: ALO
+          nullable: true
+        url:
+          type: string
+          example: https://en.wikipedia.org/wiki/Fernando_Alonso
+        teamId:
+          type: string
+          example: aston_martin
+    NumberByDriver:
+      type: object
+      description: Object keyed by the two `driverId` values in the URL.
+      additionalProperties:
+        type: number
+        nullable: true
+      example:
+        alonso: 70
+        sainz: 290
+    Comparison:
+      type: object
+      required:
+        - totalRaces
+        - championship
+        - raceComparison
+        - qualifyingComparison
+        - wins
+        - podiums
+        - poles
+        - pointFinishes
+        - bestRaceFinish
+        - bestGridPosition
+        - dnfs
+      properties:
+        totalRaces:
+          type: integer
+          example: 23
+        championship:
+          type: object
+          required:
+            - totalPoints
+            - position
+          properties:
+            totalPoints:
+              $ref: '#/components/schemas/NumberByDriver'
+            position:
+              $ref: '#/components/schemas/NumberByDriver'
+        raceComparison:
+          $ref: '#/components/schemas/NumberByDriver'
+        qualifyingComparison:
+          $ref: '#/components/schemas/NumberByDriver'
+        wins:
+          $ref: '#/components/schemas/NumberByDriver'
+        podiums:
+          $ref: '#/components/schemas/NumberByDriver'
+        poles:
+          $ref: '#/components/schemas/NumberByDriver'
+        pointFinishes:
+          $ref: '#/components/schemas/NumberByDriver'
+        bestRaceFinish:
+          $ref: '#/components/schemas/NumberByDriver'
+        bestGridPosition:
+          $ref: '#/components/schemas/NumberByDriver'
+        dnfs:
+          $ref: '#/components/schemas/NumberByDriver'
+    DriversResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - drivers
+          properties:
+            drivers:
+              type: array
+              items:
+                $ref: '#/components/schemas/Driver'
+    DriversSearchResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - query
+            - drivers
+          properties:
+            query:
+              type: string
+            drivers:
+              type: array
+              items:
+                $ref: '#/components/schemas/Driver'
+    DriverResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - driver
+          properties:
+            driver:
+              type: array
+              items:
+                $ref: '#/components/schemas/Driver'
+    YearDriversResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - championshipId
+            - drivers
+          properties:
+            season:
+              type: integer
+              example: 2024
+            championshipId:
+              type: string
+              example: f1_2024
+            drivers:
+              type: array
+              items:
+                $ref: '#/components/schemas/DriverWithTeamId'
+    DriverSeasonResultsResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - championshipId
+            - driver
+            - team
+            - results
+          properties:
+            season:
+              type: integer
+              example: 2024
+            championshipId:
+              type: string
+              example: f1_2024
+            driver:
+              $ref: '#/components/schemas/Driver'
+            team:
+              $ref: '#/components/schemas/Team'
+            results:
+              type: array
+              items:
+                $ref: '#/components/schemas/DriverRaceResult'
+    TeamsResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - teams
+          properties:
+            teams:
+              type: array
+              items:
+                $ref: '#/components/schemas/Team'
+    TeamsSearchResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - query
+            - teams
+          properties:
+            query:
+              type: string
+            teams:
+              type: array
+              items:
+                $ref: '#/components/schemas/Team'
+    TeamResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - team
+          properties:
+            team:
+              type: array
+              items:
+                $ref: '#/components/schemas/Team'
+    YearTeamsResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - championshipId
+            - teams
+          properties:
+            season:
+              type: integer
+              example: 2024
+            championshipId:
+              type: string
+              example: f1_2024
+            teams:
+              type: array
+              items:
+                $ref: '#/components/schemas/Team'
+    TeamDriversResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - teamId
+            - team
+            - drivers
+          properties:
+            season:
+              type: integer
+              example: 2024
+            teamId:
+              type: string
+              example: mercedes
+            team:
+              $ref: '#/components/schemas/TeamStanding'
+            drivers:
+              type: array
+              items:
+                $ref: '#/components/schemas/TeamDriverEntry'
+    SeasonsResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - championships
+          properties:
+            championships:
+              type: array
+              items:
+                $ref: '#/components/schemas/Championship'
+    CircuitsResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - circuits
+          properties:
+            circuits:
+              type: array
+              items:
+                $ref: '#/components/schemas/Circuit'
+    CircuitsSearchResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - query
+            - circuits
+          properties:
+            query:
+              type: string
+            circuits:
+              type: array
+              items:
+                $ref: '#/components/schemas/Circuit'
+    CircuitResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - circuit
+          properties:
+            circuit:
+              type: array
+              items:
+                $ref: '#/components/schemas/Circuit'
+    YearCircuitsResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - circuits
+          properties:
+            season:
+              type: integer
+              example: 2024
+            circuits:
+              type: array
+              items:
+                $ref: '#/components/schemas/Circuit'
+    DriversChampionshipResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - championshipId
+            - drivers_championship
+          properties:
+            season:
+              type: integer
+              example: 2024
+            championshipId:
+              type: string
+              example: f1_2024
+            drivers_championship:
+              type: array
+              items:
+                $ref: '#/components/schemas/DriverChampionshipStanding'
+    ConstructorsChampionshipResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - championshipId
+            - constructors_championship
+          properties:
+            season:
+              type: integer
+              example: 2024
+            championshipId:
+              type: string
+              example: f1_2024
+            constructors_championship:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConstructorChampionshipStanding'
+    CompareResponse:
+      type: object
+      required:
+        - api
+        - url
+        - season
+        - championshipId
+        - drivers
+        - comparison
+      properties:
+        api:
+          type: string
+          example: https://f1api.dev
+        url:
+          type: string
+          example: https://f1api.dev/api/2024/compare/alonso/sainz
+        season:
+          type: integer
+          example: 2024
+        championshipId:
+          type: string
+          example: f1_2024
+        drivers:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            $ref: '#/components/schemas/CompareDriver'
+        comparison:
+          $ref: '#/components/schemas/Comparison'
+    SeasonResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - championship
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            championship:
+              $ref: '#/components/schemas/Championship'
+            races:
+              type: array
+              items:
+                $ref: '#/components/schemas/Race'
+    RaceWeekendResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - season
+            - round
+            - championship
+            - race
+          properties:
+            season:
+              type: integer
+              example: 2024
+            round:
+              type: integer
+              example: 5
+            championship:
+              $ref: '#/components/schemas/Championship'
+            race:
+              type: array
+              items:
+                $ref: '#/components/schemas/Race'
+    RoundRaceResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/RoundRaceResults'
+    CurrentRaceResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/CurrentRaceResults'
+    PracticeSessionResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/PracticeSession'
+    QualySessionResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/QualySession'
+    SprintQualySessionResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/SprintQualySession'
+    SprintRaceSessionResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/SprintRaceSession'
+    CurrentSprintQualySessionResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/CurrentSprintQualySession'
+    CurrentSprintRaceSessionResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            races:
+              $ref: '#/components/schemas/CurrentSprintRaceSession'
+    NextLastRaceResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - season
+            - round
+            - championship
+            - race
+          properties:
+            season:
+              type: integer
+              example: 2024
+            round:
+              type: integer
+              example: 24
+            championship:
+              $ref: '#/components/schemas/Championship'
+            race:
+              type: array
+              items:
+                $ref: '#/components/schemas/Race'
+    CurrentSeasonResponse:
+      allOf:
+        - $ref: '#/components/schemas/Pagination'
+        - type: object
+          required:
+            - limit
+            - offset
+            - season
+            - championship
+            - races
+          properties:
+            season:
+              type: integer
+              example: 2024
+            championship:
+              $ref: '#/components/schemas/Championship'
+            races:
+              type: array
+              items:
+                $ref: '#/components/schemas/Race'
+  examples:
+    drivers:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/drivers?limit=1&offset=20
+        limit: 1
+        offset: 20
+        total: 1
+        drivers:
+          - driverId: alonso
+            name: Fernando
+            surname: Alonso
+            nationality: Spain
+            birthday: 29/07/1981
+            number: 14
+            shortName: ALO
+            url: https://en.wikipedia.org/wiki/Fernando_Alonso
+    drivers-search:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/drivers/search?q=verstappen
+        query: verstappen
+        limit: 30
+        offset: 0
+        total: 2
+        drivers:
+          - driverId: max_verstappen
+            name: Max
+            surname: Verstappen
+            nationality: Netherlands
+            birthday: 30/09/1997
+            number: 33
+            shortName: VER
+            url: https://en.wikipedia.org/wiki/Max_Verstappen
+          - driverId: verstappen
+            name: Jos
+            surname: Verstappen
+            nationality: Dutch
+            birthday: '1972-03-04'
+            number: null
+            shortName: null
+            url: http://en.wikipedia.org/wiki/Jos_Verstappen
+    current-drivers:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/drivers?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2025
+        championshipId: f1_2025
+        drivers:
+          - driverId: max_verstappen
+            name: Max
+            surname: Verstappen
+            nationality: Netherlands
+            birthday: 30/09/1997
+            number: 33
+            shortName: VER
+            url: https://en.wikipedia.org/wiki/Max_Verstappen
+            teamId: red_bull
+    current-driverId:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/drivers/alonso?limit=1
+        offset: 0
+        total: 1
+        season: 2024
+        championshipId: f1_2024
+        driver:
+          driverId: alonso
+          name: Fernando
+          surname: Alonso
+          nationality: Spain
+          birthday: 29/07/1981
+          number: 14
+          shortName: ALO
+          url: https://en.wikipedia.org/wiki/Fernando_Alonso
+        team:
+          teamId: aston_martin
+          teamName: Aston Martin F1 Team
+          teamNationality: Great Britain
+          firstAppearance: 1959
+          constructorsChampionships: null
+          driversChampionships: null
+          url: https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One
+        results:
+          - race:
+              raceId: bahrein_2024
+              name: Gulf Air Bahrain Grand Prix 2024
+              round: 1
+              date: '2024-03-02'
+              circuit:
+                circuitId: bahrein
+                name: Bahrein International Circuit
+                country: Bahrein
+                city: Sakhir
+                length: 5412
+                lapRecord: 1:31:447
+                firstParticipationYear: 2004
+                numberOfCorners: 15
+                fastestLapDriverId: de_la_rosa
+                fastestLapTeamId: mclaren
+                fastestLapYear: 2005
+            result:
+              finishingPosition: 9
+              gridPosition: 6
+              raceTime: +1:14.887
+              pointsObtained: 2
+              retired: null
+            sprintResult: null
+        limit: 1
+    year-drivers:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2010/drivers?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2010
+        championshipId: f1_2010
+        drivers:
+          - driverId: vettel
+            name: Sebastian
+            surname: Vettel
+            nationality: Germany
+            birthday: 03/07/1987
+            number: 5
+            shortName: VET
+            url: https://en.wikipedia.org/wiki/Sebastian_Vettel
+            teamId: red_bull
+    year-teams:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2016/teams?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2016
+        championshipId: f1_2016
+        teams:
+          - teamId: mercedes
+            teamName: Mercedes Formula 1 Team
+            teamNationality: Germany
+            firstAppearance: 1954
+            constructorsChampionships: 8
+            driversChampionships: 9
+            url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+    teams-search:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/teams/search?q=ferrari
+        limit: 30
+        offset: 0
+        query: ferrari
+        total: 3
+        teams:
+          - teamId: cooper-ferrari
+            teamName: Cooper-Ferrari
+            teamNationality: British
+            firstAppearance: null
+            constructorsChampionships: null
+            driversChampionships: null
+            url: http://en.wikipedia.org/wiki/Cooper_Car_Company
+          - teamId: de_tomaso-ferrari
+            teamName: De Tomaso-Ferrari
+            teamNationality: Italian
+            firstAppearance: null
+            constructorsChampionships: null
+            driversChampionships: null
+            url: http://en.wikipedia.org/wiki/De_Tomaso
+          - teamId: ferrari
+            teamName: Scuderia Ferrari
+            teamNationality: Italy
+            firstAppearance: 1950
+            constructorsChampionships: 16
+            driversChampionships: 15
+            url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+    current-teams:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/teams?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2025
+        championshipId: f1_2025
+        teams:
+          - teamId: red_bull
+            teamName: Red Bull Racing
+            teamNationality: Austria
+            firstAppearance: 2005
+            constructorsChampionships: 6
+            driversChampionships: 8
+            url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+    year-teamId-drivers:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/teams/mercedes/drivers
+        total: 2
+        limit: 4
+        season: 2024
+        teamId: mercedes
+        team:
+          teamId: mercedes
+          teamName: Mercedes Formula 1 Team
+          constructorsChampionships: 8
+          driversChampionships: 9
+          points: 468
+          position: 4
+          wins: 4
+          url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+          firstAppearance: 1954
+          teamNationality: Germany
+        drivers:
+          - driver:
+              driverId: russell
+              name: George
+              surname: Russell
+              nationality: Great Britain
+              birthday: 15/02/1998
+              number: 63
+              shortName: RUS
+              url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+              points: 223
+              position: 7
+              wins: 2
+          - driver:
+              driverId: hamilton
+              name: Lewis
+              surname: Hamilton
+              nationality: Great Britain
+              birthday: 07/01/1985
+              number: 44
+              shortName: HAM
+              url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+              points: 245
+              position: 6
+              wins: 2
+        offset: 0
+    current-teamId-drivers:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/teams/ferrari/drivers?limit=2
+        total: 2
+        limit: 2
+        season: 2024
+        teamId: ferrari
+        team:
+          teamId: ferrari
+          teamName: Scuderia Ferrari
+          constructorsChampionships: 16
+          driversChampionships: 15
+          points: 652
+          position: 2
+          wins: 5
+          url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+          firstAppearance: 1950
+          teamNationality: Italy
+        drivers:
+          - driver:
+              driverId: bearman
+              name: Oliver
+              surname: Bearman
+              nationality: Great Britain
+              birthday: 08/05/2005
+              number: 38
+              shortName: BEA
+              url: https://en.wikipedia.org/wiki/Oliver_Bearman
+              points: 7
+              position: 18
+              wins: null
+          - driver:
+              driverId: leclerc
+              name: Charles
+              surname: Leclerc
+              nationality: Monaco
+              birthday: 16/10/1997
+              number: 16
+              shortName: LEC
+              url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+              points: 356
+              position: 3
+              wins: 3
+        offset: 0
+    year-teamId:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2016/teams?limit=1
+        total: 1
+        season: 2016
+        team:
+          - teamId: mercedes
+            teamName: Mercedes Formula 1 Team
+            teamNationality: Germany
+            firstAppearance: 1954
+            constructorsChampionships: 8
+            driversChampionships: 9
+            url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+    current-teamId:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/teams/ferrari
+        total: 1
+        season: 2025
+        team:
+          - teamId: ferrari
+            teamName: Scuderia Ferrari
+            teamNationality: Italy
+            firstAppearance: 1950
+            constructorsChampionships: 16
+            driversChampionships: 15
+            url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+    year-driverId:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/drivers/alonso?limit=1&offset=4
+        limit: 1
+        offset: 4
+        total: 1
+        season: 2024
+        championshipId: f1_2024
+        driver:
+          driverId: alonso
+          name: Fernando
+          surname: Alonso
+          nationality: Spain
+          birthday: 29/07/1981
+          number: 14
+          shortName: ALO
+          url: https://en.wikipedia.org/wiki/Fernando_Alonso
+        team:
+          teamId: aston_martin
+          teamName: Aston Martin F1 Team
+          teamNationality: Great Britain
+          firstAppearance: 1959
+          constructorsChampionships: null
+          driversChampionships: null
+          url: https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One
+        results:
+          - race:
+              raceId: china_2024
+              name: Lenovo Chinese Grand Prix 2024
+              round: 5
+              date: '2024-04-21'
+              circuit:
+                circuitId: shangai
+                name: Shangai International Circuit
+                country: China
+                city: Shangai
+                length: 5451
+                lapRecord: 1:32:238
+                firstParticipationYear: 2004
+                numberOfCorners: 16
+                fastestLapDriverId: michael_schumacher
+                fastestLapTeamId: ferrari
+                fastestLapYear: 2004
+            result:
+              finishingPosition: 7
+              gridPosition: 3
+              raceTime: '+43.414'
+              pointsObtained: 7
+              retired: null
+            sprintResult:
+              finishingPosition: 17
+              gridPosition: 18
+              raceTime: "+42.998\t"
+              pointsObtained: 0
+              retired: null
+    driverId:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/drivers/alonso
+        total: 1
+        driver:
+          - driverId: alonso
+            name: Fernando
+            surname: Alonso
+            nationality: Spain
+            birthday: 29/07/1981
+            number: 14
+            shortName: ALO
+            url: https://en.wikipedia.org/wiki/Fernando_Alonso
+    teams:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/teams?limit=1&offset=70
+        limit: 1
+        offset: 70
+        total: 1
+        teams:
+          - teamId: ferrari
+            teamName: Scuderia Ferrari
+            teamNationality: Italy
+            firstAppearance: 1950
+            constructorsChampionships: 16
+            driversChampionships: 15
+            url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+    teamId:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/teams/ferrari
+        total: 1
+        team:
+          - teamId: ferrari
+            teamName: Scuderia Ferrari
+            teamNationality: Italy
+            firstAppearance: 1950
+            constructorsChampionships: 16
+            driversChampionships: 15
+            url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+    seasons:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/seasons?limit=1&offset=0
+        limit: 1
+        offset: 0
+        total: 1
+        championships:
+          - championshipId: f1_2025
+            championshipName: 2025 Formula 1 World Championship
+            url: https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship
+            year: 2025
+    circuits:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/circuits?limit=1&offset=0
+        limit: 1
+        offset: 0
+        total: 1
+        circuits:
+          - circuitId: bahrein
+            circuitName: Bahrein International Circuit
+            country: Bahrein
+            city: Sakhir
+            circuitLength: 5412
+            lapRecord: 1:31:447
+            firstParticipationYear: 2004
+            numberOfCorners: 15
+            fastestLapDriverId: de_la_rosa
+            fastestLapTeamId: mclaren
+            fastestLapYear: 2005
+            url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+    circuits-search:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/circuits/search?q=japan
+        limit: 30
+        offset: 0
+        query: japan
+        total: 3
+        circuits:
+          - circuitId: suzuka
+            circuitName: Suzuka International Circuit
+            country: Japan
+            city: Suzuka
+            circuitLength: 5807
+            lapRecord: 1:30:983
+            firstParticipationYear: 1987
+            numberOfCorners: 18
+            fastestLapDriverId: hamilton
+            fastestLapTeamId: mercedes
+            fastestLapYear: 2019
+            url: https://en.wikipedia.org/wiki/Suzuka_International_Racing_Course
+          - circuitId: fuji
+            circuitName: Fuji Speedway
+            country: Japan
+            city: Oyama
+            circuitLength: null
+            lapRecord: null
+            firstParticipationYear: null
+            numberOfCorners: null
+            fastestLapDriverId: null
+            fastestLapTeamId: null
+            fastestLapYear: null
+            url: http://en.wikipedia.org/wiki/Fuji_Speedway
+          - circuitId: okayama
+            circuitName: Okayama International Circuit
+            country: Japan
+            city: Okayama
+            circuitLength: null
+            lapRecord: null
+            firstParticipationYear: null
+            numberOfCorners: null
+            fastestLapDriverId: null
+            fastestLapTeamId: null
+            fastestLapYear: null
+            url: http://en.wikipedia.org/wiki/TI_Circuit
+    circuitId:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/circuits/monza
+        total: 1
+        circuit:
+          - circuitId: monza
+            circuitName: Autodromo Nazionale Monza
+            country: Italy
+            city: Monza
+            circuitLength: 5793
+            lapRecord: 1:21:046
+            firstParticipationYear: 1950
+            numberOfCorners: 11
+            fastestLapDriverId: barrichelo
+            fastestLapTeamId: ferrari
+            fastestLapYear: 2004
+            url: https://en.wikipedia.org/wiki/Monza_Circuit
+    drivers-championship:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2021/drivers-championship?limit=1&offset=0
+        limit: 1
+        total: 1
+        season: 2021
+        championshipId: f1_2021
+        drivers_championship:
+          - classificationId: 3112
+            driverId: max_verstappen
+            teamId: red_bull
+            points: 395.5
+            position: 1
+            wins: 10
+            driver:
+              name: Max
+              surname: Verstappen
+              nationality: Netherlands
+              birthday: 30/09/1997
+              number: 33
+              shortName: VER
+              url: https://en.wikipedia.org/wiki/Max_Verstappen
+            team:
+              teamId: red_bull
+              teamName: Red Bull Racing
+              country: Austria
+              firstAppearance: 2005
+              constructorsChampionships: 6
+              driversChampionships: 8
+              url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+        offset: 0
+    constructors-championship:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2021/constructors-championship?limit=1&offset=0
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2021
+        championshipId: f1_2021
+        constructors_championship:
+          - classificationId: 891
+            teamId: mercedes
+            points: 613.5
+            position: 1
+            wins: 9
+            team:
+              teamName: Mercedes Formula 1 Team
+              country: Germany
+              firstAppearance: 1954
+              constructorsChampionships: 8
+              driversChampionships: 9
+              url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+    current-drivers-championship:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/drivers-championship?limit=1&offset=0
+        limit: 1
+        total: 1
+        season: 2024
+        championshipId: f1_2024
+        drivers_championship:
+          - classificationId: 1
+            driverId: max_verstappen
+            teamId: red_bull
+            points: 437
+            position: 1
+            wins: 9
+            driver:
+              name: Max
+              surname: Verstappen
+              nationality: Netherlands
+              birthday: 30/09/1997
+              number: 33
+              shortName: VER
+              url: https://en.wikipedia.org/wiki/Max_Verstappen
+            team:
+              teamId: red_bull
+              teamName: Red Bull Racing
+              country: Austria
+              firstAppearance: 2005
+              constructorsChampionships: 6
+              driversChampionships: 8
+              url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+        offset: 0
+    current-constructors-championship:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/constructors-championship?limit=1&offset=0
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        championshipId: f1_2024
+        constructors_championship:
+          - classificationId: 4
+            teamId: mclaren
+            points: 666
+            position: 1
+            wins: 6
+            team:
+              teamName: McLaren Formula 1 Team
+              country: Great Britain
+              firstAppearance: 1966
+              constructorsChampionships: 9
+              driversChampionships: 12
+              url: https://en.wikipedia.org/wiki/McLaren
+    round-fp1:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/1/fp1?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        races:
+          round: 1
+          fp1Date: '2024-02-29'
+          fp1Time: 11:30:00Z
+          url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
+          raceId: bahrein_2024
+          raceName: Gulf Air Bahrain Grand Prix 2024
+          circuit:
+            circuitId: bahrein
+            circuitName: Bahrein International Circuit
+            country: Bahrein
+            city: Sakhir
+            circuitLength: 5412km
+            lapRecord: 1:31:447
+            firstParticipationYear: 2004
+            corners: 15
+            fastestLapDriverId: de_la_rosa
+            fastestLapTeamId: mclaren
+            fastestLapYear: 2005
+            url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+          results:
+            - fp1Id: 1
+              driverId: ricciardo
+              teamId: rb
+              time: 1:32.869
+              driver:
+                driverId: ricciardo
+                name: Daniel
+                surname: Ricciardo
+                nationality: Australia
+                number: 3
+                shortName: RIC
+                birthday: 01/07/1989
+                url: https://en.wikipedia.org/wiki/Daniel_Ricciardo
+              team:
+                teamId: rb
+                teamName: RB F1 Team
+                nationality: Italy
+                firstAppearance: 2024
+                constructorsChampionships: null
+                driversChampionships: null
+                url: https://en.wikipedia.org/wiki/RB_Formula_One_Team
+    current-fp1:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last/fp1?limit=1
+        limit: 1
+        offset: 0
+        total: 20
+        season: 2024
+        races:
+          round: 24
+          fp1Date: '2024-12-06'
+          fp1Time: 09:30:00Z
+          url: https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix
+          raceId: abu_dhabi_2024
+          raceName: Etihad Airways Abu Dhabi Grand Prix 2024
+          circuit:
+            circuitId: yas_marina
+            circuitName: Yas Marina Circuit
+            country: Abu Dhabi
+            city: Yas Island
+            circuitLength: 5281km
+            lapRecord: 1:26:103
+            firstParticipationYear: 2009
+            corners: 16
+            fastestLapDriverId: max_verstappen
+            fastestLapTeamId: red_bull
+            fastestLapYear: 2021
+            url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
+          results:
+            - fp1Id: 481
+              driverId: leclerc
+              teamId: ferrari
+              time: 1:24.321
+              driver:
+                driverId: leclerc
+                name: Charles
+                surname: Leclerc
+                nationality: Monaco
+                number: 16
+                shortName: LEC
+                birthday: 16/10/1997
+                url: https://en.wikipedia.org/wiki/Charles_Leclerc
+              team:
+                teamId: ferrari
+                teamName: Scuderia Ferrari
+                nationality: Italy
+                firstAppearance: 1950
+                constructorsChampionships: 16
+                driversChampionships: 15
+                url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+    round-fp2:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/1/fp2?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        races:
+          round: 1
+          fp2Date: '2024-02-29'
+          fp2Time: 15:00:00Z
+          url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
+          raceId: bahrein_2024
+          raceName: Gulf Air Bahrain Grand Prix 2024
+          circuit:
+            circuitId: bahrein
+            circuitName: Bahrein International Circuit
+            country: Bahrein
+            city: Sakhir
+            circuitLength: 5412km
+            lapRecord: 1:31:447
+            firstParticipationYear: 2004
+            corners: 15
+            fastestLapDriverId: de_la_rosa
+            fastestLapTeamId: mclaren
+            fastestLapYear: 2005
+            url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+          results:
+            - fp2Id: 1
+              driverId: hamilton
+              teamId: mercedes
+              time: 1:30.374
+              driver:
+                driverId: hamilton
+                name: Lewis
+                surname: Hamilton
+                nationality: Great Britain
+                number: 44
+                shortName: HAM
+                birthday: 07/01/1985
+                url: https://en.wikipedia.org/wiki/Lewis_Hamilton
+              team:
+                teamId: mercedes
+                teamName: Mercedes Formula 1 Team
+                nationality: Germany
+                firstAppearance: 1954
+                constructorsChampionships: 8
+                driversChampionships: 9
+                url: https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One
+        season: 2024
+    current-fp2:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last/fp2?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        races:
+          round: 24
+          fp2Date: '2024-12-06'
+          fp2Time: 09:30:00Z
+          url: https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix
+          raceId: abu_dhabi_2024
+          raceName: Etihad Airways Abu Dhabi Grand Prix 2024
+          circuit:
+            circuitId: yas_marina
+            circuitName: Yas Marina Circuit
+            country: Abu Dhabi
+            city: Yas Island
+            circuitLength: 5281km
+            lapRecord: 1:26:103
+            firstParticipationYear: 2009
+            corners: 16
+            fastestLapDriverId: max_verstappen
+            fastestLapTeamId: red_bull
+            fastestLapYear: 2021
+            url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
+          results:
+            - fp2Id: 353
+              driverId: norris
+              teamId: mclaren
+              time: 1:23.517
+              driver:
+                driverId: norris
+                name: Lando
+                surname: Norris
+                nationality: Great Britain
+                number: 4
+                shortName: NOR
+                birthday: 13/11/1999
+                url: https://en.wikipedia.org/wiki/Lando_Norris
+              team:
+                teamId: mclaren
+                teamName: McLaren Formula 1 Team
+                nationality: Great Britain
+                firstAppearance: 1966
+                constructorsChampionships: 9
+                driversChampionships: 12
+                url: https://en.wikipedia.org/wiki/McLaren
+    round-fp3:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/1/fp3?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        races:
+          round: 1
+          fp3Date: '2024-02-29'
+          fp3Time: 15:00:00Z
+          url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
+          raceId: bahrein_2024
+          raceName: Gulf Air Bahrain Grand Prix 2024
+          circuit:
+            circuitId: bahrein
+            circuitName: Bahrein International Circuit
+            country: Bahrein
+            city: Sakhir
+            circuitLength: 5412km
+            lapRecord: 1:31:447
+            firstParticipationYear: 2004
+            corners: 15
+            fastestLapDriverId: de_la_rosa
+            fastestLapTeamId: mclaren
+            fastestLapYear: 2005
+            url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+          results:
+            - fp3Id: 1
+              driverId: sainz
+              teamId: ferrari
+              time: 1:30.824
+              driver:
+                driverId: sainz
+                name: Carlos
+                surname: Sainz
+                nationality: Spain
+                number: 55
+                shortName: SAI
+                birthday: 01/09/1994
+                url: https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.
+              team:
+                teamId: ferrari
+                teamName: Scuderia Ferrari
+                nationality: Italy
+                firstAppearance: 1950
+                constructorsChampionships: 16
+                driversChampionships: 15
+                url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+        season: 2024
+    current-fp3:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last/fp3?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        races:
+          round: 24
+          fp3Date: '2024-12-06'
+          fp3Time: 09:30:00Z
+          url: https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix
+          raceId: abu_dhabi_2024
+          raceName: Etihad Airways Abu Dhabi Grand Prix 2024
+          circuit:
+            circuitId: yas_marina
+            circuitName: Yas Marina Circuit
+            country: Abu Dhabi
+            city: Yas Island
+            circuitLength: 5281km
+            lapRecord: 1:26:103
+            firstParticipationYear: 2009
+            corners: 16
+            fastestLapDriverId: max_verstappen
+            fastestLapTeamId: red_bull
+            fastestLapYear: 2021
+            url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
+          results:
+            - fp3Id: 360
+              driverId: piastri
+              teamId: mclaren
+              time: 1:23.433
+              driver:
+                driverId: piastri
+                name: Oscar
+                surname: Piastri
+                nationality: Australia
+                number: 81
+                shortName: PIA
+                birthday: 06/04/2001
+                url: https://en.wikipedia.org/wiki/Oscar_Piastri
+              team:
+                teamId: mclaren
+                teamName: McLaren Formula 1 Team
+                nationality: Great Britain
+                firstAppearance: 1966
+                constructorsChampionships: 9
+                driversChampionships: 12
+                url: https://en.wikipedia.org/wiki/McLaren
+    round-qualy:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/1/qualy?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        races:
+          round: 1
+          qualyTime: 16:00:00Z
+          qualyDate: '2024-03-01'
+          url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
+          raceId: bahrein_2024
+          raceName: Gulf Air Bahrain Grand Prix 2024
+          circuit:
+            circuitId: bahrein
+            circuitName: Bahrein International Circuit
+            country: Bahrein
+            city: Sakhir
+            circuitLength: 5412km
+            lapRecord: 1:31:447
+            firstParticipationYear: 2004
+            corners: 15
+            fastestLapDriverId: de_la_rosa
+            fastestLapTeamId: mclaren
+            fastestLapYear: 2005
+            url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+          results:
+            - classificationId: 1
+              driverId: max_verstappen
+              teamId: red_bull
+              q1: 1:30:031
+              q2: 1:29:374
+              q3: 1:29:179
+              gridPosition: 1
+              driver:
+                driverId: max_verstappen
+                number: 33
+                shortName: VER
+                url: https://en.wikipedia.org/wiki/Max_Verstappen
+                name: Max
+                surname: Verstappen
+                nationality: Netherlands
+                birthday: 30/09/1997
+              team:
+                teamId: red_bull
+                teamName: Red Bull Racing
+                nationality: Austria
+                firstAppearance: 2005
+                constructorsChampionships: 6
+                driversChampionships: 8
+                url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+        season: 2024
+    current-qualy:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last/qualy?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        races:
+          round: 24
+          qualyTime: 14:00:00Z
+          qualyDate: '2024-12-07'
+          url: https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix
+          raceId: abu_dhabi_2024
+          raceName: Etihad Airways Abu Dhabi Grand Prix 2024
+          circuit:
+            circuitId: yas_marina
+            circuitName: Yas Marina Circuit
+            country: Abu Dhabi
+            city: Yas Island
+            circuitLength: 5281km
+            lapRecord: 1:26:103
+            firstParticipationYear: 2009
+            corners: 16
+            fastestLapDriverId: max_verstappen
+            fastestLapTeamId: red_bull
+            fastestLapYear: 2021
+            url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
+          results:
+            - classificationId: 10496
+              driverId: norris
+              teamId: mclaren
+              q1: 1:23.682
+              q2: 1:23.098
+              q3: 1:22.595
+              gridPosition: 1
+              driver:
+                driverId: norris
+                number: 4
+                shortName: NOR
+                url: https://en.wikipedia.org/wiki/Lando_Norris
+                name: Lando
+                surname: Norris
+                nationality: Great Britain
+                birthday: 13/11/1999
+              team:
+                teamId: mclaren
+                teamName: McLaren Formula 1 Team
+                nationality: Great Britain
+                firstAppearance: 1966
+                constructorsChampionships: 9
+                driversChampionships: 12
+                url: https://en.wikipedia.org/wiki/McLaren
+    round-sprintQualy:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/5/sprint/qualy?limit=1
+        limit: 1
+        total: 1
+        season: 2024
+        races:
+          round: 5
+          date: '2024-04-19'
+          time: 08:30:00Z
+          url: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+          raceId: china_2024
+          raceName: Lenovo Chinese Grand Prix 2024
+          circuit:
+            circuitId: shangai
+            circuitName: Shangai International Circuit
+            country: China
+            city: Shangai
+            circuitLength: 5451km
+            corners: 16
+            firstParticipationYear: 2004
+            lapRecord: 1:32:238
+            fastestLapDriverId: michael_schumacher
+            fastestLapTeamId: ferrari
+            fastestLapYear: 2004
+            url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
+          results:
+            - sprintQualyId: 17
+              driverId: norris
+              teamId: mclaren
+              sq1: "1:36.384\t"
+              sq2: "1:36.047\t"
+              sq3: "1:57.940\t"
+              gridPosition: 1
+              driver:
+                driverId: norris
+                number: 4
+                name: Lando
+                surname: Norris
+                shortName: NOR
+                url: https://en.wikipedia.org/wiki/Lando_Norris
+                nationality: Great Britain
+                birthday: 13/11/1999
+              team:
+                teamId: mclaren
+                teamName: McLaren Formula 1 Team
+                teamNationality: Great Britain
+                firstAppearance: 1966
+                constructorsChampionships: 9
+                driversChampionships: 12
+                url: https://en.wikipedia.org/wiki/McLaren
+        offset: 0
+    current-sprintQualy:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last/sprint/qualy?limit=1
+        limit: 1
+        total: 1
+        season: 2024
+        races:
+          round: 5
+          date: '2024-04-19'
+          time: 08:30:00Z
+          url: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+          raceId: china_2024
+          raceName: Lenovo Chinese Grand Prix 2024
+          circuit:
+            circuitId: shangai
+            circuitName: Shangai International Circuit
+            country: China
+            city: Shangai
+            circuitLength: 5451km
+            corners: 16
+            firstParticipationYear: 2004
+            lapRecord: 1:32:238
+            fastestLapDriverId: michael_schumacher
+            fastestLapTeamId: ferrari
+            fastestLapYear: 2004
+            url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
+          results:
+            - sprintQualyId: 17
+              raceId: china_2024
+              driverId: norris
+              teamId: mclaren
+              sq1: "1:36.384\t"
+              sq2: "1:36.047\t"
+              sq3: "1:57.940\t"
+              gridPosition: 1
+              driver:
+                driverId: norris
+                number: 4
+                name: Lando
+                surname: Norris
+                shortName: NOR
+                url: https://en.wikipedia.org/wiki/Lando_Norris
+                nationality: Great Britain
+                birthday: 13/11/1999
+              team:
+                teamId: mclaren
+                teamName: McLaren Formula 1 Team
+                nationality: Great Britain
+                firstAppearance: 1966
+                constructorsChampionships: 9
+                driversChampionships: 12
+                url: https://en.wikipedia.org/wiki/McLaren
+        offset: 0
+    round-race:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/1/race?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        races:
+          round: 1
+          date: '2024-03-02'
+          time: 15:00:00Z
+          url: https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix
+          raceId: bahrein_2024
+          raceName: Gulf Air Bahrain Grand Prix 2024
+          circuit:
+            circuitId: bahrein
+            circuitName: Bahrein International Circuit
+            country: Bahrein
+            city: Sakhir
+            circuitLength: 5412km
+            lapRecord: 1:31:447
+            firstParticipationYear: 2004
+            corners: 15
+            fastestLapDriverId: de_la_rosa
+            fastestLapTeamId: mclaren
+            fastestLapYear: 2005
+            url: https://en.wikipedia.org/wiki/Bahrain_International_Circuit
+          results:
+            - position: 1
+              driverId: max_verstappen
+              teamId: red_bull
+              points: 26
+              gridPosition: 1
+              time: 1:31:44
+              fastLap: null
+              retired: null
+              driver:
+                driverId: max_verstappen
+                number: 33
+                shortName: VER
+                url: https://en.wikipedia.org/wiki/Max_Verstappen
+                name: Max
+                surname: Verstappen
+                nationality: Netherlands
+                birthday: 30/09/1997
+              team:
+                teamId: red_bull
+                teamName: Red Bull Racing
+                nationality: Austria
+                firstAppearance: 2005
+                constructorsChampionships: 6
+                driversChampionships: 8
+                url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+        season: 2024
+    round-sprintRace:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/5/sprint/race?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        races:
+          round: 5
+          date: '2024-04-20'
+          time: 04:00:00Z
+          url: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+          raceId: china_2024
+          raceName: Lenovo Chinese Grand Prix 2024
+          circuit:
+            circuitId: shangai
+            circuitName: Shangai International Circuit
+            country: China
+            city: Shangai
+            circuitLength: 5451km
+            corners: 16
+            firstParticipationYear: 2004
+            lapRecord: 1:32:238
+            fastestLapDriverId: michael_schumacher
+            fastestLapTeamId: ferrari
+            fastestLapYear: 2004
+            url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
+          results:
+            - sprintRaceId: 1
+              driverId: max_verstappen
+              teamId: red_bull
+              position: 1
+              gridPosition: 4
+              points: 8
+              driver:
+                driverId: max_verstappen
+                number: 33
+                name: Max
+                surname: Verstappen
+                shortName: VER
+                url: https://en.wikipedia.org/wiki/Max_Verstappen
+                nationality: Netherlands
+                birthday: 30/09/1997
+              team:
+                teamId: red_bull
+                teamName: Red Bull Racing
+                teamNationality: Austria
+                firstAppearance: 2005
+                constructorsChampionships: 6
+                driversChampionships: 8
+                url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+    current-sprintRace:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last/sprint/race?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        races:
+          round: 5
+          date: '2024-04-20'
+          time: 04:00:00Z
+          url: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+          raceId: china_2024
+          raceName: Lenovo Chinese Grand Prix 2024
+          circuit:
+            circuitId: shangai
+            circuitName: Shangai International Circuit
+            country: China
+            city: Shangai
+            circuitLength: 5451km
+            corners: 16
+            firstParticipationYear: 2004
+            lapRecord: 1:32:238
+            fastestLapDriverId: michael_schumacher
+            fastestLapTeamId: ferrari
+            fastestLapYear: 2004
+            url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
+          results:
+            - sprintRaceId: 1
+              driverId: max_verstappen
+              teamId: red_bull
+              position: 1
+              points: 8
+              gridPosition: 4
+              laps: 19
+              time: 30:34.901
+              retired: null
+              driver:
+                driverId: max_verstappen
+                number: 33
+                name: Max
+                surname: Verstappen
+                shortName: VER
+                url: https://en.wikipedia.org/wiki/Max_Verstappen
+                nationality: Netherlands
+                birthday: 30/09/1997
+              team:
+                teamId: red_bull
+                teamName: Red Bull Racing
+                nationality: Austria
+                firstAppearance: 2005
+                constructorsChampionships: 6
+                driversChampionships: 8
+                url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+    current-race:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last/race?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2024
+        races:
+          round: 24
+          date: '2024-12-08'
+          time: 13:00:00Z
+          url: https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix
+          raceId: abu_dhabi_2024
+          raceName: Etihad Airways Abu Dhabi Grand Prix 2024
+          circuit:
+            circuitId: yas_marina
+            circuitName: Yas Marina Circuit
+            country: Abu Dhabi
+            city: Yas Island
+            circuitLength: 5281km
+            corners: 16
+            firstParticipationYear: 2009
+            lapRecord: 1:26:103
+            fastestLapDriverId: max_verstappen
+            fastestLapTeamId: red_bull
+            fastestLapYear: 2021
+            url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
+          results:
+            - position: 1
+              driverId: norris
+              teamId: mclaren
+              points: 25
+              gridPosition: 1
+              time: 1:26:33.291
+              fastLap: null
+              retired: null
+              driver:
+                driverId: norris
+                number: 4
+                shortName: NOR
+                url: https://en.wikipedia.org/wiki/Lando_Norris
+                name: Lando
+                surname: Norris
+                nationality: Great Britain
+                birthday: 13/11/1999
+              team:
+                teamId: mclaren
+                teamName: McLaren Formula 1 Team
+                nationality: Great Britain
+                firstAppearance: 1966
+                constructorsChampionships: 9
+                driversChampionships: 12
+                url: https://en.wikipedia.org/wiki/McLaren
+    current-last:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/last
+        total: 1
+        season: 2024
+        round: 24
+        championship:
+          championshipId: f1_2024
+          championshipName: 2024 Formula 1 World Championship
+          url: https://en.wikipedia.org/wiki/2024_Formula_One_World_Championship
+          year: 2024
+        race:
+          - raceId: abu_dhabi_2024
+            championshipId: f1_2024
+            raceName: Etihad Airways Abu Dhabi Grand Prix 2024
+            schedule:
+              race:
+                date: '2024-12-08'
+                time: 13:00:00Z
+              qualy:
+                date: '2024-12-07'
+                time: 14:00:00Z
+              fp1:
+                date: '2024-12-06'
+                time: 09:30:00Z
+              fp2:
+                date: '2024-12-06'
+                time: 13:00:00Z
+              fp3:
+                date: '2024-12-07'
+                time: 10:30:00Z
+              sprintQualy:
+                date: null
+                time: null
+              sprintRace:
+                date: null
+                time: null
+            laps: 58
+            round: 24
+            url: https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix
+            fast_lap:
+              fast_lap: null
+              fast_lap_driver_id: null
+              fast_lap_team_id: null
+            circuit:
+              circuitId: yas_marina
+              circuitName: Yas Marina Circuit
+              country: Abu Dhabi
+              city: Yas Island
+              circuitLength: 5281km
+              lapRecord: 1:26:103
+              firstParticipationYear: 2009
+              corners: 16
+              fastestLapDriverId: max_verstappen
+              fastestLapTeamId: red_bull
+              fastestLapYear: 2021
+              url: https://en.wikipedia.org/wiki/Yas_Marina_Circuit
+            winner:
+              driverId: norris
+              name: Lando
+              surname: Norris
+              country: Great Britain
+              birthday: 13/11/1999
+              number: 4
+              shortName: NOR
+              url: https://en.wikipedia.org/wiki/Lando_Norris
+            teamWinner:
+              teamId: mclaren
+              teamName: McLaren Formula 1 Team
+              country: Great Britain
+              firstAppearance: 1966
+              constructorsChampionships: 9
+              driversChampionships: 12
+              url: https://en.wikipedia.org/wiki/McLaren
+    current-next:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current/next
+        total: 1
+        season: 2025
+        round: 1
+        championship:
+          championshipId: f1_2025
+          championshipName: 2025 Formula 1 World Championship
+          url: https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship
+          year: 2025
+        race:
+          - raceId: australian_2025
+            championshipId: f1_2025
+            raceName: null
+            schedule:
+              race:
+                date: '2025-03-16'
+                time: null
+              qualy:
+                date: '2025-03-15'
+                time: null
+              fp1:
+                date: '2025-03-14'
+                time: null
+              fp2:
+                date: '2025-03-14'
+                time: null
+              fp3:
+                date: '2025-03-15'
+                time: null
+              sprintQualy:
+                date: null
+                time: null
+              sprintRace:
+                date: null
+                time: null
+            laps: null
+            round: 1
+            url: null
+            fast_lap:
+              fast_lap: null
+              fast_lap_driver_id: null
+              fast_lap_team_id: null
+            circuit:
+              circuitId: albert_park
+              circuitName: Albert Park Circuit
+              country: Australia
+              city: Melbourne
+              circuitLength: 5278km
+              lapRecord: 1:19:813
+              firstParticipationYear: 1996
+              corners: 14
+              fastestLapDriverId: leclerc
+              fastestLapTeamId: ferrari
+              fastestLapYear: 2024
+              url: https://en.wikipedia.org/wiki/Albert_Park_Circuit
+            winner: null
+            teamWinner: null
+    current:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/current?limit=1
+        limit: 1
+        offset: 0
+        total: 1
+        season: 2025
+        championship:
+          championshipId: f1_2025
+          championshipName: 2025 Formula 1 World Championship
+          url: https://en.wikipedia.org/wiki/2025_Formula_One_World_Championship
+          year: 2025
+        races:
+          - raceId: australian_2025
+            championshipId: f1_2025
+            raceName: null
+            schedule:
+              race:
+                date: '2025-03-16'
+                time: null
+              qualy:
+                date: '2025-03-15'
+                time: null
+              fp1:
+                date: '2025-03-14'
+                time: null
+              fp2:
+                date: '2025-03-14'
+                time: null
+              fp3:
+                date: '2025-03-15'
+                time: null
+              sprintQualy:
+                date: null
+                time: null
+              sprintRace:
+                date: null
+                time: null
+            laps: null
+            round: 1
+            url: null
+            fast_lap:
+              fast_lap: null
+              fast_lap_driver_id: null
+              fast_lap_team_id: null
+            circuit:
+              circuitId: albert_park
+              circuitName: Albert Park Circuit
+              country: Australia
+              city: Melbourne
+              circuitLength: 5278km
+              lapRecord: 1:19:813
+              firstParticipationYear: 1996
+              corners: 14
+              fastestLapDriverId: leclerc
+              fastestLapTeamId: ferrari
+              fastestLapYear: 2024
+              url: https://en.wikipedia.org/wiki/Albert_Park_Circuit
+            winner: null
+            teamWinner: null
+    year:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024?limit=1&offset=2
+        limit: 1
+        offset: 2
+        total: 1
+        season: 2024
+        championship:
+          championshipId: f1_2024
+          championshipName: 2024 Formula 1 World Championship
+          url: https://en.wikipedia.org/wiki/2024_Formula_One_World_Championship
+          year: 2024
+        races:
+          - raceId: australia_2024
+            championshipId: f1_2024
+            raceName: Rolex Australian Grand Prix 2024
+            schedule:
+              race:
+                date: '2024-03-24'
+                time: 04:00:00Z
+              qualy:
+                date: '2024-03-23'
+                time: 05:00:00Z
+              fp1:
+                date: '2024-03-22'
+                time: 01:30:00Z
+              fp2:
+                date: '2024-03-21'
+                time: 05:00:00Z
+              fp3:
+                date: '2024-03-22'
+                time: 01:30:00Z
+              sprintQualy:
+                date: null
+                time: null
+              sprintRace:
+                date: null
+                time: null
+            laps: 58
+            round: 3
+            url: https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix
+            fast_lap:
+              fast_lap: 1:19.813
+              fast_lap_driver_id: leclerc
+              fast_lap_team_id: ferrari
+            circuit:
+              circuitId: albert_park
+              circuitName: Albert Park Circuit
+              country: Australia
+              city: Melbourne
+              circuitLength: 5278km
+              lapRecord: 1:19:813
+              firstParticipationYear: 1996
+              corners: 14
+              fastestLapDriverId: leclerc
+              fastestLapTeamId: ferrari
+              fastestLapYear: 2024
+              url: https://en.wikipedia.org/wiki/Albert_Park_Circuit
+            winner:
+              driverId: sainz
+              name: Carlos
+              surname: Sainz
+              country: Spain
+              birthday: 01/09/1994
+              number: 55
+              shortName: SAI
+              url: https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.
+            teamWinner:
+              teamId: ferrari
+              teamName: Scuderia Ferrari
+              country: Italy
+              firstAppearance: 1950
+              constructorsChampionships: 16
+              driversChampionships: 15
+              url: https://en.wikipedia.org/wiki/Scuderia_Ferrari
+    year-round:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/5
+        total: 1
+        season: 2024
+        round: 5
+        championship:
+          championshipId: f1_2024
+          championshipName: 2024 Formula 1 World Championship
+          url: https://en.wikipedia.org/wiki/2024_Formula_One_World_Championship
+          year: 2024
+        race:
+          - raceId: china_2024
+            championshipId: f1_2024
+            raceName: Lenovo Chinese Grand Prix 2024
+            schedule:
+              race:
+                date: '2024-04-21'
+                time: 08:00:00Z
+              qualy:
+                date: '2024-04-20'
+                time: 08:00:00Z
+              fp1:
+                date: '2024-04-19'
+                time: 04:30:00Z
+              fp2:
+                date: null
+                time: null
+              fp3:
+                date: null
+                time: null
+              sprintQualy:
+                date: '2024-04-19'
+                time: 08:30:00Z
+              sprintRace:
+                date: '2024-04-20'
+                time: 04:00:00Z
+            laps: 56
+            round: 5
+            url: https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix
+            fast_lap:
+              fast_lap: 1:37.810
+              fast_lap_driver_id: alonso
+              fast_lap_team_id: aston_martin
+            circuit:
+              circuitId: shangai
+              circuitName: Shangai International Circuit
+              country: China
+              city: Shangai
+              circuitLength: 5451km
+              lapRecord: 1:32:238
+              firstParticipationYear: 2004
+              corners: 16
+              fastestLapDriverId: michael_schumacher
+              fastestLapTeamId: ferrari
+              fastestLapYear: 2004
+              url: https://en.wikipedia.org/wiki/Shanghai_International_Circuit
+            winner:
+              driverId: max_verstappen
+              name: Max
+              surname: Verstappen
+              country: Netherlands
+              birthday: 30/09/1997
+              number: 33
+              shortName: VER
+              url: https://en.wikipedia.org/wiki/Max_Verstappen
+            teamWinner:
+              teamId: red_bull
+              teamName: Red Bull Racing
+              country: Austria
+              firstAppearance: 2005
+              constructorsChampionships: 6
+              driversChampionships: 8
+              url: https://en.wikipedia.org/wiki/Red_Bull_Racing
+    year-circuits:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/circuits?limit=2
+        limit: 2
+        offset: 0
+        total: 24
+        season: 2024
+        circuits:
+          - circuitId: lusail
+            circuitName: Lusail International Circuit
+            country: Qatar
+            city: Lusail
+            circuitLength: 5419
+            lapRecord: 1:24:319
+            firstParticipationYear: 2021
+            numberOfCorners: 16
+            fastestLapDriverId: max_verstappen
+            fastestLapTeamId: red_bull
+            fastestLapYear: 2023
+            url: https://en.wikipedia.org/wiki/Lusail_International_Circuit
+          - circuitId: interlagos
+            circuitName: Autodromo José Carlos Pace | Interlagos
+            country: Brazil
+            city: Sao Paulo
+            circuitLength: 4309
+            lapRecord: 1:10:540
+            firstParticipationYear: 1972
+            numberOfCorners: 15
+            fastestLapDriverId: bottas
+            fastestLapTeamId: mercedes
+            fastestLapYear: 2018
+            url: https://en.wikipedia.org/wiki/Interlagos_Circuit
+    compare:
+      value:
+        api: https://f1api.dev
+        url: https://f1api.dev/api/2024/compare/alonso/sainz
+        season: 2024
+        championshipId: f1_2024
+        drivers:
+          - driverId1: alonso
+            name: Fernando
+            surname: Alonso
+            nationality: Spain
+            birthday: '1981-07-29'
+            number: 14
+            shortName: ALO
+            url: https://en.wikipedia.org/wiki/Fernando_Alonso
+            teamId: aston_martin
+          - driverId2: sainz
+            name: Carlos
+            surname: Sainz
+            nationality: Spain
+            birthday: 01/09/1994
+            number: 55
+            shortName: SAI
+            url: https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.
+            teamId: ferrari
+        comparison:
+          totalRaces: 23
+          championship:
+            totalPoints:
+              alonso: 70
+              sainz: 290
+            position:
+              alonso: 9
+              sainz: 5
+          raceComparison:
+            alonso: 3
+            sainz: 20
+          qualifyingComparison:
+            alonso: 5
+            sainz: 18
+          wins:
+            alonso: null
+            sainz: 2
+          podiums:
+            alonso: 0
+            sainz: 9
+          poles:
+            alonso: 0
+            sainz: 1
+          pointFinishes:
+            alonso: 13
+            sainz: 20
+          bestRaceFinish:
+            alonso: 6
+            sainz: 1
+          bestGridPosition:
+            alonso: 3
+            sainz: 1
+          dnfs:
+            alonso: 0
+            sainz: 1

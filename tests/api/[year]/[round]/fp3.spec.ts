@@ -15,7 +15,7 @@ test.describe("GET /api/[year]/[round]/fp3", async () => {
       limit: expect.any(Number),
       offset: expect.any(Number),
       total: expect.any(Number),
-      season: expect.any(String),
+      season: expect.any(Number),
       races: expect.any(Object),
     })
 
@@ -30,7 +30,7 @@ test.describe("GET /api/[year]/[round]/fp3", async () => {
         raceId: expect.any(String),
         raceName: expect.any(String),
         circuit: expect.any(Object),
-        fp3Results: expect.any(Array),
+        results: expect.any(Array),
       })
     }
   })
@@ -49,7 +49,7 @@ test.describe("GET /api/[year]/[round]/fp3", async () => {
       limit: expect.any(Number),
       offset: expect.any(Number),
       total: expect.any(Number),
-      season: expect.any(String),
+      season: expect.any(Number),
       races: expect.any(Object),
     })
 
@@ -64,7 +64,7 @@ test.describe("GET /api/[year]/[round]/fp3", async () => {
         raceId: expect.any(String),
         raceName: expect.any(String),
         circuit: expect.any(Object),
-        fp3Results: expect.any(Array),
+        results: expect.any(Array),
       })
     }
   })

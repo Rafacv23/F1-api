@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/constants"
-import { apiNotFound, convertToTimezone } from "@/lib/utils"
-import { BaseApiResponse } from "@/lib/definitions"
+import { apiNotFound, apiResponse, formatRace } from "@/lib/utils"
 import { db } from "@/db"
 import {
   championships,
@@ -13,14 +11,6 @@ import {
 import { and, eq } from "drizzle-orm"
 
 export const revalidate = 600
-
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  round: number | string
-  championship: any
-  timezone?: string
-  race: any
-}
 
 export async function GET(request: Request, context: any) {
   try {
@@ -65,115 +55,19 @@ export async function GET(request: Request, context: any) {
       )
     }
 
-    const formattedData = seasonData.map((race) => ({
-      raceId: race.Races.raceId,
-      championshipId: race.Races.championshipId,
-      raceName: race.Races.raceName,
-      schedule: {
-        race: convertToTimezone(
-          race.Races.raceDate,
-          race.Races.raceTime,
-          timezone
-        ),
-        qualy: convertToTimezone(
-          race.Races.qualyDate,
-          race.Races.qualyTime,
-          timezone
-        ),
-        fp1: convertToTimezone(
-          race.Races.fp1Date,
-          race.Races.fp1Time,
-          timezone
-        ),
-        fp2: convertToTimezone(
-          race.Races.fp2Date,
-          race.Races.fp2Time,
-          timezone
-        ),
-        fp3: convertToTimezone(
-          race.Races.fp3Date,
-          race.Races.fp3Time,
-          timezone
-        ),
-        sprintQualy: convertToTimezone(
-          race.Races.sprintQualyDate,
-          race.Races.sprintQualyTime,
-          timezone
-        ),
-        sprintRace: convertToTimezone(
-          race.Races.sprintRaceDate,
-          race.Races.sprintRaceTime,
-          timezone
-        ),
-      },
-      laps: race.Races.laps,
-      round: race.Races.round,
-      url: race.Races.url,
-      fast_lap: {
-        fast_lap: race.Races.fastLap,
-        fast_lap_driver_id: race.Races.fastLapDriverId,
-        fast_lap_team_id: race.Races.fastLapTeamId,
-      },
-      circuit: {
-        circuitId: race.Circuits.circuitId,
-        circuitName: race.Circuits.circuitName,
-        country: race.Circuits.country,
-        city: race.Circuits.city,
-        circuitLength:
-          race.Circuits.circuitLength !== null &&
-          race.Circuits.circuitLength !== undefined
-            ? `${race.Circuits.circuitLength}km`
-            : null,
-        lapRecord: race.Circuits.lapRecord,
-        firstParticipationYear: race.Circuits.firstParticipationYear,
-        corners: race.Circuits.numberOfCorners,
-        fastestLapDriverId: race.Circuits.fastestLapDriverId,
-        fastestLapTeamId: race.Circuits.fastestLapTeamId,
-        fastestLapYear: race.Circuits.fastestLapYear,
-        url: race.Circuits.url,
-      },
-      winner: race.Drivers?.driverId
-        ? {
-            driverId: race.Drivers.driverId,
-            name: race.Drivers.name,
-            surname: race.Drivers.surname,
-            country: race.Drivers.nationality,
-            birthday: race.Drivers.birthday,
-            number: race.Drivers.number,
-            shortName: race.Drivers.shortName,
-            url: race.Drivers.url,
-          }
-        : null,
-      teamWinner: race.Teams?.teamId
-        ? {
-            teamId: race.Teams.teamId,
-            teamName: race.Teams.teamName,
-            country: race.Teams.teamNationality,
-            firstAppearance: race.Teams.firstAppeareance,
-            constructorsChampionships: race.Teams.constructorsChampionships,
-            driversChampionships: race.Teams.driversChampionships,
-            url: race.Teams.url,
-          }
-        : null,
-    }))
+    const formattedData = seasonData.map((race) => formatRace(race, timezone))
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
-      total: formattedData.length,
-      timezone: timezone ?? undefined,
-      season: parseInt(year),
-      round: round,
-      championship: championship,
-      race: formattedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=30",
-      },
-      status: 200,
-    })
+    return apiResponse(
+      request,
+      {
+        total: formattedData.length,
+        timezone: timezone ?? undefined,
+        season: parseInt(year),
+        round: Number(round),
+        championship,
+        race: formattedData,
+      }
+    )
   } catch (error) {
     console.log(error)
     return NextResponse.json({ message: "Server error" }, { status: 500 })

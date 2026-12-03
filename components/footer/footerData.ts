@@ -1,6 +1,6 @@
 import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa"
 import { MdOutlineWebAsset } from "react-icons/md"
-import { SiKofi } from "react-icons/si"
+import { SiGithubsponsors } from "react-icons/si"
 
 interface Link {
   href: string
@@ -19,9 +19,9 @@ const contactLinks: ContactLink[] = [
     icon: FaLinkedin,
   },
   {
-    href: "https://ko-fi.com/rafacanosa",
-    title: "Buy me a coffee",
-    icon: SiKofi,
+    href: "https://github.com/sponsors/Rafacv23",
+    title: "GitHub Sponsors",
+    icon: SiGithubsponsors,
   },
   {
     href: "https://ninjapath.vercel.app/github",

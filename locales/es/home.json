@@ -2,5 +2,57 @@
   "subtitle": "Api de F1 gratis. Lista para desarrollar.",
   "light": "Claro",
   "dark": "Oscuro",
-  "system": "Sistema"
+  "system": "Sistema",
+  "hero": {
+    "badge": "Gratis, open source y sin API key",
+    "docs": "Leer la documentación",
+    "github": "Estrella en GitHub"
+  },
+  "race": {
+    "updated": "Datos actualizados tras el {{race}}",
+    "cta": "Ver resultados",
+    "dismiss": "Cerrar"
+  },
+  "stats": {
+    "title": "Usada por proyectos reales",
+    "subtitle": "Un vistazo al tráfico de la API, actualizado a mano cada mes.",
+    "period": "Última actualización: {{date}}",
+    "requestsPerMonth": "Solicitudes al mes",
+    "rowsReadPerDay": "Filas leídas al día",
+    "activeDevelopers": "Desarrolladores creando",
+    "countries": "Países alcanzados"
+  },
+  "features": {
+    "title": "Todo a una petición",
+    "subtitle": "Todas las temporadas desde 1950, cada sesión del fin de semana y cada campeonato, en JSON.",
+    "items": {
+      "free": {
+        "title": "Gratis y open source",
+        "description": "Licencia MIT. Sin claves, sin cuotas y sin rastreo."
+      },
+      "fast": {
+        "title": "Rápida por defecto",
+        "description": "La caché del CDN mantiene rápidas las temporadas históricas."
+      },
+      "history": {
+        "title": "Historia completa",
+        "description": "Pilotos, equipos, circuitos, resultados y campeonatos desde 1950."
+      },
+      "weekend": {
+        "title": "Todo el fin de semana",
+        "description": "Entrenamientos, clasificación, sprint y carrera, con soporte de zonas horarias."
+      }
+    }
+  },
+  "quickstart": {
+    "title": "Empieza en segundos",
+    "subtitle": "No hace falta SDK. Una petición devuelve la temporada actual.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "endpoint": "Abrir en el navegador"
+  },
+  "sponsor": {
+    "title": "Mantén la API gratis",
+    "subtitle": "El patrocinio paga la base de datos y los servidores, y pone tu logo delante de cada desarrollador que usa la documentación."
+  }
 }

@@ -1,0 +1,209 @@
+{
+  "race": {
+    "Winner_ID": "antonelli",
+    "Team_Winner_ID": "mercedes",
+    "fast_lap": "1:25.407",
+    "fast_lap_driver_id": "antonelli",
+    "fast_lap_team_id": "mercedes"
+  },
+  "results": [
+    {
+      "Driver_ID": "antonelli",
+      "Team_ID": "mercedes",
+      "Finishing_Position": 1,
+      "Grid_Position": 2,
+      "Race_Time": "1:23:58.209",
+      "Points_Obtained": 25,
+      "fast_lap": "1:25.407"
+    },
+    {
+      "Driver_ID": "russell",
+      "Team_ID": "mercedes",
+      "Finishing_Position": 2,
+      "Grid_Position": 1,
+      "Race_Time": "+31.476",
+      "Points_Obtained": 18,
+      "fast_lap": "1:26.444"
+    },
+    {
+      "Driver_ID": "piastri",
+      "Team_ID": "mclaren",
+      "Finishing_Position": 3,
+      "Grid_Position": 4,
+      "Race_Time": "+33.017",
+      "Points_Obtained": 15,
+      "fast_lap": "1:26.533"
+    },
+    {
+      "Driver_ID": "max_verstappen",
+      "Team_ID": "red_bull",
+      "Finishing_Position": 4,
+      "Grid_Position": 6,
+      "Race_Time": "+34.254",
+      "Points_Obtained": 12,
+      "fast_lap": "1:26.142"
+    },
+    {
+      "Driver_ID": "norris",
+      "Team_ID": "mclaren",
+      "Finishing_Position": 5,
+      "Grid_Position": 3,
+      "Race_Time": "+39.131",
+      "Points_Obtained": 10,
+      "fast_lap": "1:26.171"
+    },
+    {
+      "Driver_ID": "hamilton",
+      "Team_ID": "ferrari",
+      "Finishing_Position": 6,
+      "Grid_Position": 9,
+      "Race_Time": "+57.518",
+      "Points_Obtained": 8,
+      "fast_lap": "1:26.693"
+    },
+    {
+      "Driver_ID": "leclerc",
+      "Team_ID": "ferrari",
+      "Finishing_Position": 7,
+      "Grid_Position": 7,
+      "Race_Time": "+58.001",
+      "Points_Obtained": 6,
+      "fast_lap": "1:26.471"
+    },
+    {
+      "Driver_ID": "hadjar",
+      "Team_ID": "red_bull",
+      "Finishing_Position": 8,
+      "Grid_Position": 5,
+      "Race_Time": "+59.323",
+      "Points_Obtained": 4,
+      "fast_lap": "1:26.406"
+    },
+    {
+      "Driver_ID": "lawson",
+      "Team_ID": "rb",
+      "Finishing_Position": 9,
+      "Grid_Position": 10,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 2,
+      "fast_lap": "1:27.296"
+    },
+    {
+      "Driver_ID": "bortoleto",
+      "Team_ID": "audi",
+      "Finishing_Position": 10,
+      "Grid_Position": 13,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 1,
+      "fast_lap": "1:27.928"
+    },
+    {
+      "Driver_ID": "bearman",
+      "Team_ID": "haas",
+      "Finishing_Position": 11,
+      "Grid_Position": 11,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 0,
+      "fast_lap": "1:27.744"
+    },
+    {
+      "Driver_ID": "hulkenberg",
+      "Team_ID": "audi",
+      "Finishing_Position": 12,
+      "Grid_Position": 15,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 0,
+      "fast_lap": "1:27.533"
+    },
+    {
+      "Driver_ID": "colapinto",
+      "Team_ID": "alpine",
+      "Finishing_Position": 13,
+      "Grid_Position": 14,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 0,
+      "fast_lap": "1:26.722"
+    },
+    {
+      "Driver_ID": "gasly",
+      "Team_ID": "alpine",
+      "Finishing_Position": 14,
+      "Grid_Position": 12,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 0,
+      "fast_lap": "1:27.292"
+    },
+    {
+      "Driver_ID": "sainz",
+      "Team_ID": "williams",
+      "Finishing_Position": 15,
+      "Grid_Position": 16,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 0,
+      "fast_lap": "1:28.539"
+    },
+    {
+      "Driver_ID": "camara",
+      "Team_ID": "haas",
+      "Finishing_Position": 16,
+      "Grid_Position": 18,
+      "Race_Time": "+1 lap",
+      "Points_Obtained": 0,
+      "fast_lap": "1:27.596"
+    },
+    {
+      "Driver_ID": "albon",
+      "Team_ID": "williams",
+      "Finishing_Position": 17,
+      "Grid_Position": 17,
+      "Race_Time": "+2 laps",
+      "Points_Obtained": 0,
+      "fast_lap": "1:28.498"
+    },
+    {
+      "Driver_ID": "perez",
+      "Team_ID": "cadillac",
+      "Finishing_Position": 18,
+      "Grid_Position": 22,
+      "Race_Time": "+2 laps",
+      "Points_Obtained": 0,
+      "fast_lap": "1:28.557"
+    },
+    {
+      "Driver_ID": "bottas",
+      "Team_ID": "cadillac",
+      "Finishing_Position": 19,
+      "Grid_Position": 21,
+      "Race_Time": "+3 laps",
+      "Points_Obtained": 0,
+      "fast_lap": "1:30.563"
+    },
+    {
+      "Driver_ID": "lindblad",
+      "Team_ID": "rb",
+      "Finishing_Position": "-",
+      "Grid_Position": 8,
+      "Race_Time": "DNF (57)",
+      "Points_Obtained": 0,
+      "fast_lap": "1:30.561"
+    },
+    {
+      "Driver_ID": "alonso",
+      "Team_ID": "aston_martin",
+      "Finishing_Position": "-",
+      "Grid_Position": 19,
+      "Race_Time": "DNF (57)",
+      "Points_Obtained": 0,
+      "fast_lap": "1:29.309"
+    },
+    {
+      "Driver_ID": "stroll",
+      "Team_ID": "aston_martin",
+      "Finishing_Position": "-",
+      "Grid_Position": 20,
+      "Race_Time": "DNF (57)",
+      "Points_Obtained": 0,
+      "fast_lap": "1:30.214"
+    }
+  ]
+}
