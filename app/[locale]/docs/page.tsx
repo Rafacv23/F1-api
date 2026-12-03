@@ -19,8 +19,9 @@ export const metadata: Metadata = {
   description: `Welcome to the ${SITE_NAME} Documentation`,
 }
 
-export default async function Docs({ params }: { params: { locale: string } }) {
-  const { t } = await initTranslations(params.locale, ["docs"])
+export default async function Docs({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  const { t } = await initTranslations(locale, ["docs"])
 
   return (
     <main className="max-w-3xl mt-32 mx-auto p-6 flex flex-col">
@@ -56,7 +57,7 @@ export default async function Docs({ params }: { params: { locale: string } }) {
           </li>
         ))}
       </ul>
-      <BackBtn locale={params.locale} />
+      <BackBtn locale={locale} />
       <ScrollToTop />
     </main>
   )

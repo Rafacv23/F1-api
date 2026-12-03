@@ -6,9 +6,10 @@ import { BackBtn } from "@/components/buttons/BackBtn"
 export default async function Terms({
   params,
 }: {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }) {
-  const { t } = await initTranslations(params.locale, ["terms"])
+  const { locale } = await params
+  const { t } = await initTranslations(locale, ["terms"])
 
   return (
     <main className="max-w-5xl mx-auto p-6 md:h-screen mt-32 mb-8 flex flex-col justify-center items-center">
@@ -16,8 +17,8 @@ export default async function Terms({
         <h1 className="text-3xl font-bold mb-4">{t("title")}</h1>
         <p>{t("subtitle")}</p>
       </section>
-      <TermsList locale={params.locale} />
-      <BackBtn locale={params.locale} />
+      <TermsList locale={locale} />
+      <BackBtn locale={locale} />
     </main>
   )
 }

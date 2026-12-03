@@ -10,7 +10,7 @@ import {
   races,
   teams,
 } from "@/db/migrations/schema"
-import { and, eq } from "drizzle-orm"
+import { and, eq, sql } from "drizzle-orm"
 
 export const revalidate = 600
 
@@ -22,16 +22,19 @@ interface ApiResponse extends BaseApiResponse {
   race: any
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ year: string; round: string }> }
+) {
   try {
-    const { year, round } = context.params
+    const { year, round } = await context.params
     const { searchParams } = new URL(request.url)
     const timezone = searchParams.get("timezone")
 
     const championshipData = await db
       .select()
       .from(championships)
-      .where(eq(championships.year, year))
+      .where(eq(championships.year, sql`${year}`))
       .limit(1)
 
     if (championshipData.length === 0) {
@@ -52,7 +55,7 @@ export async function GET(request: Request, context: any) {
       .where(
         and(
           eq(races.championshipId, championship.championshipId),
-          eq(races.round, round)
+          eq(races.round, sql`${round}`)
         )
       )
       .limit(1)

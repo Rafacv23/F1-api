@@ -31,12 +31,15 @@ interface ApiResponse extends BaseApiResponse {
   }[]
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ teamId: string }> }
+) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
     const year = CURRENT_YEAR
-    const { teamId } = context.params
+    const { teamId } = await context.params
 
     // const data = await db
     //   .select({

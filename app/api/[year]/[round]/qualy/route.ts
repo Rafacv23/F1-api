@@ -20,11 +20,14 @@ interface ApiResponse extends BaseApiResponse {
   races: any
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ year: string; round: string }> }
+) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
-    const { year, round } = context.params
+    const { year, round } = await context.params
     const roundNumber = Number(round)
     const { searchParams } = new URL(request.url)
     const timezone = searchParams.get("timezone")

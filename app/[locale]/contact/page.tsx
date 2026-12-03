@@ -14,9 +14,10 @@ import ArrayBread from "@/components/ArrayBread"
 export default async function ContactPage({
   params,
 }: {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }) {
-  const { t } = await initTranslations(params.locale, ["contact"])
+  const { locale } = await params
+  const { t } = await initTranslations(locale, ["contact"])
 
   const contactWays = [
     {
@@ -61,7 +62,7 @@ export default async function ContactPage({
         <div className="max-w-screen-lg mx-auto">
           <h1 className="text-3xl font-bold mb-4">{t("title")}</h1>
           <ArrayBread
-            locale={params.locale}
+            locale={locale}
             items={[
               {
                 label: t("title"),
@@ -99,7 +100,7 @@ export default async function ContactPage({
             </ul>
             <ContactForm />
           </div>
-          <BackBtn locale={params.locale} />
+          <BackBtn locale={locale} />
         </div>
       </section>
     </main>

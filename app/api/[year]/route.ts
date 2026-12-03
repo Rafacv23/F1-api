@@ -8,14 +8,17 @@ import {
 } from "@/db/migrations/schema"
 import { SITE_URL } from "@/lib/constants"
 import { apiNotFound, convertToTimezone, getLimitAndOffset } from "@/lib/utils"
-import { eq } from "drizzle-orm"
+import { eq, sql } from "drizzle-orm"
 import { NextResponse } from "next/server"
 
 export const revalidate = 600
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ year: string }> }
+) {
   try {
-    const { year } = context.params
+    const { year } = await context.params
     const queryParams = new URL(request.url).searchParams
     const { limit, offset } = getLimitAndOffset(queryParams)
     const { searchParams } = new URL(request.url)
@@ -24,7 +27,7 @@ export async function GET(request: Request, context: any) {
     const championshipData = await db
       .select()
       .from(championships)
-      .where(eq(championships.year, year))
+      .where(eq(championships.year, sql`${year}`))
       .limit(1)
 
     if (championshipData.length === 0) {

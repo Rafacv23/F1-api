@@ -11,9 +11,10 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { getCategorizedArticles } from "@/lib/articles"
 
-const HomePage = async ({ params }: { params: { locale: string } }) => {
+const HomePage = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  const { locale } = await params
   const articles = getCategorizedArticles()
-  const { t } = await initTranslations(params.locale, ["docs"])
+  const { t } = await initTranslations(locale, ["docs"])
 
   return (
     <main className="max-w-5xl mx-auto p-6 mt-28 min-h-screen">

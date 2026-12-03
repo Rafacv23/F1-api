@@ -59,9 +59,12 @@ type DriverInfo = {
   teamId: string | null
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ year: string; driverId1: string; driverId2: string }> }
+) {
   try {
-    const { year, driverId1, driverId2 } = context.params
+    const { year, driverId1, driverId2 } = await context.params
 
     const sql = `
     SELECT

@@ -14,11 +14,14 @@ interface ApiResponse extends BaseApiResponse {
   constructors_championship: any
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ year: string }> }
+) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
-    const { year } = context.params
+    const { year } = await context.params
 
     const teamStandingsData = await db
       .select()

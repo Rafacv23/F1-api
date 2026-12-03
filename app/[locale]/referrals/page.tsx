@@ -14,9 +14,10 @@ import { BackBtn } from "@/components/buttons/BackBtn"
 export default async function Referral({
   params,
 }: {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }) {
-  const { t } = await initTranslations(params.locale, ["referrals"])
+  const { locale } = await params
+  const { t } = await initTranslations(locale, ["referrals"])
   return (
     <main className="max-w-5xl mx-auto p-6 h-screen mt-28">
       <h1 className="text-3xl font-bold mb-4">{t("title")}</h1>
@@ -32,8 +33,8 @@ export default async function Referral({
         </BreadcrumbList>
       </Breadcrumb>
       <p className="my-6">{t("subtitle")}</p>
-      <ReferralsList locale={params.locale} />
-      <BackBtn locale={params.locale} />
+      <ReferralsList locale={locale} />
+      <BackBtn locale={locale} />
     </main>
   )
 }

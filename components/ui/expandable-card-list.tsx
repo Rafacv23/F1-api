@@ -77,7 +77,7 @@ function ExpandableCard({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const id = useId()
-  const [isLoading, setIsLoading] = useState(true)
+  const isLoading = !data
   const [isCopied, setIsCopied] = useState(false)
 
   useEffect(() => {
@@ -97,12 +97,6 @@ function ExpandableCard({
   }, [onClose])
 
   useOutsideClick(ref, onClose)
-
-  useEffect(() => {
-    if (data) {
-      setIsLoading(false)
-    }
-  }, [data])
 
   const handleCopyLink = () => {
     navigator.clipboard

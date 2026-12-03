@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/constants"
 import { apiNotFound, convertToTimezone, getLimitAndOffset } from "@/lib/utils"
 import { BaseApiResponse } from "@/lib/definitions"
 import { db } from "@/db"
-import { eq, and, asc } from "drizzle-orm"
+import { eq, and, asc, sql } from "drizzle-orm"
 import {
   championships,
   circuits,
@@ -21,13 +21,16 @@ interface ApiResponse extends BaseApiResponse {
   races: any
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ year: string; round: string }> }
+) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
     const { searchParams } = new URL(request.url)
     const timezone = searchParams.get("timezone")
-    const { year, round } = context.params
+    const { year, round } = await context.params
 
     const sprintRaceResults = await db
       .select()
@@ -41,7 +44,10 @@ export async function GET(request: Request, context: any) {
       .innerJoin(teams, eq(sprintRace.teamId, teams.teamId))
       .innerJoin(circuits, eq(races.circuit, circuits.circuitId))
       .where(
-        and(eq(races.round, round), eq(races.championshipId, `f1_${year}`))
+        and(
+          eq(races.round, sql`${round}`),
+          eq(races.championshipId, `f1_${year}`)
+        )
       )
       .limit(limit)
       .offset(offset)

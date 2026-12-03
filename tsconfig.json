@@ -10,7 +10,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "plugins": [
       {
@@ -19,7 +19,8 @@
     ],
     "paths": {
       "@/*": ["./*"]
-    }
+    },
+    "target": "ES2017"
   },
   "include": [
     "next-env.d.ts",
@@ -27,7 +28,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "app/api/[year]/drivers/[driverId]/route.tsx",
-    "middleware.ts",
+    ".next/dev/types/**/*.ts",
     "app/i18n.js",
     "lib/scrap/sprint/race.js",
     "lib/scrap/sprint/qualy.js"

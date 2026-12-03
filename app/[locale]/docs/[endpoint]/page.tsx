@@ -14,17 +14,18 @@ import Link from "next/link"
 
 export async function generateStaticParams() {
   return endpoints.map((endpoint) => ({
-    params: { endpoint: endpoint.section },
+    endpoint: endpoint.section,
   }))
 }
 
 type Props = {
-  params: { endpoint: string }
+  params: Promise<{ endpoint: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { endpoint } = await params
   const filteredEnpoints = endpoints.find(
-    (endpoint) => endpoint.section === params.endpoint
+    (entry) => entry.section === endpoint
   )
 
   return {
@@ -33,11 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function EnpointPage({
+export default async function EnpointPage({
   params,
-}: Readonly<{ params: { endpoint: string } }>) {
+}: Readonly<{ params: Promise<{ endpoint: string }> }>) {
+  const { endpoint } = await params
   const filteredEnpoints = endpoints.find(
-    (endpoint) => endpoint.section === params.endpoint
+    (entry) => entry.section === endpoint
   )
 
   if (!filteredEnpoints) {

@@ -23,12 +23,15 @@ interface ApiResponse extends BaseApiResponse {
   results: any
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ driverId: string }> }
+) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
     const year = CURRENT_YEAR
-    const { driverId } = context.params
+    const { driverId } = await context.params
 
     const sprintResultsData = await db
       .select({

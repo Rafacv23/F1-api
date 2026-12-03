@@ -13,19 +13,21 @@ export async function generateStaticParams() {
   }))
 }
 type Props = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const articleData = await getArticleData(params.slug)
+  const { slug } = await params
+  const articleData = await getArticleData(slug)
   return {
     title: `${articleData.title} | ${SITE_NAME}`,
     description: articleData.description,
   }
 }
 
-const Article = async ({ params }: { params: { slug: string } }) => {
-  const articleData = await getArticleData(params.slug)
+const Article = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params
+  const articleData = await getArticleData(slug)
 
   return (
     <>

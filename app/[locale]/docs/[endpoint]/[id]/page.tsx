@@ -26,22 +26,21 @@ export async function generateStaticParams() {
     }))
   )
 
-  return paths.map(({ endpoint, id }) => ({
-    params: { endpoint, id },
-  }))
+  return paths
 }
 
 type Props = {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params
   const section = endpoints.find((section) =>
-    section.endpoints.some((subendpoint) => subendpoint.id === params.id)
+    section.endpoints.some((subendpoint) => subendpoint.id === id)
   )
 
   const subendpoint = section?.endpoints.find(
-    (subendpoint) => subendpoint.id === params.id
+    (subendpoint) => subendpoint.id === id
   )
 
   return {
@@ -53,10 +52,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EnpointPage({
   params,
 }: {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }) {
+  const { id } = await params
   const section = endpoints.find((section) =>
-    section.endpoints.some((subendpoint) => subendpoint.id === params.id)
+    section.endpoints.some((subendpoint) => subendpoint.id === id)
   )
 
   if (!section) {
@@ -65,10 +65,10 @@ export default async function EnpointPage({
 
   // Retrieve the specific subendpoint details
   const subendpoint = section?.endpoints.find(
-    (subendpoint) => subendpoint.id === params.id
+    (subendpoint) => subendpoint.id === id
   )
 
-  const example = examples.find((example) => example.enpointId === params.id)
+  const example = examples.find((example) => example.enpointId === id)
 
   if (!subendpoint) {
     return <p>Subendpoint not found.</p>
@@ -82,7 +82,7 @@ export default async function EnpointPage({
           { label: section.title, link: `/docs/${section.url}` },
           {
             label: subendpoint.title,
-            link: `/docs/${section.url}/${params.id}`,
+            link: `/docs/${section.url}/${id}`,
           },
         ]}
       />

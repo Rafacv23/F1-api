@@ -13,10 +13,13 @@ interface ApiResponse extends BaseApiResponse {
   team: InferModel<typeof teams>[]
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ teamId: string }> }
+) {
   try {
     const year = CURRENT_YEAR
-    const { teamId } = context.params
+    const { teamId } = await context.params
     const teamData = await db
       .select()
       .from(teams)

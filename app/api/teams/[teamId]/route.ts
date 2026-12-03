@@ -14,9 +14,12 @@ interface ApiResponse extends BaseApiResponse {
   team: Team[]
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ teamId: string }> }
+) {
   try {
-    const { teamId } = context.params
+    const { teamId } = await context.params
     const limit = 1
     const teamData = await db
       .select()

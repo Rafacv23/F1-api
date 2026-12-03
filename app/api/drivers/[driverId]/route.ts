@@ -14,9 +14,12 @@ interface ApiResonse extends BaseApiResponse {
   driver: Driver[]
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ driverId: string }> }
+) {
   try {
-    const { driverId } = context.params
+    const { driverId } = await context.params
     const limit = 1
 
     const driverData = await db

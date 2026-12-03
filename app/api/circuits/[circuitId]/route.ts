@@ -14,9 +14,12 @@ interface ApiResponse extends BaseApiResponse {
   circuit: Circuit[]
 }
 
-export async function GET(request: Request, context: any) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ circuitId: string }> }
+) {
   try {
-    const { circuitId } = context.params
+    const { circuitId } = await context.params
     const limit = 1
 
     const circuitData = await db
