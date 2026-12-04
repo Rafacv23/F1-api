@@ -48,8 +48,8 @@
     "react-hook-form": "^7.92.0",
     "react-i18next": "^18.0.3",
     "react-icons": "^5.2.1",
-    "react-markdown": "^9.0.3",
-    "react-syntax-highlighter": "^15.6.1",
+    "react-markdown": "^10.1.0",
+    "react-syntax-highlighter": "^16.1.2",
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-html": "^16.0.1",
@@ -77,9 +77,6 @@
   },
   "overrides": {
     "pretty-ms": "7.0.1",
-    "refractor": {
-      "prismjs": "^1.30.0"
-    },
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
     }
