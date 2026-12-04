@@ -1,0 +1,763 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/2024/drivers/alonso",
+  "limit": 30,
+  "offset": 0,
+  "total": 24,
+  "season": 2024,
+  "championshipId": "f1_2024",
+  "driver": {
+    "driverId": "alonso",
+    "name": "Fernando",
+    "surname": "Alonso",
+    "nationality": "Spain",
+    "birthday": "1981-07-29",
+    "number": 14,
+    "shortName": "ALO",
+    "url": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+    "image": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/2024Drivers/alonso.jpg.img.1920.medium.jpg"
+  },
+  "team": {
+    "teamId": "aston_martin",
+    "teamName": "Aston Martin F1 Team",
+    "teamNationality": "Great Britain",
+    "firstAppearance": 1959,
+    "constructorsChampionships": null,
+    "driversChampionships": null,
+    "url": "https://en.wikipedia.org/wiki/Aston_Martin_in_Formula_One"
+  },
+  "results": [
+    {
+      "race": {
+        "raceId": "bahrein_2024",
+        "name": "Gulf Air Bahrain Grand Prix 2024",
+        "round": 1,
+        "date": "2024-03-02",
+        "circuit": {
+          "circuitId": "bahrain",
+          "name": "Bahrain International Circuit",
+          "country": "Bahrain",
+          "city": "Sakhir",
+          "length": 5412,
+          "lapRecord": "1:31:447",
+          "firstParticipationYear": 2004,
+          "numberOfCorners": 15,
+          "fastestLapDriverId": "de_la_rosa",
+          "fastestLapTeamId": "mclaren",
+          "fastestLapYear": 2005
+        }
+      },
+      "result": {
+        "finishingPosition": 9,
+        "gridPosition": 6,
+        "raceTime": "+1:14.887",
+        "pointsObtained": 2,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "jeddah_2024",
+        "name": "STC Saudi Arabian Grand Prix 2024",
+        "round": 2,
+        "date": "2024-03-09",
+        "circuit": {
+          "circuitId": "jeddah",
+          "name": "Jeddah Corniche Circuit",
+          "country": "Saudi Arabia",
+          "city": "Jedda",
+          "length": 6174,
+          "lapRecord": "1:30:734",
+          "firstParticipationYear": 2021,
+          "numberOfCorners": 27,
+          "fastestLapDriverId": "hamilton",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2021
+        }
+      },
+      "result": {
+        "finishingPosition": 5,
+        "gridPosition": 4,
+        "raceTime": "+35.759",
+        "pointsObtained": 10,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "australia_2024",
+        "name": "Rolex Australian Grand Prix 2024",
+        "round": 3,
+        "date": "2024-03-24",
+        "circuit": {
+          "circuitId": "albert_park",
+          "name": "Albert Park Circuit",
+          "country": "Australia",
+          "city": "Melbourne",
+          "length": 5278,
+          "lapRecord": "1:19:813",
+          "firstParticipationYear": 1996,
+          "numberOfCorners": 14,
+          "fastestLapDriverId": "leclerc",
+          "fastestLapTeamId": "ferrari",
+          "fastestLapYear": 2024
+        }
+      },
+      "result": {
+        "finishingPosition": 8,
+        "gridPosition": 10,
+        "raceTime": "+1:40.992",
+        "pointsObtained": 4,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "japan_2024",
+        "name": "MSC Cruises Japanese Grand Prix 2024",
+        "round": 4,
+        "date": "2024-04-07",
+        "circuit": {
+          "circuitId": "suzuka",
+          "name": "Suzuka International Circuit",
+          "country": "Japan",
+          "city": "Suzuka",
+          "length": 5807,
+          "lapRecord": "1:30:983",
+          "firstParticipationYear": 1987,
+          "numberOfCorners": 18,
+          "fastestLapDriverId": "hamilton",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2019
+        }
+      },
+      "result": {
+        "finishingPosition": 6,
+        "gridPosition": 5,
+        "raceTime": "+44.272",
+        "pointsObtained": 8,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "china_2024",
+        "name": "Lenovo Chinese Grand Prix 2024",
+        "round": 5,
+        "date": "2024-04-21",
+        "circuit": {
+          "circuitId": "shanghai",
+          "name": "Shanghai International Circuit",
+          "country": "China",
+          "city": "Shanghai",
+          "length": 5451,
+          "lapRecord": "1:32:238",
+          "firstParticipationYear": 2004,
+          "numberOfCorners": 16,
+          "fastestLapDriverId": "michael_schumacher",
+          "fastestLapTeamId": "ferrari",
+          "fastestLapYear": 2004
+        }
+      },
+      "result": {
+        "finishingPosition": 7,
+        "gridPosition": 3,
+        "raceTime": "+43.414",
+        "pointsObtained": 7,
+        "retired": null
+      },
+      "sprintResult": {
+        "finishingPosition": 20,
+        "gridPosition": 3,
+        "raceTime": "Not finished",
+        "pointsObtained": 0,
+        "retired": "Collision damage"
+      }
+    },
+    {
+      "race": {
+        "raceId": "miami_2024",
+        "name": "Crypto.com Miami Grand Prix 2024",
+        "round": 6,
+        "date": "2024-05-05",
+        "circuit": {
+          "circuitId": "miami",
+          "name": "Miami International Autodrome",
+          "country": "United States",
+          "city": "Miami",
+          "length": 5412,
+          "lapRecord": "1:29:708",
+          "firstParticipationYear": 2022,
+          "numberOfCorners": 19,
+          "fastestLapDriverId": "max_verstappen",
+          "fastestLapTeamId": "red_bull",
+          "fastestLapYear": 2023
+        }
+      },
+      "result": {
+        "finishingPosition": 9,
+        "gridPosition": 15,
+        "raceTime": "+37.107",
+        "pointsObtained": 2,
+        "retired": null
+      },
+      "sprintResult": {
+        "finishingPosition": 17,
+        "gridPosition": 8,
+        "raceTime": "+59.409\t",
+        "pointsObtained": 0,
+        "retired": null
+      }
+    },
+    {
+      "race": {
+        "raceId": "imola_2024",
+        "name": "Dell Emilia Romagna Grand Prix 2024",
+        "round": 7,
+        "date": "2024-05-19",
+        "circuit": {
+          "circuitId": "imola",
+          "name": "Imola Autodromo Internazionale Enzo e Dino Ferrari",
+          "country": "Italy",
+          "city": "Imola",
+          "length": 4909,
+          "lapRecord": "1:15:484",
+          "firstParticipationYear": 1980,
+          "numberOfCorners": 19,
+          "fastestLapDriverId": "hamilton",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2020
+        }
+      },
+      "result": {
+        "finishingPosition": 19,
+        "gridPosition": 20,
+        "raceTime": "+1 lap",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "monaco_2024",
+        "name": "Monaco 2024 Formula One Grand Prix",
+        "round": 8,
+        "date": "2024-05-26",
+        "circuit": {
+          "circuitId": "monaco",
+          "name": "Circuit de Monaco",
+          "country": "Monaco",
+          "city": "Monte Carlo",
+          "length": 3337,
+          "lapRecord": "1:12:909",
+          "firstParticipationYear": 1950,
+          "numberOfCorners": 19,
+          "fastestLapDriverId": "hamilton",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2021
+        }
+      },
+      "result": {
+        "finishingPosition": 11,
+        "gridPosition": 14,
+        "raceTime": "+2 laps",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "canada_2024",
+        "name": "AWS Grand Prix Du Canada 2024",
+        "round": 9,
+        "date": "2024-06-09",
+        "circuit": {
+          "circuitId": "gilles_villeneuve",
+          "name": "Circuit Gilles Villeneuve",
+          "country": "Canada",
+          "city": "Montreal",
+          "length": 4361,
+          "lapRecord": "1:13:078",
+          "firstParticipationYear": 1978,
+          "numberOfCorners": 14,
+          "fastestLapDriverId": "bottas",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2019
+        }
+      },
+      "result": {
+        "finishingPosition": 6,
+        "gridPosition": 6,
+        "raceTime": "+17.510",
+        "pointsObtained": 8,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "spain_2024",
+        "name": "Aramco Gran Premio de España 2024",
+        "round": 10,
+        "date": "2024-06-23",
+        "circuit": {
+          "circuitId": "montmelo",
+          "name": "Circuit de Barcelona-Catalunya",
+          "country": "Spain",
+          "city": "Barcelona",
+          "length": 4657,
+          "lapRecord": "1:16:330",
+          "firstParticipationYear": 1991,
+          "numberOfCorners": 14,
+          "fastestLapDriverId": "max_verstappen",
+          "fastestLapTeamId": "red_bull",
+          "fastestLapYear": 2023
+        }
+      },
+      "result": {
+        "finishingPosition": 12,
+        "gridPosition": 10,
+        "raceTime": "+1 lap",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "austria_2024",
+        "name": "Qatar Airways Austrian Grand Prix 2024",
+        "round": 11,
+        "date": "2024-06-30",
+        "circuit": {
+          "circuitId": "red_bull_ring",
+          "name": "Red Bull Ring",
+          "country": "Austria",
+          "city": "Spielberg",
+          "length": 4318,
+          "lapRecord": "1:05:619",
+          "firstParticipationYear": 1970,
+          "numberOfCorners": 10,
+          "fastestLapDriverId": "sainz",
+          "fastestLapTeamId": "mclaren",
+          "fastestLapYear": 2020
+        }
+      },
+      "result": {
+        "finishingPosition": 18,
+        "gridPosition": 15,
+        "raceTime": "+1 lap",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": {
+        "finishingPosition": 16,
+        "gridPosition": 13,
+        "raceTime": "+43.155s",
+        "pointsObtained": 0,
+        "retired": null
+      }
+    },
+    {
+      "race": {
+        "raceId": "british_2024",
+        "name": "Qatar Airways British Grand Prix 2024",
+        "round": 12,
+        "date": "2024-07-07",
+        "circuit": {
+          "circuitId": "silverstone",
+          "name": "Silverstone Circuit",
+          "country": "Great Britain",
+          "city": "Silverstone",
+          "length": 5891,
+          "lapRecord": "1:27:097",
+          "firstParticipationYear": 1950,
+          "numberOfCorners": 18,
+          "fastestLapDriverId": "max_verstappen",
+          "fastestLapTeamId": "red_bull",
+          "fastestLapYear": 2020
+        }
+      },
+      "result": {
+        "finishingPosition": 8,
+        "gridPosition": 10,
+        "raceTime": "+1:03.577",
+        "pointsObtained": 4,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "hungary_2024",
+        "name": "Hungarian Grand Prix 2024",
+        "round": 13,
+        "date": "2024-07-21",
+        "circuit": {
+          "circuitId": "hungaroring",
+          "name": "Hungaroring",
+          "country": "Hungary",
+          "city": "Mogyorod",
+          "length": 4381,
+          "lapRecord": "1:16:627",
+          "firstParticipationYear": 1986,
+          "numberOfCorners": 14,
+          "fastestLapDriverId": "hamilton",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2020
+        }
+      },
+      "result": {
+        "finishingPosition": 11,
+        "gridPosition": 7,
+        "raceTime": "+82.460s",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "belgium_2024",
+        "name": "Rolex Belgian Grand Prix 2024",
+        "round": 14,
+        "date": "2024-07-28",
+        "circuit": {
+          "circuitId": "spa",
+          "name": "Circuit de Spa-Francorchamps",
+          "country": "Belgium",
+          "city": "Stavelot",
+          "length": 7004,
+          "lapRecord": "1:46:286",
+          "firstParticipationYear": 1950,
+          "numberOfCorners": 20,
+          "fastestLapDriverId": "bottas",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2018
+        }
+      },
+      "result": {
+        "finishingPosition": 8,
+        "gridPosition": 8,
+        "raceTime": "+49.437",
+        "pointsObtained": 4,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "dutch_2024",
+        "name": "Heineken Dutch Grand Prix 2024",
+        "round": 15,
+        "date": "2024-08-25",
+        "circuit": {
+          "circuitId": "zandvoort",
+          "name": "Circuit Zandvoort",
+          "country": "Netherlands",
+          "city": "Zandvoort",
+          "length": 4259,
+          "lapRecord": "1:11:097",
+          "firstParticipationYear": 1950,
+          "numberOfCorners": 14,
+          "fastestLapDriverId": "hamilton",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2021
+        }
+      },
+      "result": {
+        "finishingPosition": 10,
+        "gridPosition": 7,
+        "raceTime": "+1 lap",
+        "pointsObtained": 1,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "italian_2024",
+        "name": "Pirelli Gran Premio D`Italia 2024",
+        "round": 16,
+        "date": "2024-09-01",
+        "circuit": {
+          "circuitId": "monza",
+          "name": "Autodromo Nazionale Monza",
+          "country": "Italy",
+          "city": "Monza",
+          "length": 5793,
+          "lapRecord": "1:21:046",
+          "firstParticipationYear": 1950,
+          "numberOfCorners": 11,
+          "fastestLapDriverId": "barrichelo",
+          "fastestLapTeamId": "ferrari",
+          "fastestLapYear": 2004
+        }
+      },
+      "result": {
+        "finishingPosition": 11,
+        "gridPosition": 11,
+        "raceTime": "+1:08.495",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "azerbaijan_2024",
+        "name": "Qatar Airways Azerbaijan Grand Prix 2024",
+        "round": 17,
+        "date": "2024-09-15",
+        "circuit": {
+          "circuitId": "baku",
+          "name": "Baku City Circuit",
+          "country": "Azerbaijan",
+          "city": "Baku",
+          "length": 6003,
+          "lapRecord": "1:43:009",
+          "firstParticipationYear": 2017,
+          "numberOfCorners": 20,
+          "fastestLapDriverId": "leclerc",
+          "fastestLapTeamId": "ferrari",
+          "fastestLapYear": 2019
+        }
+      },
+      "result": {
+        "finishingPosition": 6,
+        "gridPosition": 7,
+        "raceTime": "+1:25.468",
+        "pointsObtained": 8,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "singapore_2024",
+        "name": "Singapore Airlines Singapore Grand Prix 2024",
+        "round": 18,
+        "date": "2024-09-22",
+        "circuit": {
+          "circuitId": "marina_bay",
+          "name": "Marina Bay Street Circuit",
+          "country": "Singapore",
+          "city": "Singapore",
+          "length": 4940,
+          "lapRecord": "1:35:867",
+          "firstParticipationYear": 2008,
+          "numberOfCorners": 19,
+          "fastestLapDriverId": "hamilton",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2023
+        }
+      },
+      "result": {
+        "finishingPosition": 8,
+        "gridPosition": 7,
+        "raceTime": "+1 lap",
+        "pointsObtained": 4,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "united_states_2024",
+        "name": "Pirelli United States Grand Prix 2024",
+        "round": 19,
+        "date": "2024-10-20",
+        "circuit": {
+          "circuitId": "austin",
+          "name": "Circuit of The Americas",
+          "country": "United States",
+          "city": "Austin",
+          "length": 3426,
+          "lapRecord": "1:36:169",
+          "firstParticipationYear": 2012,
+          "numberOfCorners": 20,
+          "fastestLapDriverId": "leclerc",
+          "fastestLapTeamId": "ferrari",
+          "fastestLapYear": 2019
+        }
+      },
+      "result": {
+        "finishingPosition": 13,
+        "gridPosition": 7,
+        "raceTime": "+1 lap",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": {
+        "finishingPosition": 18,
+        "gridPosition": 14,
+        "raceTime": "+46.807s",
+        "pointsObtained": 0,
+        "retired": null
+      }
+    },
+    {
+      "race": {
+        "raceId": "mexican_2024",
+        "name": "Gran Premio de la Ciudad de Mexico 2024",
+        "round": 20,
+        "date": "2024-10-27",
+        "circuit": {
+          "circuitId": "hermanos_rodriguez",
+          "name": "Autódromo Hermanos Rodríguez",
+          "country": "Mexico",
+          "city": "Mexico City",
+          "length": 4304,
+          "lapRecord": "1:17:774",
+          "firstParticipationYear": 1962,
+          "numberOfCorners": 17,
+          "fastestLapDriverId": "bottas",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2021
+        }
+      },
+      "result": {
+        "finishingPosition": null,
+        "gridPosition": 13,
+        "raceTime": "DNF (15)",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "brazilian_2024",
+        "name": "Lenovo Grande Premio de Sao Paulo 2024",
+        "round": 21,
+        "date": "2024-11-03",
+        "circuit": {
+          "circuitId": "interlagos",
+          "name": "Autodromo José Carlos Pace | Interlagos",
+          "country": "Brazil",
+          "city": "Sao Paulo",
+          "length": 4309,
+          "lapRecord": "1:10:540",
+          "firstParticipationYear": 1972,
+          "numberOfCorners": 15,
+          "fastestLapDriverId": "bottas",
+          "fastestLapTeamId": "mercedes",
+          "fastestLapYear": 2018
+        }
+      },
+      "result": {
+        "finishingPosition": 14,
+        "gridPosition": 9,
+        "raceTime": "+50.768",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": {
+        "finishingPosition": 18,
+        "gridPosition": 18,
+        "raceTime": "+56.537",
+        "pointsObtained": 0,
+        "retired": null
+      }
+    },
+    {
+      "race": {
+        "raceId": "las_vegas_2024",
+        "name": "Heineken Silver Las Vegas Grand Prix 2024",
+        "round": 22,
+        "date": "2024-11-24",
+        "circuit": {
+          "circuitId": "vegas",
+          "name": "Las Vegas Strip Circuit",
+          "country": "United States",
+          "city": "Las Vegas",
+          "length": 3853,
+          "lapRecord": "1:35:490",
+          "firstParticipationYear": 2023,
+          "numberOfCorners": 17,
+          "fastestLapDriverId": "piastri",
+          "fastestLapTeamId": "mclaren",
+          "fastestLapYear": 2023
+        }
+      },
+      "result": {
+        "finishingPosition": 11,
+        "gridPosition": 16,
+        "raceTime": "+1:09.195",
+        "pointsObtained": 0,
+        "retired": null
+      },
+      "sprintResult": null
+    },
+    {
+      "race": {
+        "raceId": "qatar_2024",
+        "name": "Qatar Airways Qatar Grand Prix 2024",
+        "round": 23,
+        "date": "2024-12-01",
+        "circuit": {
+          "circuitId": "lusail",
+          "name": "Lusail International Circuit",
+          "country": "Qatar",
+          "city": "Lusail",
+          "length": 5419,
+          "lapRecord": "1:24:319",
+          "firstParticipationYear": 2021,
+          "numberOfCorners": 16,
+          "fastestLapDriverId": "max_verstappen",
+          "fastestLapTeamId": "red_bull",
+          "fastestLapYear": 2023
+        }
+      },
+      "result": {
+        "finishingPosition": 7,
+        "gridPosition": 8,
+        "raceTime": "+19.867",
+        "pointsObtained": 6,
+        "retired": null
+      },
+      "sprintResult": {
+        "finishingPosition": 11,
+        "gridPosition": 11,
+        "raceTime": "+19.204",
+        "pointsObtained": 0,
+        "retired": null
+      }
+    },
+    {
+      "race": {
+        "raceId": "abu_dhabi_2024",
+        "name": "Etihad Airways Abu Dhabi Grand Prix 2024",
+        "round": 24,
+        "date": "2024-12-08",
+        "circuit": {
+          "circuitId": "yas_marina",
+          "name": "Yas Marina Circuit",
+          "country": "United Arab Emirates",
+          "city": "Abu Dhabi",
+          "length": 5281,
+          "lapRecord": "1:26:103",
+          "firstParticipationYear": 2009,
+          "numberOfCorners": 16,
+          "fastestLapDriverId": "max_verstappen",
+          "fastestLapTeamId": "red_bull",
+          "fastestLapYear": 2021
+        }
+      },
+      "result": {
+        "finishingPosition": 9,
+        "gridPosition": 8,
+        "raceTime": "+1:22.373",
+        "pointsObtained": 2,
+        "retired": null
+      },
+      "sprintResult": null
+    }
+  ]
+}

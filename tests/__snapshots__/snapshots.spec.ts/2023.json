@@ -1,0 +1,1314 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/2023",
+  "limit": 30,
+  "offset": 0,
+  "total": 22,
+  "season": 2023,
+  "championship": {
+    "championshipId": "f1_2023",
+    "championshipName": "2023 Formula 1 World Championship",
+    "url": "https://en.wikipedia.org/wiki/2023_Formula_One_World_Championship",
+    "year": 2023
+  },
+  "races": [
+    {
+      "raceId": "Bahrain Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Bahrain Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-03-05",
+          "time": "15:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-03-04",
+          "time": "15:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-03-03",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-03-03",
+          "time": "15:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-03-04",
+          "time": "11:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 1,
+      "url": "https://en.wikipedia.org/wiki/2023_Bahrain_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "bahrain",
+        "circuitName": "Bahrain International Circuit",
+        "country": "Bahrain",
+        "city": "Sakhir",
+        "circuitLength": "5412km",
+        "lapRecord": "1:31:447",
+        "firstParticipationYear": 2004,
+        "corners": 15,
+        "fastestLapDriverId": "de_la_rosa",
+        "fastestLapTeamId": "mclaren",
+        "fastestLapYear": 2005,
+        "url": "http://en.wikipedia.org/wiki/Bahrain_International_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Saudi Arabian Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Saudi Arabian Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-03-19",
+          "time": "17:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-03-18",
+          "time": "17:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-03-17",
+          "time": "13:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-03-17",
+          "time": "17:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-03-18",
+          "time": "13:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 2,
+      "url": "https://en.wikipedia.org/wiki/2023_Saudi_Arabian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "jeddah",
+        "circuitName": "Jeddah Corniche Circuit",
+        "country": "Saudi Arabia",
+        "city": "Jedda",
+        "circuitLength": "6174km",
+        "lapRecord": "1:30:734",
+        "firstParticipationYear": 2021,
+        "corners": 27,
+        "fastestLapDriverId": "hamilton",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2021,
+        "url": "https://en.wikipedia.org/wiki/Jeddah_Corniche_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Australian Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Australian Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-04-02",
+          "time": "05:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-04-01",
+          "time": "05:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-03-31",
+          "time": "01:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-03-31",
+          "time": "05:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-04-01",
+          "time": "01:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 3,
+      "url": "https://en.wikipedia.org/wiki/2023_Australian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "albert_park",
+        "circuitName": "Albert Park Circuit",
+        "country": "Australia",
+        "city": "Melbourne",
+        "circuitLength": "5278km",
+        "lapRecord": "1:19:813",
+        "firstParticipationYear": 1996,
+        "corners": 14,
+        "fastestLapDriverId": "leclerc",
+        "fastestLapTeamId": "ferrari",
+        "fastestLapYear": 2024,
+        "url": "https://en.wikipedia.org/wiki/Albert_Park_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Azerbaijan Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Azerbaijan Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-04-30",
+          "time": "11:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-04-28",
+          "time": "13:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-04-28",
+          "time": "09:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-04-29",
+          "time": "09:30:00Z"
+        },
+        "fp3": {
+          "date": null,
+          "time": null
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": "2023-04-29",
+          "time": "13:30:00Z"
+        }
+      },
+      "laps": null,
+      "round": 4,
+      "url": "https://en.wikipedia.org/wiki/2023_Azerbaijan_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "baku",
+        "circuitName": "Baku City Circuit",
+        "country": "Azerbaijan",
+        "city": "Baku",
+        "circuitLength": "6003km",
+        "lapRecord": "1:43:009",
+        "firstParticipationYear": 2017,
+        "corners": 20,
+        "fastestLapDriverId": "leclerc",
+        "fastestLapTeamId": "ferrari",
+        "fastestLapYear": 2019,
+        "url": "https://en.wikipedia.org/wiki/Baku_City_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Miami Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Miami Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-05-07",
+          "time": "19:30:00Z"
+        },
+        "qualy": {
+          "date": "2023-05-06",
+          "time": "20:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-05-05",
+          "time": "18:00:00Z"
+        },
+        "fp2": {
+          "date": "2023-05-05",
+          "time": "21:30:00Z"
+        },
+        "fp3": {
+          "date": "2023-05-06",
+          "time": "16:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 5,
+      "url": "https://en.wikipedia.org/wiki/2023_Miami_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "miami",
+        "circuitName": "Miami International Autodrome",
+        "country": "United States",
+        "city": "Miami",
+        "circuitLength": "5412km",
+        "lapRecord": "1:29:708",
+        "firstParticipationYear": 2022,
+        "corners": 19,
+        "fastestLapDriverId": "max_verstappen",
+        "fastestLapTeamId": "red_bull",
+        "fastestLapYear": 2023,
+        "url": "https://en.wikipedia.org/wiki/Miami_International_Autodrome"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Monaco Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Monaco Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-05-28",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-05-27",
+          "time": "14:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-05-26",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-05-26",
+          "time": "15:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-05-27",
+          "time": "10:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 6,
+      "url": "https://en.wikipedia.org/wiki/2023_Monaco_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "monaco",
+        "circuitName": "Circuit de Monaco",
+        "country": "Monaco",
+        "city": "Monte Carlo",
+        "circuitLength": "3337km",
+        "lapRecord": "1:12:909",
+        "firstParticipationYear": 1950,
+        "corners": 19,
+        "fastestLapDriverId": "hamilton",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2021,
+        "url": "https://en.wikipedia.org/wiki/Circuit_de_Monaco"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Spanish Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Spanish Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-06-04",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-06-03",
+          "time": "14:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-06-02",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-06-02",
+          "time": "15:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-06-03",
+          "time": "10:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 7,
+      "url": "https://en.wikipedia.org/wiki/2023_Spanish_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "catalunya",
+        "circuitName": "Circuit de Barcelona-Catalunya",
+        "country": "Spain",
+        "city": "Montmeló",
+        "circuitLength": null,
+        "lapRecord": null,
+        "firstParticipationYear": null,
+        "corners": null,
+        "fastestLapDriverId": null,
+        "fastestLapTeamId": null,
+        "fastestLapYear": null,
+        "url": "http://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Canadian Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Canadian Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-06-18",
+          "time": "18:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-06-17",
+          "time": "20:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-06-16",
+          "time": "17:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-06-16",
+          "time": "21:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-06-17",
+          "time": "16:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 8,
+      "url": "https://en.wikipedia.org/wiki/2023_Canadian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "villeneuve",
+        "circuitName": "Circuit Gilles Villeneuve",
+        "country": "Canada",
+        "city": "Montreal",
+        "circuitLength": null,
+        "lapRecord": null,
+        "firstParticipationYear": null,
+        "corners": null,
+        "fastestLapDriverId": null,
+        "fastestLapTeamId": null,
+        "fastestLapYear": null,
+        "url": "http://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Austrian Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Austrian Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-07-02",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-06-30",
+          "time": "15:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-06-30",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-07-01",
+          "time": "10:30:00Z"
+        },
+        "fp3": {
+          "date": null,
+          "time": null
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": "2023-07-01",
+          "time": "14:30:00Z"
+        }
+      },
+      "laps": null,
+      "round": 9,
+      "url": "https://en.wikipedia.org/wiki/2023_Austrian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "red_bull_ring",
+        "circuitName": "Red Bull Ring",
+        "country": "Austria",
+        "city": "Spielberg",
+        "circuitLength": "4318km",
+        "lapRecord": "1:05:619",
+        "firstParticipationYear": 1970,
+        "corners": 10,
+        "fastestLapDriverId": "sainz",
+        "fastestLapTeamId": "mclaren",
+        "fastestLapYear": 2020,
+        "url": "https://en.wikipedia.org/wiki/Red_Bull_Ring"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "British Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "British Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-07-09",
+          "time": "14:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-07-08",
+          "time": "14:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-07-07",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-07-07",
+          "time": "15:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-07-08",
+          "time": "10:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 10,
+      "url": "https://en.wikipedia.org/wiki/2023_British_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "silverstone",
+        "circuitName": "Silverstone Circuit",
+        "country": "Great Britain",
+        "city": "Silverstone",
+        "circuitLength": "5891km",
+        "lapRecord": "1:27:097",
+        "firstParticipationYear": 1950,
+        "corners": 18,
+        "fastestLapDriverId": "max_verstappen",
+        "fastestLapTeamId": "red_bull",
+        "fastestLapYear": 2020,
+        "url": "https://en.wikipedia.org/wiki/Silverstone_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Hungarian Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Hungarian Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-07-23",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-07-22",
+          "time": "14:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-07-21",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-07-21",
+          "time": "15:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-07-22",
+          "time": "10:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 11,
+      "url": "https://en.wikipedia.org/wiki/2023_Hungarian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "hungaroring",
+        "circuitName": "Hungaroring",
+        "country": "Hungary",
+        "city": "Mogyorod",
+        "circuitLength": "4381km",
+        "lapRecord": "1:16:627",
+        "firstParticipationYear": 1986,
+        "corners": 14,
+        "fastestLapDriverId": "hamilton",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2020,
+        "url": "https://en.wikipedia.org/wiki/Hungaroring"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Belgian Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Belgian Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-07-30",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-07-28",
+          "time": "15:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-07-28",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-07-29",
+          "time": "10:30:00Z"
+        },
+        "fp3": {
+          "date": null,
+          "time": null
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": "2023-07-29",
+          "time": "14:30:00Z"
+        }
+      },
+      "laps": null,
+      "round": 12,
+      "url": "https://en.wikipedia.org/wiki/2023_Belgian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "spa",
+        "circuitName": "Circuit de Spa-Francorchamps",
+        "country": "Belgium",
+        "city": "Stavelot",
+        "circuitLength": "7004km",
+        "lapRecord": "1:46:286",
+        "firstParticipationYear": 1950,
+        "corners": 20,
+        "fastestLapDriverId": "bottas",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2018,
+        "url": "https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Dutch Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Dutch Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-08-27",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-08-26",
+          "time": "13:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-08-25",
+          "time": "10:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-08-25",
+          "time": "14:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-08-26",
+          "time": "09:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 13,
+      "url": "https://en.wikipedia.org/wiki/2023_Dutch_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "zandvoort",
+        "circuitName": "Circuit Zandvoort",
+        "country": "Netherlands",
+        "city": "Zandvoort",
+        "circuitLength": "4259km",
+        "lapRecord": "1:11:097",
+        "firstParticipationYear": 1950,
+        "corners": 14,
+        "fastestLapDriverId": "hamilton",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2021,
+        "url": "https://en.wikipedia.org/wiki/Circuit_Zandvoort"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Italian Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Italian Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-09-03",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-09-02",
+          "time": "14:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-09-01",
+          "time": "11:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-09-01",
+          "time": "15:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-09-02",
+          "time": "10:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 14,
+      "url": "https://en.wikipedia.org/wiki/2023_Italian_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "monza",
+        "circuitName": "Autodromo Nazionale Monza",
+        "country": "Italy",
+        "city": "Monza",
+        "circuitLength": "5793km",
+        "lapRecord": "1:21:046",
+        "firstParticipationYear": 1950,
+        "corners": 11,
+        "fastestLapDriverId": "barrichelo",
+        "fastestLapTeamId": "ferrari",
+        "fastestLapYear": 2004,
+        "url": "https://en.wikipedia.org/wiki/Monza_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Singapore Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Singapore Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-09-17",
+          "time": "12:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-09-16",
+          "time": "13:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-09-15",
+          "time": "09:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-09-15",
+          "time": "13:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-09-16",
+          "time": "09:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 15,
+      "url": "https://en.wikipedia.org/wiki/2023_Singapore_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "marina_bay",
+        "circuitName": "Marina Bay Street Circuit",
+        "country": "Singapore",
+        "city": "Singapore",
+        "circuitLength": "4940km",
+        "lapRecord": "1:35:867",
+        "firstParticipationYear": 2008,
+        "corners": 19,
+        "fastestLapDriverId": "hamilton",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2023,
+        "url": "https://en.wikipedia.org/wiki/Marina_Bay_Street_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Japanese Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Japanese Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-09-24",
+          "time": "05:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-09-23",
+          "time": "06:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-09-22",
+          "time": "02:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-09-22",
+          "time": "06:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-09-23",
+          "time": "02:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 16,
+      "url": "https://en.wikipedia.org/wiki/2023_Japanese_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "suzuka",
+        "circuitName": "Suzuka International Circuit",
+        "country": "Japan",
+        "city": "Suzuka",
+        "circuitLength": "5807km",
+        "lapRecord": "1:30:983",
+        "firstParticipationYear": 1987,
+        "corners": 18,
+        "fastestLapDriverId": "hamilton",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2019,
+        "url": "https://en.wikipedia.org/wiki/Suzuka_International_Racing_Course"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Qatar Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Qatar Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-10-08",
+          "time": "17:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-10-06",
+          "time": "17:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-10-06",
+          "time": "13:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-10-07",
+          "time": "13:00:00Z"
+        },
+        "fp3": {
+          "date": null,
+          "time": null
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": "2023-10-07",
+          "time": "17:30:00Z"
+        }
+      },
+      "laps": null,
+      "round": 17,
+      "url": "https://en.wikipedia.org/wiki/2023_Qatar_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "lusail",
+        "circuitName": "Lusail International Circuit",
+        "country": "Qatar",
+        "city": "Lusail",
+        "circuitLength": "5419km",
+        "lapRecord": "1:24:319",
+        "firstParticipationYear": 2021,
+        "corners": 16,
+        "fastestLapDriverId": "max_verstappen",
+        "fastestLapTeamId": "red_bull",
+        "fastestLapYear": 2023,
+        "url": "https://en.wikipedia.org/wiki/Lusail_International_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "United States Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "United States Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-10-22",
+          "time": "19:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-10-20",
+          "time": "21:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-10-20",
+          "time": "17:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-10-21",
+          "time": "18:00:00Z"
+        },
+        "fp3": {
+          "date": null,
+          "time": null
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": "2023-10-21",
+          "time": "22:00:00Z"
+        }
+      },
+      "laps": null,
+      "round": 18,
+      "url": "https://en.wikipedia.org/wiki/2023_United_States_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "americas",
+        "circuitName": "Circuit of the Americas",
+        "country": "USA",
+        "city": "Austin",
+        "circuitLength": null,
+        "lapRecord": null,
+        "firstParticipationYear": null,
+        "corners": null,
+        "fastestLapDriverId": null,
+        "fastestLapTeamId": null,
+        "fastestLapYear": null,
+        "url": "http://en.wikipedia.org/wiki/Circuit_of_the_Americas"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Mexico City Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Mexico City Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-10-29",
+          "time": "20:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-10-28",
+          "time": "21:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-10-27",
+          "time": "18:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-10-27",
+          "time": "22:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-10-28",
+          "time": "17:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 19,
+      "url": "https://en.wikipedia.org/wiki/2023_Mexico_City_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "rodriguez",
+        "circuitName": "Autódromo Hermanos Rodríguez",
+        "country": "Mexico",
+        "city": "Mexico City",
+        "circuitLength": null,
+        "lapRecord": null,
+        "firstParticipationYear": null,
+        "corners": null,
+        "fastestLapDriverId": null,
+        "fastestLapTeamId": null,
+        "fastestLapYear": null,
+        "url": "http://en.wikipedia.org/wiki/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "São Paulo Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "São Paulo Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-11-05",
+          "time": "17:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-11-03",
+          "time": "18:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-11-03",
+          "time": "14:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-11-04",
+          "time": "14:30:00Z"
+        },
+        "fp3": {
+          "date": null,
+          "time": null
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": "2023-11-04",
+          "time": "18:30:00Z"
+        }
+      },
+      "laps": null,
+      "round": 20,
+      "url": "https://en.wikipedia.org/wiki/2023_S%C3%A3o_Paulo_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "interlagos",
+        "circuitName": "Autodromo José Carlos Pace | Interlagos",
+        "country": "Brazil",
+        "city": "Sao Paulo",
+        "circuitLength": "4309km",
+        "lapRecord": "1:10:540",
+        "firstParticipationYear": 1972,
+        "corners": 15,
+        "fastestLapDriverId": "bottas",
+        "fastestLapTeamId": "mercedes",
+        "fastestLapYear": 2018,
+        "url": "https://en.wikipedia.org/wiki/Interlagos_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Las Vegas Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Las Vegas Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-11-19",
+          "time": "06:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-11-17",
+          "time": "08:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-11-16",
+          "time": "04:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-11-16",
+          "time": "08:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-11-17",
+          "time": "04:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 21,
+      "url": "https://en.wikipedia.org/wiki/2023_Las_Vegas_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "vegas",
+        "circuitName": "Las Vegas Strip Circuit",
+        "country": "United States",
+        "city": "Las Vegas",
+        "circuitLength": "3853km",
+        "lapRecord": "1:35:490",
+        "firstParticipationYear": 2023,
+        "corners": 17,
+        "fastestLapDriverId": "piastri",
+        "fastestLapTeamId": "mclaren",
+        "fastestLapYear": 2023,
+        "url": "https://en.wikipedia.org/wiki/Las_Vegas_Strip_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    },
+    {
+      "raceId": "Abu Dhabi Grand Prix_2023",
+      "championshipId": "f1_2023",
+      "raceName": "Abu Dhabi Grand Prix",
+      "schedule": {
+        "race": {
+          "date": "2023-11-26",
+          "time": "13:00:00Z"
+        },
+        "qualy": {
+          "date": "2023-11-25",
+          "time": "14:00:00Z"
+        },
+        "fp1": {
+          "date": "2023-11-24",
+          "time": "09:30:00Z"
+        },
+        "fp2": {
+          "date": "2023-11-24",
+          "time": "13:00:00Z"
+        },
+        "fp3": {
+          "date": "2023-11-25",
+          "time": "10:30:00Z"
+        },
+        "sprintQualy": {
+          "date": null,
+          "time": null
+        },
+        "sprintRace": {
+          "date": null,
+          "time": null
+        }
+      },
+      "laps": null,
+      "round": 22,
+      "url": "https://en.wikipedia.org/wiki/2023_Abu_Dhabi_Grand_Prix",
+      "fast_lap": {
+        "fast_lap": null,
+        "fast_lap_driver_id": null,
+        "fast_lap_team_id": null
+      },
+      "circuit": {
+        "circuitId": "yas_marina",
+        "circuitName": "Yas Marina Circuit",
+        "country": "United Arab Emirates",
+        "city": "Abu Dhabi",
+        "circuitLength": "5281km",
+        "lapRecord": "1:26:103",
+        "firstParticipationYear": 2009,
+        "corners": 16,
+        "fastestLapDriverId": "max_verstappen",
+        "fastestLapTeamId": "red_bull",
+        "fastestLapYear": 2021,
+        "url": "https://en.wikipedia.org/wiki/Yas_Marina_Circuit"
+      },
+      "winner": null,
+      "teamWinner": null
+    }
+  ]
+}

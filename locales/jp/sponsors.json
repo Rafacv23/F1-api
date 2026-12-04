@@ -1,0 +1,21 @@
+{
+  "title": "スポンサー",
+  "invite": "スポンサーはまだいません。あなたのロゴをここに掲載できます。",
+  "cta": "スポンサーになる",
+  "tiers-title": "スポンサー枠",
+  "per-month": "月額",
+  "tiers": {
+    "supporter": {
+      "name": "サポーター",
+      "description": "GitHub Sponsors ページにあなたの名前を掲載します。"
+    },
+    "backer": {
+      "name": "バッカー",
+      "description": "README にあなたのロゴを掲載します。"
+    },
+    "partner": {
+      "name": "パートナー",
+      "description": "ランディングページ、ドキュメント、README にあなたのロゴを掲載します。"
+    }
+  }
+}

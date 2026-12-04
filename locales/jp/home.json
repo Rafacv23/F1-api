@@ -2,5 +2,57 @@
   "subtitle": "あなたの無料 F1 API。開発の準備が整いました。",
   "light": "ライト",
   "dark": "ダーク",
-  "system": "システム"
+  "system": "システム",
+  "hero": {
+    "badge": "無料・オープンソース・APIキー不要",
+    "docs": "ドキュメントを読む",
+    "github": "GitHub でスター"
+  },
+  "race": {
+    "updated": "{{race}} の後にデータを更新しました",
+    "cta": "結果を見る",
+    "dismiss": "閉じる"
+  },
+  "stats": {
+    "title": "実際のプロジェクトで使われています",
+    "subtitle": "API のトラフィックを毎月手動で更新しています。",
+    "period": "最終更新: {{date}}",
+    "requestsPerMonth": "月間リクエスト数",
+    "rowsReadPerDay": "1日あたりの読み取り行数",
+    "activeDevelopers": "開発中のデベロッパー",
+    "countries": "利用されている国"
+  },
+  "features": {
+    "title": "すべてを1リクエストで",
+    "subtitle": "1950年以降の全シーズン、週末の全セッション、全選手権をプレーンな JSON で。",
+    "items": {
+      "free": {
+        "title": "無料でオープンソース",
+        "description": "MIT ライセンス。キーも上限も追跡もありません。"
+      },
+      "fast": {
+        "title": "デフォルトで高速",
+        "description": "CDN キャッシュで過去シーズンも高速に取得できます。"
+      },
+      "history": {
+        "title": "完全な履歴",
+        "description": "1950年以降のドライバー、チーム、サーキット、結果、選手権。"
+      },
+      "weekend": {
+        "title": "週末のすべて",
+        "description": "フリー走行、予選、スプリント、決勝に対応し、タイムゾーンも指定できます。"
+      }
+    }
+  },
+  "quickstart": {
+    "title": "数秒で開始",
+    "subtitle": "SDK は不要です。1回のリクエストで今シーズンを取得できます。",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "endpoint": "ブラウザで開く"
+  },
+  "sponsor": {
+    "title": "API を無料のままに",
+    "subtitle": "スポンサーはデータベースとサーバーの費用を支え、ドキュメントを見るすべての開発者にあなたのロゴを届けます。"
+  }
 }

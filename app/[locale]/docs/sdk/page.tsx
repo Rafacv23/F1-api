@@ -1,7 +1,8 @@
 import ArrayBread from "@/components/ArrayBread"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ArrowLeft, ArrowRight, Download, Github } from "lucide-react"
+import { ArrowLeft, ArrowRight, Download } from "lucide-react"
+import { FaGithub } from "react-icons/fa"
 import Link from "next/link"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -32,7 +33,7 @@ const drivers = await f1Api.getDrivers()
 
 export default function SDKPage() {
   return (
-    <main className="max-w-3xl mt-32 mx-auto p-6 flex flex-col space-y-8">
+    <main className="max-w-3xl mx-auto p-6 flex flex-col space-y-8">
       <ArrayBread
         items={[
           { label: "Docs", link: "/docs" },
@@ -52,19 +53,19 @@ export default function SDKPage() {
         <Link
           className={buttonVariants({
             variant: "outline",
-            className: "flex gap-2",
+            className: "gap-2",
           })}
           target="_blank"
           rel="noreferrer"
           href={`https://github.com/Rafacv23/f1api-sdk`}
         >
-          <Github size={16} />
+          <FaGithub size={16} />
           GitHub
         </Link>
         <Link
           className={buttonVariants({
             variant: "outline",
-            className: "flex gap-2",
+            className: "gap-2",
           })}
           target="_blank"
           rel="noreferrer"

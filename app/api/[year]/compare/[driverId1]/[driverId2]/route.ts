@@ -1,10 +1,7 @@
 import { db } from "@/db"
 import { driverClassifications, drivers } from "@/db/migrations/schema"
-import { SITE_URL } from "@/lib/constants"
-import { BaseApiResponse } from "@/lib/definitions"
-import { executeQuery } from "@/lib/executeQuery"
-import { apiNotFound } from "@/lib/utils"
-import { and, eq, or } from "drizzle-orm"
+import { apiNotFound, apiResponse, formatDriver } from "@/lib/utils"
+import { and, eq, or, sql } from "drizzle-orm"
 import { NextResponse } from "next/server"
 
 export const revalidate = 600
@@ -39,31 +36,11 @@ export interface ProcessedComparison {
   bestGridPosition: DriverStats
   dnfs: DriverStats
 }
-interface ApiResponse extends BaseApiResponse {
-  season: number | string
-  championshipId: string
-  drivers: DriverInfo[]
-  comparison: ProcessedComparison
-}
-
-type DriverInfo = {
-  driverId1?: string
-  driverId2?: string
-  name: string
-  surname: string
-  nationality: string
-  birthday: string
-  number: number | null
-  shortName: string | null
-  url: string | null
-  teamId: string | null
-}
-
 export async function GET(request: Request, context: any) {
   try {
-    const { year, driverId1, driverId2 } = context.params
+    const { year, driverId1, driverId2 } = await context.params
 
-    const sql = `
+    const comparisonQuery = sql`
     SELECT
       COUNT(r1.Race_ID) AS Total_Races,
       SUM(CASE WHEN r1.Grid_Position < r2.Grid_Position THEN 1 ELSE 0 END) AS Driver1_BetterQualifying,
@@ -83,10 +60,10 @@ export async function GET(request: Request, context: any) {
       SUM(CASE WHEN r1.Retired IS NOT NULL AND TRIM(r1.Retired) <> '' THEN 1 ELSE 0 END) AS Driver1_DNFs,
       SUM(CASE WHEN r2.Retired IS NOT NULL AND TRIM(r2.Retired) <> '' THEN 1 ELSE 0 END) AS Driver2_DNFs
     FROM Results r1
-    JOIN Results r2 ON r1.Race_ID = r2.Race_ID AND r2.Driver_ID = ?
+    JOIN Results r2 ON r1.Race_ID = r2.Race_ID AND r2.Driver_ID = ${driverId1}
     JOIN Races rr ON rr.Race_ID = r1.Race_ID
-    WHERE r1.Driver_ID = ?
-      AND rr.Championship_ID = ?;
+    WHERE r1.Driver_ID = ${driverId2}
+      AND rr.Championship_ID = ${`f1_${year}`};
     `
 
     const driversPointsData = await db
@@ -104,49 +81,33 @@ export async function GET(request: Request, context: any) {
       )
       .limit(2)
 
-    const data = await executeQuery(sql, [driverId1, driverId2, `f1_${year}`])
-
-    if (data.length === 0) {
+    // Both drivers must be classified in this championship.
+    if (driversPointsData.length < 2) {
       return apiNotFound(
         request,
         "No results found for this drivers. Try with others, or other year."
       )
     }
 
-    const result = data[0]
+    // Rows come back in DB order; [0]/[1] below must match driverId1/driverId2.
+    if (driversPointsData[0].Driver_Classifications.driverId !== driverId1) {
+      driversPointsData.reverse()
+    }
 
-    const pointsMap = new Map<string, number>()
-    driversPointsData.forEach((entry: any) => {
-      pointsMap.set(entry.driverId, entry.points)
-    })
+    const result: any = (await db.run(comparisonQuery)).rows[0]
 
     const driver1Points = driversPointsData[0].Driver_Classifications.points
     const driver2Points = driversPointsData[1].Driver_Classifications.points
 
-    const driversInfo = [
-      {
-        driverId1: driverId1,
-        name: driversPointsData[0].Drivers.name,
-        surname: driversPointsData[0].Drivers.surname,
-        nationality: driversPointsData[0].Drivers.nationality,
-        birthday: driversPointsData[0].Drivers.birthday,
-        number: driversPointsData[0].Drivers.number,
-        shortName: driversPointsData[0].Drivers.shortName,
-        url: driversPointsData[0].Drivers.url,
-        teamId: driversPointsData[0].Driver_Classifications.teamId,
-      },
-      {
-        driverId2: driverId2,
-        name: driversPointsData[1].Drivers.name,
-        surname: driversPointsData[1].Drivers.surname,
-        nationality: driversPointsData[1].Drivers.nationality,
-        birthday: driversPointsData[1].Drivers.birthday,
-        number: driversPointsData[1].Drivers.number,
-        shortName: driversPointsData[1].Drivers.shortName,
-        url: driversPointsData[1].Drivers.url,
-        teamId: driversPointsData[1].Driver_Classifications.teamId,
-      },
-    ]
+    // Output key is `driverId1`/`driverId2` instead of `driverId`.
+    const driversInfo = driversPointsData.map((row, i) => {
+      const { driverId, ...driver } = formatDriver(row.Drivers)
+      return {
+        [`driverId${i + 1}`]: driverId,
+        ...driver,
+        teamId: row.Driver_Classifications.teamId,
+      }
+    })
 
     const processedData: ProcessedComparison = {
       totalRaces: result.Total_Races,
@@ -198,20 +159,11 @@ export async function GET(request: Request, context: any) {
       },
     }
 
-    const response: ApiResponse = {
-      api: SITE_URL,
-      url: request.url,
+    return apiResponse(request, {
       season: parseInt(year),
       championshipId: `f1_${year}`,
       drivers: driversInfo,
       comparison: processedData,
-    }
-
-    return NextResponse.json(response, {
-      headers: {
-        "Cache-Control": "public, max-age=600, stale-while-revalidate=60",
-      },
-      status: 200,
     })
   } catch (error) {
     console.log(error)

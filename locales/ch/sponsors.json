@@ -1,0 +1,21 @@
+{
+  "title": "赞助商",
+  "invite": "还没有赞助商。这里可以展示你的标志。",
+  "cta": "成为赞助商",
+  "tiers-title": "赞助等级",
+  "per-month": "每月",
+  "tiers": {
+    "supporter": {
+      "name": "支持者",
+      "description": "在 GitHub Sponsors 页面展示你的名字。"
+    },
+    "backer": {
+      "name": "赞助者",
+      "description": "在 README 中展示你的标志。"
+    },
+    "partner": {
+      "name": "合作伙伴",
+      "description": "在首页、文档和 README 中展示你的标志。"
+    }
+  }
+}

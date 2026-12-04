@@ -1,0 +1,21 @@
+{
+  "title": "Sponsors",
+  "invite": "No sponsors yet. Your logo could be here.",
+  "cta": "Become a sponsor",
+  "tiers-title": "Sponsorship tiers",
+  "per-month": "per month",
+  "tiers": {
+    "supporter": {
+      "name": "Supporter",
+      "description": "Your name on the GitHub Sponsors page."
+    },
+    "backer": {
+      "name": "Backer",
+      "description": "Your logo in the README."
+    },
+    "partner": {
+      "name": "Partner",
+      "description": "Your logo on the landing page, in the documentation and in the README."
+    }
+  }
+}

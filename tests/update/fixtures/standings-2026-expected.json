@@ -1,0 +1,222 @@
+{
+  "drivers": [
+    {
+      "Driver_ID": "antonelli",
+      "Points": 427,
+      "Position": 1,
+      "wins": 10
+    },
+    {
+      "Driver_ID": "max_verstappen",
+      "Points": 316,
+      "Position": 2,
+      "wins": 4
+    },
+    {
+      "Driver_ID": "russell",
+      "Points": 282,
+      "Position": 3,
+      "wins": 3
+    },
+    {
+      "Driver_ID": "hamilton",
+      "Points": 275,
+      "Position": 4,
+      "wins": 1
+    },
+    {
+      "Driver_ID": "norris",
+      "Points": 274,
+      "Position": 5,
+      "wins": 3
+    },
+    {
+      "Driver_ID": "leclerc",
+      "Points": 256,
+      "Position": 6,
+      "wins": 1
+    },
+    {
+      "Driver_ID": "piastri",
+      "Points": 182,
+      "Position": 7,
+      "wins": null
+    },
+    {
+      "Driver_ID": "hadjar",
+      "Points": 126,
+      "Position": 8,
+      "wins": null
+    },
+    {
+      "Driver_ID": "lawson",
+      "Points": 91,
+      "Position": 9,
+      "wins": null
+    },
+    {
+      "Driver_ID": "gasly",
+      "Points": 52,
+      "Position": 10,
+      "wins": null
+    },
+    {
+      "Driver_ID": "lindblad",
+      "Points": 38,
+      "Position": 11,
+      "wins": null
+    },
+    {
+      "Driver_ID": "colapinto",
+      "Points": 35,
+      "Position": 12,
+      "wins": null
+    },
+    {
+      "Driver_ID": "bearman",
+      "Points": 23,
+      "Position": 13,
+      "wins": null
+    },
+    {
+      "Driver_ID": "bortoleto",
+      "Points": 15,
+      "Position": 14,
+      "wins": null
+    },
+    {
+      "Driver_ID": "hulkenberg",
+      "Points": 14,
+      "Position": 15,
+      "wins": null
+    },
+    {
+      "Driver_ID": "sainz",
+      "Points": 11,
+      "Position": 16,
+      "wins": null
+    },
+    {
+      "Driver_ID": "ocon",
+      "Points": 7,
+      "Position": 17,
+      "wins": null
+    },
+    {
+      "Driver_ID": "alonso",
+      "Points": 7,
+      "Position": 18,
+      "wins": null
+    },
+    {
+      "Driver_ID": "albon",
+      "Points": 5,
+      "Position": 19,
+      "wins": null
+    },
+    {
+      "Driver_ID": "tsunoda",
+      "Points": 1,
+      "Position": 20,
+      "wins": null
+    },
+    {
+      "Driver_ID": "hirakawa",
+      "Points": 1,
+      "Position": 21,
+      "wins": null
+    },
+    {
+      "Driver_ID": "stroll",
+      "Points": 0,
+      "Position": 22,
+      "wins": null
+    },
+    {
+      "Driver_ID": "bottas",
+      "Points": 0,
+      "Position": 23,
+      "wins": null
+    },
+    {
+      "Driver_ID": "perez",
+      "Points": 0,
+      "Position": 24,
+      "wins": null
+    },
+    {
+      "Driver_ID": "camara",
+      "Points": 0,
+      "Position": 25,
+      "wins": null
+    }
+  ],
+  "constructors": [
+    {
+      "Team_ID": "mercedes",
+      "Points": 709,
+      "Position": 1,
+      "wins": 13
+    },
+    {
+      "Team_ID": "ferrari",
+      "Points": 531,
+      "Position": 2,
+      "wins": 2
+    },
+    {
+      "Team_ID": "red_bull",
+      "Points": 456,
+      "Position": 3,
+      "wins": 4
+    },
+    {
+      "Team_ID": "mclaren",
+      "Points": 456,
+      "Position": 4,
+      "wins": 3
+    },
+    {
+      "Team_ID": "rb",
+      "Points": 116,
+      "Position": 5,
+      "wins": null
+    },
+    {
+      "Team_ID": "alpine",
+      "Points": 87,
+      "Position": 6,
+      "wins": null
+    },
+    {
+      "Team_ID": "haas",
+      "Points": 31,
+      "Position": 7,
+      "wins": null
+    },
+    {
+      "Team_ID": "audi",
+      "Points": 29,
+      "Position": 8,
+      "wins": null
+    },
+    {
+      "Team_ID": "williams",
+      "Points": 16,
+      "Position": 9,
+      "wins": null
+    },
+    {
+      "Team_ID": "aston_martin",
+      "Points": 7,
+      "Position": 10,
+      "wins": null
+    },
+    {
+      "Team_ID": "cadillac",
+      "Points": 0,
+      "Position": 11,
+      "wins": null
+    }
+  ]
+}

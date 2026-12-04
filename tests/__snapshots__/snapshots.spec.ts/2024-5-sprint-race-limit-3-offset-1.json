@@ -1,0 +1,113 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/2024/5/sprint/race?limit=3&offset=1",
+  "limit": 3,
+  "offset": 1,
+  "total": 3,
+  "season": 2024,
+  "races": {
+    "round": 5,
+    "date": "2024-04-20",
+    "time": "04:00:00Z",
+    "url": "https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix",
+    "raceId": "china_2024",
+    "raceName": "Lenovo Chinese Grand Prix 2024",
+    "circuit": {
+      "circuitId": "shanghai",
+      "circuitName": "Shanghai International Circuit",
+      "country": "China",
+      "city": "Shanghai",
+      "circuitLength": "5451km",
+      "corners": 16,
+      "firstParticipationYear": 2004,
+      "lapRecord": "1:32:238",
+      "fastestLapDriverId": "michael_schumacher",
+      "fastestLapTeamId": "ferrari",
+      "fastestLapYear": 2004,
+      "url": "http://en.wikipedia.org/wiki/Shanghai_International_Circuit"
+    },
+    "results": [
+      {
+        "sprintRaceId": 5,
+        "driverId": "hamilton",
+        "teamId": "mercedes",
+        "position": 2,
+        "gridPosition": 2,
+        "points": 7,
+        "driver": {
+          "driverId": "hamilton",
+          "number": 44,
+          "name": "Lewis",
+          "surname": "Hamilton",
+          "shortName": "HAM",
+          "url": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+          "nationality": "Great Britain",
+          "birthday": "07/01/1985"
+        },
+        "team": {
+          "teamId": "mercedes",
+          "teamName": "Mercedes Formula 1 Team",
+          "teamNationality": "Germany",
+          "firstAppearance": 1954,
+          "constructorsChampionships": 8,
+          "driversChampionships": 9,
+          "url": "https://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
+        }
+      },
+      {
+        "sprintRaceId": 4,
+        "driverId": "perez",
+        "teamId": "red_bull",
+        "position": 3,
+        "gridPosition": 6,
+        "points": 6,
+        "driver": {
+          "driverId": "perez",
+          "number": 11,
+          "name": "Sergio",
+          "surname": "Pérez",
+          "shortName": "PER",
+          "url": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez",
+          "nationality": "Mexico",
+          "birthday": "1990-01-26"
+        },
+        "team": {
+          "teamId": "red_bull",
+          "teamName": "Red Bull Racing",
+          "teamNationality": "Austria",
+          "firstAppearance": 2005,
+          "constructorsChampionships": 6,
+          "driversChampionships": 8,
+          "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
+        }
+      },
+      {
+        "sprintRaceId": 19,
+        "driverId": "leclerc",
+        "teamId": "ferrari",
+        "position": 4,
+        "gridPosition": 7,
+        "points": 5,
+        "driver": {
+          "driverId": "leclerc",
+          "number": 16,
+          "name": "Charles",
+          "surname": "Leclerc",
+          "shortName": "LEC",
+          "url": "https://en.wikipedia.org/wiki/Charles_Leclerc",
+          "nationality": "Monaco",
+          "birthday": "16/10/1997"
+        },
+        "team": {
+          "teamId": "ferrari",
+          "teamName": "Scuderia Ferrari",
+          "teamNationality": "Italy",
+          "firstAppearance": 1950,
+          "constructorsChampionships": 16,
+          "driversChampionships": 15,
+          "url": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+        }
+      }
+    ]
+  }
+}

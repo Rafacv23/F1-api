@@ -1,0 +1,54 @@
+{
+  "api": "https://f1api.dev",
+  "url": "/api/teams?limit=5&offset=20",
+  "limit": 5,
+  "offset": 20,
+  "total": 5,
+  "teams": [
+    {
+      "teamId": "boro",
+      "teamName": "Boro",
+      "teamNationality": "Dutch",
+      "firstAppearance": null,
+      "constructorsChampionships": null,
+      "driversChampionships": null,
+      "url": "http://en.wikipedia.org/wiki/Boro_(Formula_One)"
+    },
+    {
+      "teamId": "brabham",
+      "teamName": "Brabham",
+      "teamNationality": "British",
+      "firstAppearance": null,
+      "constructorsChampionships": null,
+      "driversChampionships": null,
+      "url": "http://en.wikipedia.org/wiki/Brabham"
+    },
+    {
+      "teamId": "brabham-alfa_romeo",
+      "teamName": "Brabham-Alfa Romeo",
+      "teamNationality": "British",
+      "firstAppearance": null,
+      "constructorsChampionships": null,
+      "driversChampionships": null,
+      "url": "http://en.wikipedia.org/wiki/Brabham"
+    },
+    {
+      "teamId": "brabham-brm",
+      "teamName": "Brabham-BRM",
+      "teamNationality": "British",
+      "firstAppearance": null,
+      "constructorsChampionships": null,
+      "driversChampionships": null,
+      "url": "http://en.wikipedia.org/wiki/Brabham"
+    },
+    {
+      "teamId": "brabham-climax",
+      "teamName": "Brabham-Climax",
+      "teamNationality": "British",
+      "firstAppearance": null,
+      "constructorsChampionships": null,
+      "driversChampionships": null,
+      "url": "http://en.wikipedia.org/wiki/Brabham"
+    }
+  ]
+}

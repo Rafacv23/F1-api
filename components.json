@@ -4,8 +4,8 @@
   "rsc": true,
   "tsx": true,
   "tailwind": {
-    "config": "tailwind.config.ts",
-    "css": "app/globals.css",
+    "config": "",
+    "css": "app/[locale]/globals.css",
     "baseColor": "slate",
     "cssVariables": true,
     "prefix": ""

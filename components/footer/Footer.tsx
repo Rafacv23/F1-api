@@ -13,7 +13,7 @@ export default async function Footer({ locale }: { locale: string }) {
 
   return (
     <footer className=" border-t-2 border-f1">
-      <div className="mx-auto max-w-screen-xl space-y-8 px-4 py-16 sm:px-6 lg:space-y-16 lg:px-8">
+      <div className="mx-auto max-w-(--breakpoint-xl) space-y-8 px-4 py-16 sm:px-6 lg:space-y-16 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div>
             <div className=" flex gap-2 items-center">
@@ -57,6 +57,12 @@ export default async function Footer({ locale }: { locale: string }) {
         </div>
         <p className="text-xs text-gray-500 dark:text-gray-400 flex gap-2 items-center">
           Made with <FaHeart /> by Rafa Canosa.
+        </p>
+        <p className="text-xs text-gray-500 dark:text-gray-400">
+          This website is unofficial and is not associated in any way with the
+          Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE
+          WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of
+          Formula One Licensing B.V.
         </p>
       </div>
     </footer>

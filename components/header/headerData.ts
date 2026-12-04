@@ -2,13 +2,13 @@ import {
   Braces,
   CircleHelp,
   Download,
-  Github,
   Laptop,
   Moon,
   Radio,
   StickyNote,
   Sun,
 } from "lucide-react"
+import { FaGithub } from "react-icons/fa"
 import React from "react"
 
 type Button = {
@@ -48,12 +48,12 @@ const searchOptions: SearchOption[] = [
   {
     group: "Endpoints",
     links: [
-      { label: "Drivers", href: "/docs/introduction", icon: Braces },
-      { label: "Teams", href: "/docs/endpoints", icon: Braces },
-      { label: "Seasons", href: "/docs/seasons", icon: Braces },
-      { label: "Races", href: "/docs/races", icon: Braces },
-      { label: "Standings", href: "/docs/standings", icon: Braces },
-      { label: "Circuits", href: "/docs/circuits", icon: Braces },
+      { label: "Drivers", href: "/docs#tag/drivers", icon: Braces },
+      { label: "Teams", href: "/docs#tag/teams", icon: Braces },
+      { label: "Seasons", href: "/docs#tag/seasons", icon: Braces },
+      { label: "Races", href: "/docs#tag/races", icon: Braces },
+      { label: "Standings", href: "/docs#tag/standings", icon: Braces },
+      { label: "Circuits", href: "/docs#tag/circuits", icon: Braces },
     ],
   },
   {
@@ -62,7 +62,7 @@ const searchOptions: SearchOption[] = [
       {
         label: "GitHub",
         href: "https://github.com/rafacv23/f1-api",
-        icon: Github,
+        icon: FaGithub,
       },
       {
         label: "NPM",

@@ -11,11 +11,12 @@ import { BackBtn } from "@/components/buttons/BackBtn"
 import ContactForm from "@/components/ContactForm"
 import ArrayBread from "@/components/ArrayBread"
 
-export default async function ContactPage({
-  params,
-}: {
-  params: { locale: string }
-}) {
+export default async function ContactPage(
+  props: {
+    params: Promise<{ locale: string }>
+  }
+) {
+  const params = await props.params
   const { t } = await initTranslations(params.locale, ["contact"])
 
   const contactWays = [
@@ -48,8 +49,8 @@ export default async function ContactPage({
       description: t("support-description"),
       links: [
         {
-          link: "https://ko-fi.com/rafacanosa",
-          linkTitle: "Buy me a coffee",
+          link: "https://github.com/sponsors/Rafacv23",
+          linkTitle: "GitHub Sponsors",
         },
       ],
     },
@@ -58,7 +59,7 @@ export default async function ContactPage({
   return (
     <main className="max-w-5xl mx-auto p-6 mt-44 md:mt-28 mb-20 md:mb-0 flex flex-col justify-center items-center">
       <section>
-        <div className="max-w-screen-lg mx-auto">
+        <div className="max-w-(--breakpoint-lg) mx-auto">
           <h1 className="text-3xl font-bold mb-4">{t("title")}</h1>
           <ArrayBread
             locale={params.locale}

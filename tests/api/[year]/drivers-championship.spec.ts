@@ -15,7 +15,7 @@ test.describe("GET /api/[year]/drivers-championship", async () => {
       limit: expect.any(Number),
       offset: expect.any(Number),
       total: expect.any(Number),
-      season: expect.any(String),
+      season: expect.any(Number),
       championshipId: expect.any(String),
       drivers_championship: expect.any(Array),
     })
@@ -47,10 +47,4 @@ test.describe("GET /api/[year]/drivers-championship", async () => {
       status: 404,
     })
   })
-
-  // test("should handle server errors gracefully", async ({ request }) => {
-  //   // Simula un caso donde el endpoint lanza un error, por ejemplo, manipulando datos inválidos o desconectando la DB
-  //   const response = await request.get(`/api/circuitsinvalida`)
-  //   expect(response.status()).toBe(500)
-  // })
 })

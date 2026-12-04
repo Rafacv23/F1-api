@@ -2,5 +2,57 @@
   "subtitle": "La tua API F1 gratuita. Pronta per lo sviluppo.",
   "light": "Chiaro",
   "dark": "Scuro",
-  "system": "Sistema"
+  "system": "Sistema",
+  "hero": {
+    "badge": "Gratuita, open source e senza chiave API",
+    "docs": "Leggi la documentazione",
+    "github": "Stella su GitHub"
+  },
+  "race": {
+    "updated": "Dati aggiornati dopo il {{race}}",
+    "cta": "Vedi i risultati",
+    "dismiss": "Chiudi"
+  },
+  "stats": {
+    "title": "Usata da progetti reali",
+    "subtitle": "Uno sguardo al traffico dell'API, aggiornato a mano ogni mese.",
+    "period": "Ultimo aggiornamento: {{date}}",
+    "requestsPerMonth": "Richieste al mese",
+    "rowsReadPerDay": "Righe lette al giorno",
+    "activeDevelopers": "Sviluppatori al lavoro",
+    "countries": "Paesi raggiunti"
+  },
+  "features": {
+    "title": "Tutto con una richiesta",
+    "subtitle": "Ogni stagione dal 1950, ogni sessione del weekend e ogni campionato, in JSON puro.",
+    "items": {
+      "free": {
+        "title": "Gratuita e open source",
+        "description": "Licenza MIT. Nessuna chiave, nessun limite e nessun tracciamento."
+      },
+      "fast": {
+        "title": "Veloce per impostazione predefinita",
+        "description": "La cache CDN mantiene veloci le stagioni storiche."
+      },
+      "history": {
+        "title": "Storia completa",
+        "description": "Piloti, team, circuiti, risultati e campionati dal 1950."
+      },
+      "weekend": {
+        "title": "Tutto il weekend",
+        "description": "Prove, qualifiche, sprint e gara, con supporto ai fusi orari."
+      }
+    }
+  },
+  "quickstart": {
+    "title": "Inizia in pochi secondi",
+    "subtitle": "Nessun SDK richiesto. Una richiesta restituisce la stagione in corso.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "endpoint": "Apri nel browser"
+  },
+  "sponsor": {
+    "title": "Mantieni l'API gratuita",
+    "subtitle": "La sponsorizzazione paga database e server e mostra il tuo logo a ogni sviluppatore che usa la documentazione."
+  }
 }

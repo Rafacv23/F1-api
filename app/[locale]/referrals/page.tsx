@@ -11,11 +11,12 @@ import ReferralsList from "@/components/ReferralsList"
 import initTranslations from "@/app/i18n"
 import { BackBtn } from "@/components/buttons/BackBtn"
 
-export default async function Referral({
-  params,
-}: {
-  params: { locale: string }
-}) {
+export default async function Referral(
+  props: {
+    params: Promise<{ locale: string }>
+  }
+) {
+  const params = await props.params
   const { t } = await initTranslations(params.locale, ["referrals"])
   return (
     <main className="max-w-5xl mx-auto p-6 h-screen mt-28">

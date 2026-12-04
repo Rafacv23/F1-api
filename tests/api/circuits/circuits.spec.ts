@@ -56,8 +56,8 @@ test.describe("GET /api/circuits", async () => {
   })
 
   test("should return 404 when no circuits are found", async ({ request }) => {
-    const limit = 0 // Forzamos un límite inválido
-    const response = await request.get(`/api/circuits?limit=${limit}`)
+    const offset = 1000
+    const response = await request.get(`/api/circuits?offset=${offset}`)
     expect(response.status()).toBe(404)
 
     const data = await response.json()
@@ -68,10 +68,4 @@ test.describe("GET /api/circuits", async () => {
       status: 404,
     })
   })
-
-  // test("should handle server errors gracefully", async ({ request }) => {
-  //   // Simula un caso donde el endpoint lanza un error, por ejemplo, manipulando datos inválidos o desconectando la DB
-  //   const response = await request.get(`/api/circuitsinvalida`)
-  //   expect(response.status()).toBe(500)
-  // })
 })

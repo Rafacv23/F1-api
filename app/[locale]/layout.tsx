@@ -26,9 +26,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   category: "formula one",
   verification: { google: "8Ssu9wyMqGLnOHp01rAbY2QJAKTU4XkqTq9OPShpeOc" },
-  other: {
-    "google-adsense-account": "ca-pub-7329488569166267",
-  },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -135,24 +132,23 @@ export default async function RootLayout({
   params,
 }: Readonly<{
   children: React.ReactNode
-  params: {
-    locale: string
-  }
+  params: Promise<{ locale: string }>
 }>) {
-  const { t, resources } = await initTranslations(params.locale, i18nNamespaces)
+  const { locale } = await params
+  const { t, resources } = await initTranslations(locale, i18nNamespaces)
 
   return (
-    <html lang={params.locale}>
+    <html lang={locale}>
       <body className={inter.variable}>
         <TranslationsProvider
           namespaces={i18nNamespaces}
-          locale={params.locale}
+          locale={locale}
           resources={resources}
         >
           <Providers>
             <Header />
             {children}
-            <Footer locale={params.locale} />
+            <Footer locale={locale} />
           </Providers>
         </TranslationsProvider>
       </body>
