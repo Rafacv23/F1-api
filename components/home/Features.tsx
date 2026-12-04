@@ -33,7 +33,7 @@ export default async function Features({ locale }: { locale: string }) {
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {FEATURES.map(({ id, icon: Icon }, index) => (
           <Reveal key={id} delay={index * 0.07}>
-            <Card className="h-full border-slate-200/80 bg-white/60 shadow-sm transition hover:-translate-y-0.5 hover:border-f1/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-950/50">
+            <Card className="h-full border-slate-200/80 bg-white/60 shadow-xs transition hover:-translate-y-0.5 hover:border-f1/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-950/50">
               <CardContent className="flex h-full gap-4 p-6">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-f1/10 text-f1">
                   <Icon className="h-5 w-5" aria-hidden />

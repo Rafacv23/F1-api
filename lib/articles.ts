@@ -1,13 +1,22 @@
 import fs from "fs"
 import matter from "gray-matter"
 import path from "path"
-import moment from "moment"
+import { format, isValid, parse } from "date-fns"
 import { remark } from "remark"
 import remarkGfm from "remark-gfm"
 import html from "remark-html"
 import { ArticleItem } from "@/lib/definitions"
 
 const articlesDirectory = path.join(process.cwd(), "articles")
+
+// Frontmatter dates are "DD-MM-YYYY".
+const parseArticleDate = (date: string) => parse(date, "dd-MM-yyyy", new Date())
+
+// Falls back to the raw string so one bad frontmatter date can't break the blog.
+export const formatArticleDate = (date: string) => {
+  const parsed = parseArticleDate(date)
+  return isValid(parsed) ? format(parsed, "MMMM do yyyy") : date
+}
 
 export const getAllArticles = (): ArticleItem[] => {
   const fileNames = fs.readdirSync(articlesDirectory)
@@ -30,8 +39,9 @@ export const getAllArticles = (): ArticleItem[] => {
     }
   })
 
-  return allArticlesData.sort((a, b) =>
-    moment(a.date, "DD-MM-YYYY").diff(moment(b.date, "DD-MM-YYYY"))
+  return allArticlesData.sort(
+    (a, b) =>
+      parseArticleDate(a.date).getTime() - parseArticleDate(b.date).getTime()
   )
 }
 
@@ -57,15 +67,14 @@ const getSortedArticles = (): ArticleItem[] => {
   })
 
   return allArticlesData.sort((a, b) => {
-    const format = "DD-MM-YYYY"
-    const dateOne = moment(a.date, format, true)
-    const dateTwo = moment(b.date, format, true)
-    if (!dateOne.isValid() || !dateTwo.isValid()) {
+    const dateOne = parseArticleDate(a.date)
+    const dateTwo = parseArticleDate(b.date)
+    if (!isValid(dateOne) || !isValid(dateTwo)) {
       console.warn(`Fecha inválida en los artículos: ${a.title} o ${b.title}`)
       return 0 // Si alguna fecha es inválida, se mantiene el orden original
     }
 
-    return dateTwo.valueOf() - dateOne.valueOf()
+    return dateTwo.getTime() - dateOne.getTime()
   })
 }
 
@@ -103,6 +112,6 @@ export const getArticleData = async (id: string) => {
     title: matterResult.data.title,
     description: matterResult.data.description,
     category: matterResult.data.category,
-    date: moment(matterResult.data.date, "DD-MM-YYYY").format("MMMM Do YYYY"),
+    date: formatArticleDate(matterResult.data.date),
   }
 }

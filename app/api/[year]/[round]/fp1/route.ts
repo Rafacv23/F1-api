@@ -22,7 +22,7 @@ export async function GET(request: Request, context: any) {
     const { searchParams } = new URL(request.url)
     const timezone = searchParams.get("timezone")
 
-    const { year, round } = context.params
+    const { year, round } = await context.params
     const roundNumber = Number(round)
 
     if (!Number.isInteger(roundNumber)) {

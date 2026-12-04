@@ -1,7 +1,7 @@
 import Link from "next/link"
 import type { ArticleItem } from "@/lib/definitions"
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card"
-import moment from "moment"
+import { formatArticleDate } from "@/lib/articles"
 
 interface Props {
   articles: ArticleItem[]
@@ -23,7 +23,7 @@ const ArticleItemList = ({ articles }: Props) => {
               </Link>
             </CardTitle>
             <CardDescription>
-              {moment(article.date, "DD-MM-YYYY").format("MMMM Do YYYY")} by{" "}
+              {formatArticleDate(article.date)} by{" "}
               {article.author}
             </CardDescription>
           </CardHeader>

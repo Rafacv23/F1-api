@@ -28,13 +28,13 @@ const ratelimit = (() => {
   }
 })()
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (pathname.startsWith("/api")) {
     const forwardedFor = request.headers.get("x-forwarded-for")
     const clientIp = forwardedFor?.split(",")[0]?.trim()
-    const ip = clientIp || request.ip || "anonymous"
+    const ip = clientIp || "anonymous"
 
     if (ratelimit) {
       try {

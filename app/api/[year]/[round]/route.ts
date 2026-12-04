@@ -14,7 +14,7 @@ export const revalidate = 600
 
 export async function GET(request: Request, context: any) {
   try {
-    const { year, round } = context.params
+    const { year, round } = await context.params
     const { searchParams } = new URL(request.url)
     const timezone = searchParams.get("timezone")
 

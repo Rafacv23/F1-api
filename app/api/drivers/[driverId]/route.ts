@@ -8,7 +8,7 @@ export const revalidate = 600
 
 export async function GET(request: Request, context: any) {
   try {
-    const { driverId } = context.params
+    const { driverId } = await context.params
     const limit = 1
 
     const driverData = await db

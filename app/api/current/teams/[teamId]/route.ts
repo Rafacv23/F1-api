@@ -10,7 +10,7 @@ export const revalidate = 600
 export async function GET(request: Request, context: any) {
   try {
     const year = CURRENT_YEAR
-    const { teamId } = context.params
+    const { teamId } = await context.params
     const teamData = await db
       .select()
       .from(teams)

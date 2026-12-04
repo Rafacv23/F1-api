@@ -2,13 +2,13 @@ import {
   Braces,
   CircleHelp,
   Download,
-  Github,
   Laptop,
   Moon,
   Radio,
   StickyNote,
   Sun,
 } from "lucide-react"
+import { FaGithub } from "react-icons/fa"
 import React from "react"
 
 type Button = {
@@ -62,7 +62,7 @@ const searchOptions: SearchOption[] = [
       {
         label: "GitHub",
         href: "https://github.com/rafacv23/f1-api",
-        icon: Github,
+        icon: FaGithub,
       },
       {
         label: "NPM",

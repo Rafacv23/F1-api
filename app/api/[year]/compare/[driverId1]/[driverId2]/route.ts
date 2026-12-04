@@ -38,7 +38,7 @@ export interface ProcessedComparison {
 }
 export async function GET(request: Request, context: any) {
   try {
-    const { year, driverId1, driverId2 } = context.params
+    const { year, driverId1, driverId2 } = await context.params
 
     const comparisonQuery = sql`
     SELECT

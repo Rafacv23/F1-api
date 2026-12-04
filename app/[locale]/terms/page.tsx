@@ -3,11 +3,12 @@ import TermsList from "@/components/terms/TermList"
 import initTranslations from "@/app/i18n"
 import { BackBtn } from "@/components/buttons/BackBtn"
 
-export default async function Terms({
-  params,
-}: {
-  params: { locale: string }
-}) {
+export default async function Terms(
+  props: {
+    params: Promise<{ locale: string }>
+  }
+) {
+  const params = await props.params
   const { t } = await initTranslations(params.locale, ["terms"])
 
   return (

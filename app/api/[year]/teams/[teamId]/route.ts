@@ -8,7 +8,7 @@ export const revalidate = 600
 
 export async function GET(request: Request, context: any) {
   try {
-    const { year, teamId } = context.params
+    const { year, teamId } = await context.params
 
     const teamData = await db
       .select()

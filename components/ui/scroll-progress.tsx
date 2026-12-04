@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { motion, useScroll, useSpring } from "framer-motion"
+import { motion, useScroll, useSpring } from "motion/react"
 
 interface ScrollProgressProps {
   className?: string
@@ -19,7 +19,7 @@ export function ScrollProgress({ className }: ScrollProgressProps) {
   return (
     <motion.div
       className={cn(
-        "fixed inset-x-0 top-0 z-[1000] h-1 origin-left bg-f1",
+        "fixed inset-x-0 top-0 z-1000 h-1 origin-left bg-f1",
         className
       )}
       style={{

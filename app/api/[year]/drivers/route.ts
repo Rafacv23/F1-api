@@ -16,7 +16,7 @@ export async function GET(request: Request, context: any) {
   const { limit, offset } = getLimitAndOffset(queryParams)
 
   try {
-    const { year } = context.params
+    const { year } = await context.params
 
     const driversData = await db
       .select({ driver: drivers, teamId: driverClassifications.teamId })

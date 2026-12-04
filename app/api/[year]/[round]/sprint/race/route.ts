@@ -28,7 +28,7 @@ export async function GET(request: Request, context: any) {
   try {
     const { searchParams } = new URL(request.url)
     const timezone = searchParams.get("timezone")
-    const { year, round } = context.params
+    const { year, round } = await context.params
 
     const sprintRaceResults = await db
       .select()
