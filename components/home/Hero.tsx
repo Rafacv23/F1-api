@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { motion } from "framer-motion"
+import { motion, type Variants } from "motion/react"
 import { ArrowRight, Sparkles } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -32,7 +32,7 @@ export default function Hero({
       transition: { staggerChildren: 0.09, delayChildren: 0.05 },
     },
   }
-  const item = {
+  const item: Variants = {
     hidden: { opacity: 0, y: 22 },
     show: {
       opacity: 1,
