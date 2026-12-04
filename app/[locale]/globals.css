@@ -100,7 +100,7 @@
 }
 
 .article > blockquote {
-  @apply pl-5 italic border-l-2 border-neutral-600 border-opacity-40;
+  @apply pl-5 italic border-l-2 border-neutral-600/40;
 }
 
 .article > p > img {
