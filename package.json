@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
-    "@libsql/client": "^0.15.6",
+    "@libsql/client": "^0.18.0",
     "@next/third-parties": "^16.5.0",
     "@radix-ui/react-accordion": "^1.2.2",
     "@radix-ui/react-dialog": "^1.1.4",
