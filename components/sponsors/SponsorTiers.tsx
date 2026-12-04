@@ -23,7 +23,7 @@ export default async function SponsorTiers({ locale }: { locale: string }) {
           <li key={id}>
             <Card
               className={cn(
-                "h-full border-slate-200/80 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800",
+                "h-full border-slate-200/80 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800",
                 level === PARTNER_LEVEL &&
                   "border-f1/50 ring-1 ring-f1/20 dark:border-f1/50"
               )}

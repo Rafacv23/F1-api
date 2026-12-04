@@ -52,7 +52,7 @@ export default function SDKPage() {
         <Link
           className={buttonVariants({
             variant: "outline",
-            className: "flex gap-2",
+            className: "gap-2",
           })}
           target="_blank"
           rel="noreferrer"
@@ -64,7 +64,7 @@ export default function SDKPage() {
         <Link
           className={buttonVariants({
             variant: "outline",
-            className: "flex gap-2",
+            className: "gap-2",
           })}
           target="_blank"
           rel="noreferrer"

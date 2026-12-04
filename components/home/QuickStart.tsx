@@ -35,7 +35,7 @@ export default function QuickStart({
 
   return (
     <section aria-labelledby="quickstart-title" className="w-full">
-      <div className="grid items-center gap-8 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 to-white p-8 shadow-sm dark:border-slate-800 dark:from-slate-950 dark:to-black sm:p-10 lg:grid-cols-2">
+      <div className="grid items-center gap-8 rounded-2xl border border-slate-200/80 bg-linear-to-br from-slate-50 to-white p-8 shadow-xs dark:border-slate-800 dark:from-slate-950 dark:to-black sm:p-10 lg:grid-cols-2">
         <div>
           <h2
             id="quickstart-title"

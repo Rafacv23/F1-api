@@ -14,6 +14,7 @@ import {
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { searchOptions, themeToggle } from "@/components/header/headerData"
+import { cn } from "@/lib/utils"
 import Link from "next/link"
 
 export default function DesktopHeader() {
@@ -89,11 +90,10 @@ export default function DesktopHeader() {
         rel="noreferrer"
         title="View the source code on GitHub"
         aria-label="View the source code on GitHub"
-        className={buttonVariants({
-          variant: "ghost",
-          size: "icon",
-          className: "h-8 w-8 rounded-full text-muted-foreground",
-        })}
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "icon" }),
+          "h-8 w-8 rounded-full text-muted-foreground"
+        )}
       >
         <Github className="h-4 w-4" aria-hidden />
       </Link>

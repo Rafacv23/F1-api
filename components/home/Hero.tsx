@@ -54,7 +54,7 @@ export default function Hero({
     <section className="relative flex w-full justify-center overflow-hidden px-6 pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-f1/15 blur-3xl dark:bg-f1/20" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(100,116,139,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(100,116,139,0.08)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(100,116,139,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(100,116,139,0.08)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_center,black,transparent_72%)]" />
       </div>
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-14 lg:gap-16">
@@ -66,7 +66,7 @@ export default function Hero({
         >
           <motion.span
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur dark:text-slate-300"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-slate-600 shadow-xs backdrop-blur-sm dark:text-slate-300"
           >
             <Sparkles className="h-3.5 w-3.5 text-f1" aria-hidden />
             {badge}
@@ -147,10 +147,10 @@ export default function Hero({
             />
           </motion.div>
 
-          <span className="absolute -left-3 top-8 rounded-lg border border-border bg-background/90 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600 shadow-md backdrop-blur dark:text-slate-300 sm:left-0">
+          <span className="absolute -left-3 top-8 rounded-lg border border-border bg-background/90 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600 shadow-md backdrop-blur-sm dark:text-slate-300 sm:left-0">
             GET /api/current
           </span>
-          <span className="absolute -right-1 bottom-10 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-600 shadow-md backdrop-blur dark:text-emerald-400 sm:right-0">
+          <span className="absolute -right-1 bottom-10 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-600 shadow-md backdrop-blur-sm dark:text-emerald-400 sm:right-0">
             200 OK
           </span>
         </motion.div>

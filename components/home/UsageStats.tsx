@@ -34,7 +34,7 @@ export default async function UsageStats({ locale }: { locale: string }) {
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STATS.map(({ key, icon: Icon }, index) => (
           <Reveal key={key} delay={index * 0.07}>
-            <Card className="h-full border-slate-200/80 bg-white/70 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-f1/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-950/60">
+            <Card className="h-full border-slate-200/80 bg-white/70 shadow-xs backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-f1/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-950/60">
               <CardContent className="flex h-full flex-col p-6">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
