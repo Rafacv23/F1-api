@@ -23,7 +23,7 @@ export async function GET(request: Request, context: any) {
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
     const year = CURRENT_YEAR
-    const { teamId } = context.params
+    const { teamId } = await context.params
 
     const data = await db
       .select({

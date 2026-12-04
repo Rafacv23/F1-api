@@ -1,14 +1,30 @@
 "use server"
 
-import * as brevo from "@getbrevo/brevo"
 import { GITHUB_REPO } from "./constants"
 
-const apiInstance = new brevo.TransactionalEmailsApi()
+type TransactionalEmail = {
+  subject: string
+  to: { email: string }[]
+  htmlContent: string
+  sender: { name: string; email: string }
+}
 
-apiInstance.setApiKey(
-  brevo.TransactionalEmailsApiApiKeys.apiKey,
-  process.env.BREVO_API_KEY as string
-)
+async function sendTransactionalEmail(email: TransactionalEmail) {
+  const apiKey = process.env.BREVO_API_KEY
+  if (!apiKey) throw new Error("BREVO_API_KEY is missing")
+
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": apiKey,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(email),
+  })
+
+  if (!response.ok) throw new Error(`Brevo returned HTTP ${response.status}`)
+}
 
 // params received from the frontend form
 interface Params {
@@ -27,21 +43,18 @@ export async function sendEmail({
   meet,
 }: Params) {
   try {
-    const smtpEmail = new brevo.SendSmtpEmail()
-
-    smtpEmail.subject = subject
-    smtpEmail.to = [{ email: "rafacv23@gmail.com" }]
-    smtpEmail.htmlContent = `<html><body>from: ${email} <br> How i meet you: ${meet} <br> ${message}.</body></html>`
-    smtpEmail.sender = { name: name, email: "rafacv23@gmail.com" }
-
-    await apiInstance.sendTransacEmail(smtpEmail)
+    await sendTransactionalEmail({
+      subject,
+      to: [{ email: "rafacv23@gmail.com" }],
+      htmlContent: `<html><body>from: ${email} <br> How i meet you: ${meet} <br> ${message}.</body></html>`,
+      sender: { name, email: "rafacv23@gmail.com" },
+    })
 
     // now we want to send an email to the user to confirm his email was sent
-    const emailConfirmation = new brevo.SendSmtpEmail()
-
-    emailConfirmation.subject = "Welcome to F1 API"
-    emailConfirmation.to = [{ email: email }]
-    emailConfirmation.htmlContent = `<html>
+    await sendTransactionalEmail({
+      subject: "Welcome to F1 API",
+      to: [{ email }],
+      htmlContent: `<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,13 +74,9 @@ export async function sendEmail({
         </div>
     </div>
 </body>
-</html>`
-    emailConfirmation.sender = {
-      name: "Rafa Canosa",
-      email: "rafacv23@gmail.com",
-    }
-
-    await apiInstance.sendTransacEmail(emailConfirmation)
+</html>`,
+      sender: { name: "Rafa Canosa", email: "rafacv23@gmail.com" },
+    })
 
     return { success: true }
   } catch (error) {

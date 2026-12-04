@@ -1,6 +1,6 @@
 {
   "api": "https://f1api.dev",
-  "url": "/api/2024/3?timezone=Europe/Madrid",
+  "url": "/api/2024/3?timezone=Europe%2FMadrid",
   "total": 1,
   "timezone": "Europe/Madrid",
   "season": 2024,

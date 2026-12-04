@@ -19,7 +19,7 @@ export const revalidate = 600
 
 export async function GET(request: Request, context: any) {
   try {
-    const { year } = context.params
+    const { year } = await context.params
     const queryParams = new URL(request.url).searchParams
     const { limit, offset } = getLimitAndOffset(queryParams)
     const timezone = queryParams.get("timezone")

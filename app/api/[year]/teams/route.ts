@@ -15,7 +15,7 @@ export async function GET(request: Request, context: any) {
   const queryParams = new URL(request.url).searchParams
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
-    const { year } = context.params
+    const { year } = await context.params
 
     const teamsData = await db
       .select({ team: teams })

@@ -1,6 +1,6 @@
 {
   "api": "https://f1api.dev",
-  "url": "/api/2024/5/sprint/qualy?timezone=Europe/Madrid",
+  "url": "/api/2024/5/sprint/qualy?timezone=Europe%2FMadrid",
   "limit": 30,
   "offset": 0,
   "timezone": "Europe/Madrid",

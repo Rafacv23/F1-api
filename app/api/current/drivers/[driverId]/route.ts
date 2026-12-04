@@ -26,7 +26,7 @@ export async function GET(request: Request, context: any) {
   const { limit, offset } = getLimitAndOffset(queryParams)
   try {
     const year = CURRENT_YEAR
-    const { driverId } = context.params
+    const { driverId } = await context.params
 
     const sprintResultsData = await db
       .select({

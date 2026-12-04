@@ -11,11 +11,12 @@ import { BackBtn } from "@/components/buttons/BackBtn"
 import ContactForm from "@/components/ContactForm"
 import ArrayBread from "@/components/ArrayBread"
 
-export default async function ContactPage({
-  params,
-}: {
-  params: { locale: string }
-}) {
+export default async function ContactPage(
+  props: {
+    params: Promise<{ locale: string }>
+  }
+) {
+  const params = await props.params
   const { t } = await initTranslations(params.locale, ["contact"])
 
   const contactWays = [

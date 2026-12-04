@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep `next dev` from writing its own blocks into AGENTS.md.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       {

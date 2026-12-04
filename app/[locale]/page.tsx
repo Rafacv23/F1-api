@@ -12,7 +12,8 @@ import { desc, eq } from "drizzle-orm"
 
 export const revalidate = 600
 
-export default async function Page({ params }: { params: { locale: string } }) {
+export default async function Page(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params
   const { t } = await initTranslations(params.locale, ["home"])
 
   // Last GP of the season in progress with race results.

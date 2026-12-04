@@ -3,7 +3,8 @@ import { BackBtn } from "@/components/buttons/BackBtn"
 import FaqsList from "@/components/faqs/FaqsList"
 import React from "react"
 
-export default async function FAQs({ params }: { params: { locale: string } }) {
+export default async function FAQs(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params
   const { t } = await initTranslations(params.locale, ["faqs"])
 
   return (
