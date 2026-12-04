@@ -1,7 +1,8 @@
 import ArrayBread from "@/components/ArrayBread"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ArrowLeft, ArrowRight, Download, Github } from "lucide-react"
+import { ArrowLeft, ArrowRight, Download } from "lucide-react"
+import { FaGithub } from "react-icons/fa"
 import Link from "next/link"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -58,7 +59,7 @@ export default function SDKPage() {
           rel="noreferrer"
           href={`https://github.com/Rafacv23/f1api-sdk`}
         >
-          <Github size={16} />
+          <FaGithub size={16} />
           GitHub
         </Link>
         <Link

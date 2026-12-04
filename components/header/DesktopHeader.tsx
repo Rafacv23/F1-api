@@ -1,6 +1,7 @@
 "use client"
 
-import { Github, Search } from "lucide-react"
+import { Search } from "lucide-react"
+import { FaGithub } from "react-icons/fa"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   CommandDialog,
@@ -95,7 +96,7 @@ export default function DesktopHeader() {
           "h-8 w-8 rounded-full text-muted-foreground"
         )}
       >
-        <Github className="h-4 w-4" aria-hidden />
+        <FaGithub className="h-4 w-4" aria-hidden />
       </Link>
     </div>
   )
