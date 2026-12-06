@@ -15,18 +15,34 @@ const ratelimit = (() => {
 
   try {
     return new Ratelimit({
+      // No retries: if Upstash is down, the default backoff (~4.3 s) runs on
+      // every /api request and is billed as function time, even on CDN hits.
       redis: new Redis({
         url: upstashUrl,
         token: upstashToken,
+        retry: { retries: 0 },
+        // Abort the hanging fetch too, so it doesn't keep the instance busy.
+        signal: () => AbortSignal.timeout(500),
       }),
       limiter: Ratelimit.fixedWindow(100, "10 m"),
-      analytics: true,
+      // Fail open (allow the request) if Upstash doesn't answer in time.
+      timeout: 100,
+      analytics: false,
     })
   } catch (error) {
     console.error("Failed to initialize Upstash rate limiter:", error)
     return null
   }
 })()
+
+// ponytail: one log per instance, so a dead Upstash doesn't flood the logs;
+// later failures stay silent until the instance is recycled.
+let rateLimitFailureLogged = false
+function logRateLimitFailure(...args: unknown[]) {
+  if (rateLimitFailureLogged) return
+  rateLimitFailureLogged = true
+  console.error(...args)
+}
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
@@ -38,7 +54,15 @@ export async function proxy(request: NextRequest) {
 
     if (ratelimit) {
       try {
-        const { success, limit, remaining, reset } = await ratelimit.limit(ip)
+        const { success, limit, remaining, reset, reason } =
+          await ratelimit.limit(ip)
+
+        // A timeout comes back as an allowed result with zeroed counters:
+        // let the request through without misleading X-RateLimit headers.
+        if (reason === "timeout") {
+          logRateLimitFailure("Rate limiter timed out in middleware")
+          return NextResponse.next()
+        }
 
         if (!success) {
           return new NextResponse("Rate limit exceeded", {
@@ -57,7 +81,7 @@ export async function proxy(request: NextRequest) {
         response.headers.set("X-RateLimit-Reset", reset.toString())
         return response
       } catch (error) {
-        console.error("Rate limiter failed in middleware:", error)
+        logRateLimitFailure("Rate limiter failed in middleware:", error)
       }
     }
 
