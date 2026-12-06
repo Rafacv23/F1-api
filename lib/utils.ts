@@ -314,6 +314,7 @@ export function apiNotFound(request: Request, message: string) {
       status: 404,
     },
     {
+      headers: cacheHeadersFor(new URL(request.url).pathname),
       status: 404,
     }
   )

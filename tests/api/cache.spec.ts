@@ -34,3 +34,24 @@ test.describe("Cache-Control tiers", () => {
     )
   })
 })
+
+test.describe("404 responses", () => {
+  test("a missing live resource is cached briefly and tagged for purge", async ({
+    request,
+  }) => {
+    const response = await request.get(`/api/current/drivers/not_a_driver`)
+    expect(response.status()).toBe(404)
+    const headers = response.headers()
+    expect(sMaxAge(headers["cache-control"])).toBeGreaterThan(0)
+    expect(sMaxAge(headers["cache-control"])).toBeLessThanOrEqual(TEN_MINUTES)
+    expect(headers["vercel-cache-tag"]).toBe("live")
+  })
+
+  test("a missing historic resource is cached for days", async ({ request }) => {
+    const response = await request.get(`/api/${CURRENT_YEAR - 3}/99/race`)
+    expect(response.status()).toBe(404)
+    expect(sMaxAge(response.headers()["cache-control"])).toBeGreaterThanOrEqual(
+      DAY
+    )
+  })
+})
