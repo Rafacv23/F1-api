@@ -15,15 +15,12 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    // Own port so a regular `npm run dev` (with the rate limiter on) is never reused.
+    // Own port so a regular `npm run dev` is never reused.
     command: "npm run dev -- -p 3100",
     url: "http://localhost:3100/api/seasons",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    // Disable the Upstash rate limiter so the suite isn't throttled (and doesn't hit prod Redis).
     env: {
-      UPSTASH_REDIS_REST_URL: "",
-      UPSTASH_REDIS_REST_TOKEN: "",
       PURGE_SECRET: "test-purge-secret",
     },
   },
