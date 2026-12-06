@@ -16,15 +16,13 @@ info:
 
     ## Rate limit
 
-    The API allows **100 requests every 10 minutes per IP address** (fixed window,
-    enforced with Upstash in the middleware). Successful responses include:
+    The API allows **100 requests every 10 minutes per IP address** (fixed
+    window), enforced by the Vercel Firewall before requests reach the API.
+    Responses carry no rate-limit headers.
 
-    - `X-RateLimit-Limit`: requests allowed in the window (100).
-    - `X-RateLimit-Remaining`: requests left in the window.
-    - `X-RateLimit-Reset`: Unix timestamp in milliseconds when the window resets.
-
-    When the limit is exceeded the API returns `429 Too Many Requests` with the
-    plain-text body `Rate limit exceeded` and the same rate-limit headers.
+    When the limit is exceeded the firewall answers `429 Too Many Requests`
+    without the API's JSON envelope. Wait a few minutes before retrying, and
+    cache responses on your side to stay under the limit.
 
     ## CORS
 
@@ -74,7 +72,7 @@ info:
 
     - `404` – unknown year, round, driver, team, circuit or search term; the body
       contains `api`, `url`, `message` and `status`.
-    - `429` – rate limit exceeded (plain text, see above).
+    - `429` – rate limit exceeded, returned by the Vercel Firewall (see above).
     - `500` – unexpected server error; the body is `{ "message": "Server error" }`.
 
     ## License and data usage
@@ -150,12 +148,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -190,12 +182,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -230,12 +216,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -270,12 +250,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -310,12 +284,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -348,12 +316,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -388,12 +350,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -428,12 +384,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -466,12 +416,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -504,12 +448,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -542,12 +480,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -580,12 +512,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -619,12 +545,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -657,12 +577,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -696,12 +610,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -735,12 +643,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -772,12 +674,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -810,12 +706,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -846,12 +736,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -883,12 +767,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -921,12 +799,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -958,12 +830,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -995,12 +861,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1033,12 +893,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1070,12 +924,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1108,12 +956,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1146,12 +988,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1184,12 +1020,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1222,12 +1052,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1260,12 +1084,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1296,12 +1114,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1334,12 +1146,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1372,12 +1178,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1408,12 +1208,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1446,12 +1240,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1484,12 +1272,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1520,12 +1302,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1557,12 +1333,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1593,12 +1363,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1630,12 +1394,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1668,12 +1426,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1705,12 +1457,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1741,12 +1487,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1778,12 +1518,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1816,12 +1550,6 @@ paths:
           headers:
             Cache-Control:
               $ref: '#/components/headers/CacheControl'
-            X-RateLimit-Limit:
-              $ref: '#/components/headers/X-RateLimit-Limit'
-            X-RateLimit-Remaining:
-              $ref: '#/components/headers/X-RateLimit-Remaining'
-            X-RateLimit-Reset:
-              $ref: '#/components/headers/X-RateLimit-Reset'
             Access-Control-Allow-Origin:
               $ref: '#/components/headers/Access-Control-Allow-Origin'
           content:
@@ -1937,21 +1665,6 @@ components:
       schema:
         type: string
         example: public, max-age=3600, s-maxage=604800
-    X-RateLimit-Limit:
-      description: Requests allowed in the current fixed window (100).
-      schema:
-        type: integer
-        example: 100
-    X-RateLimit-Remaining:
-      description: Requests remaining in the current window.
-      schema:
-        type: integer
-        example: 99
-    X-RateLimit-Reset:
-      description: Unix timestamp in milliseconds when the current window resets.
-      schema:
-        type: integer
-        example: 1735689600000
     Access-Control-Allow-Origin:
       description: CORS is open to every origin for GET requests.
       schema:
@@ -1961,12 +1674,6 @@ components:
     NotFound:
       description: 'Unknown year, round, driver, team, circuit, search term or missing results. The body keeps the standard envelope and a `status: 404` field.'
       headers:
-        X-RateLimit-Limit:
-          $ref: '#/components/headers/X-RateLimit-Limit'
-        X-RateLimit-Remaining:
-          $ref: '#/components/headers/X-RateLimit-Remaining'
-        X-RateLimit-Reset:
-          $ref: '#/components/headers/X-RateLimit-Reset'
         Access-Control-Allow-Origin:
           $ref: '#/components/headers/Access-Control-Allow-Origin'
       content:
@@ -1991,21 +1698,7 @@ components:
               value:
                 message: Server error
     TooManyRequests:
-      description: 'Rate limit exceeded: 100 requests per 10 minutes per IP address (Upstash fixed window). The body is plain text, not JSON.'
-      headers:
-        X-RateLimit-Limit:
-          $ref: '#/components/headers/X-RateLimit-Limit'
-        X-RateLimit-Remaining:
-          $ref: '#/components/headers/X-RateLimit-Remaining'
-        X-RateLimit-Reset:
-          $ref: '#/components/headers/X-RateLimit-Reset'
-      content:
-        text/plain:
-          schema:
-            type: string
-          examples:
-            default:
-              value: Rate limit exceeded
+      description: 'Rate limit exceeded: 100 requests per 10 minutes per IP address (fixed window), enforced by the Vercel Firewall. The response does not use the API JSON envelope and carries no rate-limit headers.'
   schemas:
     Pagination:
       type: object
